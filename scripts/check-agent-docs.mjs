@@ -6,19 +6,12 @@
  *
  * 归类不了的 token 一律红（fail-closed）；确实是文档写错的，改文档而不是加白名单。
  */
+import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = fileURLToPath(new URL("../", import.meta.url)); // 仓库根
-const DOCS = [
-	"AGENTS.md",
-	"backend/AGENTS.md",
-	"web/AGENTS.md",
-	"miniprogram/AGENTS.md",
-	"openclacky-ext/AGENTS.md",
-	...["domain", "issue-tracker", "loopx-workflow", "triage-labels"].map((n) => `docs/agents/${n}.md`),
-].map((f) => ({ rel: f, abs: join(ROOT, f), dir: dirname(join(ROOT, f)) }));
+const DEFAULT_ROOT = fileURLToPath(new URL("../", import.meta.url)); // 仓库根
 
 // 首词是命令的 inline code（如 `bash scripts/x.sh`）剥掉命令取路径
 const CMD = /^(bash|sh|node|ruby|python3?|npx|pnpm|mix|gh-axi|gh|git|loopx|psql|createdb|mise)\s+/;
@@ -29,11 +22,22 @@ const ALLOW = new Set([
 ]);
 
 // 首段为忽略 / 生成物 / 外部目录的引用，存在性不代表仓库状态
-const IGNORED_FIRST = /^(dist|node_modules|\.loopx|\.codex|\.worktrees|\.worktrees|tmp|deps|_build|origin|evidence|logs)\//;
+const IGNORED_FIRST = /^(dist|node_modules|\.loopx|\.codex|\.worktrees|tmp|deps|_build|origin|evidence|logs)\//;
 
 const EXT = /\.(md|ex|exs|ts|tsx|mts|mjs|cjs|js|sh|rb|yml|yaml|json|lock|graphql|puml|txt)$/;
 
-const problems = [];
+export function discoverDocs(root = DEFAULT_ROOT) {
+	const raw = execFileSync(
+		"git",
+		["ls-files", "-z", "--", "AGENTS.md", "**/AGENTS.md", "docs/agents/*.md"],
+		{ cwd: root, encoding: "utf8" },
+	);
+	const files = raw
+		.split("\0")
+		.filter((rel) => rel && !rel.startsWith("docs/handoffs/"))
+		.sort();
+	return files.map((f) => ({ rel: f, abs: join(root, f), dir: dirname(join(root, f)) }));
+}
 
 function looksLikePath(token) {
 	if (ALLOW.has(token)) return false;
@@ -50,44 +54,66 @@ function looksLikePath(token) {
 	return Boolean(t) && (t.includes("/") || EXT.test(t));
 }
 
-function existsSomewhere(token, docDir) {
+function existsSomewhere(token, docDir, root) {
 	let t = token.replace(/:\d+$/, "");
 	// brace 展开 src/api/generated/{schema,graphql}.ts → 两个候选都必须存在
 	const brace = t.match(/\{([^}]+)\}/);
 	if (brace) {
-		return brace[1].split(",").every((alt) => existsSomewhere(t.replace(brace[0], alt), docDir));
+		return brace[1].split(",").every((alt) => existsSomewhere(t.replace(brace[0], alt), docDir, root));
 	}
 	// 通配：取 * 前的目录段核对目录存在
 	t = t.replace(/\*[^/]*$/, "");
 	if (t.endsWith("/")) {
 		const dir = t.slice(0, -1);
-		return [ROOT, docDir, join(docDir, "cgc-2046"), join(docDir, "src"), resolve(docDir, "..")].some((b) =>
+		return [root, docDir, join(docDir, "cgc-2046"), join(docDir, "src"), resolve(docDir, "..")].some((b) =>
 			existsSync(resolve(b, dir)),
 		);
 	}
-	const bases = [ROOT, docDir, join(docDir, "cgc-2046"), join(docDir, "src"), join(docDir, "lib"), resolve(docDir, "..")];
+	const bases = [root, docDir, join(docDir, "cgc-2046"), join(docDir, "src"), join(docDir, "lib"), resolve(docDir, "..")];
 	return bases.some((b) => existsSync(resolve(b, t)));
 }
 
-for (const doc of DOCS) {
-	if (!existsSync(doc.abs)) {
-		problems.push(`守卫清单里的 ${doc.rel} 不存在（文件改名后本清单没跟上）`);
-		continue;
+export function checkAgentDocs(root = DEFAULT_ROOT) {
+	const docs = discoverDocs(root);
+	const problems = [];
+	if (docs.length === 0) {
+		problems.push("未发现任何 git 跟踪的 AGENTS.md 或 docs/agents/*.md 文档");
+		return { docs, problems };
 	}
-	const text = readFileSync(doc.abs, "utf8");
-	for (const m of text.matchAll(/`([^`\n]+)`/g)) {
-		let token = m[1].replace(CMD, "").trim();
-		if (token.startsWith("../")) token = resolve(doc.dir, token).split(sep).join("/");
-		if (!looksLikePath(token)) continue;
-		if (!existsSomewhere(token, doc.dir)) {
-			problems.push(`${doc.rel}: 引用 \`${m[1]}\` 不存在`);
+
+	for (const doc of docs) {
+		if (!existsSync(doc.abs)) {
+			problems.push(`守卫清单里的 ${doc.rel} 不存在（文件改名后本清单没跟上）`);
+			continue;
+		}
+		const text = readFileSync(doc.abs, "utf8");
+		for (const m of text.matchAll(/`([^`\n]+)`/g)) {
+			let token = m[1].replace(CMD, "").trim();
+			if (token.startsWith("../")) token = resolve(doc.dir, token).split(sep).join("/");
+			if (!looksLikePath(token)) continue;
+			if (!existsSomewhere(token, doc.dir, root)) {
+				problems.push(`${doc.rel}: 引用 \`${m[1]}\` 不存在`);
+			}
 		}
 	}
+	return { docs, problems };
 }
 
-if (problems.length > 0) {
-	console.error("✗ agent 文档引用完整性对账失败：");
-	for (const p of problems) console.error(`  - ${p}`);
-	process.exit(2);
+function parseRootArg(argv) {
+	const idx = argv.indexOf("--root");
+	if (idx !== -1 && argv[idx + 1]) {
+		return resolve(argv[idx + 1]);
+	}
+	return DEFAULT_ROOT;
 }
-console.log(`✓ agent 文档引用完整性通过（${DOCS.length} 个文档，全部引用可解析）`);
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+	const root = parseRootArg(process.argv.slice(2));
+	const { docs, problems } = checkAgentDocs(root);
+	if (problems.length > 0) {
+		console.error("✗ agent 文档引用完整性对账失败：");
+		for (const p of problems) console.error(`  - ${p}`);
+		process.exit(2);
+	}
+	console.log(`✓ agent 文档引用完整性通过（${docs.length} 个文档，全部引用可解析）`);
+}

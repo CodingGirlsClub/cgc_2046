@@ -81,7 +81,7 @@ impl CommandSandbox {
     /// 生成可执行的 Command；沙箱不可用（或 Windows 降级）时回退到直接执行。
     pub fn wrap(&self, command: &str, cwd: &Path, policy: &SandboxPolicy) -> Command {
         let cwd = cgc_platform::paths::strip_windows_verbatim(cwd);
-        match self.kind {
+        let mut process = match self.kind {
             SandboxKind::MacosSeatbelt => {
                 let profile = seatbelt_profile(policy);
                 let mut process = Command::new("/usr/bin/sandbox-exec");
@@ -106,7 +106,9 @@ impl CommandSandbox {
             SandboxKind::WindowsApprovalOnly | SandboxKind::Unavailable => {
                 shell_command(command, &cwd)
             }
-        }
+        };
+        cgc_platform::process::hide_console_window(&mut process);
+        process
     }
 }
 
@@ -125,6 +127,7 @@ fn shell_command(command: &str, cwd: &Path) -> Command {
         process
     };
     process.current_dir(&cwd);
+    cgc_platform::process::hide_console_window(&mut process);
     process
 }
 
