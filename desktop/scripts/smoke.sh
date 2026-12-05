@@ -25,7 +25,12 @@ echo "== tests =="
 cargo test --workspace
 
 echo "== dependency boundaries =="
+python3 scripts/check_dependencies.py --self-test
 python3 scripts/check_dependencies.py
+
+echo "== architecture invariants =="
+python3 scripts/check_invariants.py --self-test
+python3 scripts/check_invariants.py
 
 echo "== licenses + SBOM =="
 python3 scripts/check_licenses.py

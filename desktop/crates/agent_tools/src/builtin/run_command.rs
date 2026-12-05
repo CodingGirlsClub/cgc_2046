@@ -216,6 +216,7 @@ fn shell_command(command: &str) -> Command {
     {
         let mut process = Command::new("cmd");
         process.arg("/C").arg(command);
+        cgc_platform::process::hide_console_window(&mut process);
         process
     }
     #[cfg(not(windows))]
