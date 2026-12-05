@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -137,5 +138,39 @@ describe("GraphQL shared type conventions (single source in web/lib/graphql/shar
     `;
 
     expect(findDuplicateSharedTypeDeclarations("lib/graphql/good.ts", goodSource)).toEqual([]);
+  });
+});
+
+function runWebCheckScript(scriptRelPath: string): void {
+  try {
+    execFileSync(process.execPath, [resolve(WEB_ROOT, scriptRelPath)], {
+      cwd: WEB_ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch (error) {
+    const err = error as {
+      status?: number | null;
+      stdout?: string | Buffer;
+      stderr?: string | Buffer;
+      message?: string;
+    };
+    const stdout = String(err.stdout ?? "").trim();
+    const stderr = String(err.stderr ?? "").trim();
+    const details = [
+      `${scriptRelPath} failed (exit ${err.status ?? "unknown"})`,
+      stdout ? `stdout:\n${stdout}` : "",
+      stderr ? `stderr:\n${stderr}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    throw new Error(details || err.message || `${scriptRelPath} failed`);
+  }
+}
+
+describe("i18n conventions (key parity and source CJK coverage)", () => {
+  it("passes check-i18n-keys and check-i18n-coverage scripts", () => {
+    runWebCheckScript("scripts/check-i18n-keys.mjs");
+    runWebCheckScript("scripts/check-i18n-coverage.mjs");
   });
 });

@@ -1,6 +1,6 @@
 defmodule Cgc2046.CodeConventionsGuardTest do
   @moduledoc """
-  Executable AST/source guards enforcing backend code conventions (E1-E4):
+  Executable AST/source guards enforcing backend code conventions (E1-E4, E10):
 
   - E1: HTTP client boundary (`Req` only; forbid `:httpoison`/`HTTPoison`/`:httpc`; `Tesla` limited to SDK seam allowlist).
   - E2: Atom safety (zero tolerance for `unsafe_to_atom?: true` and `String.to_atom/1` in `lib/`).
@@ -8,6 +8,7 @@ defmodule Cgc2046.CodeConventionsGuardTest do
   - E3b: Predicate naming in `lib/` (forbid public `def is_*`; reserve `is_*` for guards).
   - E3c: Test process sync hygiene (exact per-file ratchet on `Process.sleep` and `Process.alive?`).
   - E4: Live-table index concurrency (`@disable_ddl_transaction true` + `concurrently: true` on migrations >= 20261201000000).
+  - E10: `ProviderCatalog.domain_error_code/1` ↔ `LlmGatewayProviders.catalog_error/1` error atom parity.
   """
 
   use ExUnit.Case, async: true
@@ -185,6 +186,48 @@ defmodule Cgc2046.CodeConventionsGuardTest do
 
     assert offenders == [],
            "Live-table index migrations (>= #{@e4_min_timestamp}) must declare `@disable_ddl_transaction true` and pass `concurrently: true` to `create index`/`create unique_index`: #{inspect(offenders)}"
+  end
+
+  test "E10) ProviderCatalog.domain_error_code/1 and LlmGatewayProviders.catalog_error/1 error atom parity",
+       %{lib_asts: lib_asts} do
+    asts = Map.new(lib_asts)
+    catalog_rel = "cgc_2046/llm_gateway/provider_catalog.ex"
+    graphql_rel = "cgc_2046_web/graphql_schema/llm_gateway_providers.ex"
+
+    catalog_ast =
+      Map.get(asts, catalog_rel) ||
+        flunk("Expected lib/#{catalog_rel} to exist in lib_asts")
+
+    graphql_ast =
+      Map.get(asts, graphql_rel) ||
+        flunk("Expected lib/#{graphql_rel} to exist in lib_asts")
+
+    catalog_atoms = extract_domain_error_code_atoms(catalog_ast)
+    graphql_atoms = extract_catalog_error_case_atoms(graphql_ast)
+
+    assert MapSet.size(catalog_atoms) > 0,
+           "Expected literal atom clauses in lib/#{catalog_rel} `domain_error_code/1`"
+
+    assert MapSet.size(graphql_atoms) > 0,
+           "Expected literal atom clauses in lib/#{graphql_rel} `catalog_error/1`"
+
+    missing_in_graphql =
+      catalog_atoms
+      |> MapSet.difference(graphql_atoms)
+      |> MapSet.to_list()
+      |> Enum.sort()
+
+    extra_in_graphql =
+      graphql_atoms
+      |> MapSet.difference(catalog_atoms)
+      |> MapSet.to_list()
+      |> Enum.sort()
+
+    assert missing_in_graphql == [],
+           "ProviderCatalog.domain_error_code/1 defines error atoms missing from lib/#{graphql_rel} `catalog_error/1`: #{inspect(missing_in_graphql)}"
+
+    assert extra_in_graphql == [],
+           "lib/#{graphql_rel} `catalog_error/1` defines error atoms missing from lib/#{catalog_rel} `domain_error_code/1`: #{inspect(extra_in_graphql)}"
   end
 
   describe "E4) check_live_table_index_concurrency/1 unit tests" do
@@ -496,5 +539,59 @@ defmodule Cgc2046.CodeConventionsGuardTest do
       if concurrently?, do: acc, else: [{:missing_concurrently, table_name, index_fn} | acc]
     end)
     |> Enum.reverse()
+  end
+
+  defp extract_domain_error_code_atoms(ast) do
+    {_ast, atoms} =
+      Macro.prewalk(ast, MapSet.new(), fn
+        {:defp, _, [{:domain_error_code, _, [atom]} | _]} = node, acc
+        when is_atom(atom) and atom not in [nil, true, false] ->
+          {node, MapSet.put(acc, atom)}
+
+        {:defp, _, [{:when, _, [{:domain_error_code, _, [atom]} | _]} | _]} = node, acc
+        when is_atom(atom) and atom not in [nil, true, false] ->
+          {node, MapSet.put(acc, atom)}
+
+        node, acc ->
+          {node, acc}
+      end)
+
+    atoms
+  end
+
+  defp extract_catalog_error_case_atoms(ast) do
+    {_ast, atoms} =
+      Macro.prewalk(ast, MapSet.new(), fn
+        {:defp, _, [{:catalog_error, _, [_arg]}, [do: body]]} = node, acc ->
+          {node, MapSet.union(acc, collect_case_clause_atoms(body))}
+
+        node, acc ->
+          {node, acc}
+      end)
+
+    atoms
+  end
+
+  defp collect_case_clause_atoms(body) do
+    {_ast, atoms} =
+      Macro.prewalk(body, MapSet.new(), fn
+        {:case, _, [_expr, [do: clauses]]} = node, acc when is_list(clauses) ->
+          found =
+            Enum.reduce(clauses, acc, fn
+              {:->, _, [[atom], _rhs]}, set
+              when is_atom(atom) and atom not in [nil, true, false] ->
+                MapSet.put(set, atom)
+
+              _other, set ->
+                set
+            end)
+
+          {node, found}
+
+        node, acc ->
+          {node, acc}
+      end)
+
+    atoms
   end
 end
