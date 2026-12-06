@@ -1,5 +1,5 @@
 defmodule Cgc2046.Sponsorship.SponsorshipFlowTest do
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
   use Oban.Testing, repo: Cgc2046.Repo
 
   alias Cgc2046.AccountsFixtures, as: Fixtures

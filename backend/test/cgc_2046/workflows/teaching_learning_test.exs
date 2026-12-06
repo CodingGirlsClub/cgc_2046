@@ -10,7 +10,7 @@ defmodule Cgc2046.Workflows.TeachingLearningTest do
   3. 幂等实例化：同一 Event 重复 launch → 同一 run
   """
 
-  use Cgc2046Web.ConnCase, async: false
+  use Cgc2046Web.ConnCase, async: true
   use Oban.Testing, repo: Cgc2046.Repo
 
   alias Cgc2046.AccountsFixtures, as: Fixtures

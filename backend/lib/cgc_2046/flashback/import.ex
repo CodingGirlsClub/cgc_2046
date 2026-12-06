@@ -874,26 +874,39 @@ defmodule Cgc2046.Flashback.Import do
     importable = Enum.filter(people, &is_map_key(&1, :full_name))
     {to_insert, to_upgrade, _skipped} = deduplicate(importable, admitted_keys, archive)
 
-    counts =
-      Enum.reduce(to_insert, %{people: 0, answers: 0}, fn person, counts ->
+    {counts, answer_inputs_rev} =
+      Enum.reduce(to_insert, {%{people: 0, answers: 0}, []}, fn person, {counts, acc_answers} ->
         participation =
           if MapSet.member?(admitted_keys, person_key(person)), do: :attended, else: :not_selected
 
         {:ok, row} = insert_person(archive, person, participation)
 
-        Enum.each(person.answers, fn answer ->
-          Flashback.Answer
-          |> Ash.Changeset.for_create(:create, %{
-            person_id: row.id,
-            question_key: answer.question_key,
-            raw_text: answer.raw_text,
-            fog_spans: answer.fog_spans
-          })
-          |> Ash.create!(authorize?: false)
-        end)
+        person_answers =
+          Enum.map(person.answers, fn answer ->
+            %{
+              person_id: row.id,
+              question_key: answer.question_key,
+              raw_text: answer.raw_text,
+              fog_spans: answer.fog_spans
+            }
+          end)
 
-        %{counts | people: counts.people + 1, answers: counts.answers + length(person.answers)}
+        {
+          %{counts | people: counts.people + 1, answers: counts.answers + length(person.answers)},
+          Enum.reverse(person_answers, acc_answers)
+        }
       end)
+
+    answer_inputs_rev
+    |> Enum.reverse()
+    |> Enum.chunk_every(500)
+    |> Enum.each(fn chunk ->
+      Ash.bulk_create!(chunk, Flashback.Answer, :create,
+        authorize?: false,
+        return_errors?: true,
+        stop_on_error?: true
+      )
+    end)
 
     # 录取名单修正场景：已有 not_selected、新行 attended → 仅升级 participation
     Enum.each(to_upgrade, fn {existing, _new_person} ->

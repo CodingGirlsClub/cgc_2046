@@ -44,32 +44,31 @@ defmodule Cgc2046.LlmGateway.Workers.HoldReaperWorker do
   end
 
   defp reap_wallet_holds!(wallet_id_bin, now) do
-    holds =
+    %{rows: [[reaped_count]]} =
       Repo.query!(
         """
-        SELECT id, hold_mc
-        FROM llm_wallet_holds
-        WHERE wallet_id = $1
-          AND status = 'active'
-          AND expires_at <= $2
-        FOR UPDATE
+        WITH deleted AS (
+          DELETE FROM llm_wallet_holds
+          WHERE wallet_id = $1
+            AND status = 'active'
+            AND expires_at <= $2
+          RETURNING hold_mc
+        ),
+        agg AS (
+          SELECT COUNT(*)::bigint AS cnt, COALESCE(SUM(hold_mc), 0)::bigint AS total_mc
+          FROM deleted
+        ),
+        updated AS (
+          UPDATE llm_wallets
+          SET held_mc = GREATEST(0, held_mc - agg.total_mc), updated_at = $3
+          FROM agg
+          WHERE llm_wallets.id = $1 AND agg.cnt > 0
+        )
+        SELECT cnt FROM agg
         """,
-        [wallet_id_bin, now]
-      ).rows
-
-    Enum.each(holds, fn [hold_id_bin, hold_mc] ->
-      Repo.query!("DELETE FROM llm_wallet_holds WHERE id = $1", [hold_id_bin])
-
-      Repo.query!(
-        """
-        UPDATE llm_wallets
-        SET held_mc = GREATEST(0, held_mc - $2), updated_at = $3
-        WHERE id = $1
-        """,
-        [wallet_id_bin, hold_mc, now]
+        [wallet_id_bin, now, now]
       )
-    end)
 
-    length(holds)
+    reaped_count
   end
 end

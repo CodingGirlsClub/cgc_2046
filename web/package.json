@@ -10,7 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint --cache --cache-location node_modules/.cache/eslint",
     "test": "pnpm check:i18n && vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",

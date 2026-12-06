@@ -118,7 +118,8 @@ export default {
   framework: 'react',
   compiler: 'webpack5',
   cache: {
-    enable: false
+    enable: process.env.CI !== 'true',
+    name: `taro-${process.env.TARO_ENV || 'weapp'}-${process.env.CGC_E2E_MOCK === 'true' ? 'mock' : 'live'}`
   },
   mini: {
     postcss: {
