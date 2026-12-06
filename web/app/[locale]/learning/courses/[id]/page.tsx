@@ -1,10 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import SitePage from "@/components/site-page";
-import CourseContentViewer from "@/components/learning/course-content-viewer";
+
+const CourseContentViewer = dynamic(
+  () => import("@/components/learning/course-content-viewer"),
+);
 
 export default function CourseLearningPage() {
   const params = useParams<{ id: string }>();

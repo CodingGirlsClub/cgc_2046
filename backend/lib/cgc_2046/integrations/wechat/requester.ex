@@ -16,10 +16,13 @@ defmodule Cgc2046.Integrations.Wechat.Requester do
              {Tesla.Adapter.Finch, name: WeChat.Finch}
            )
 
+  @retry_delay Application.compile_env(:cgc_2046, :wechat_tesla_retry_delay_ms, 500)
+  @retry_max_delay Application.compile_env(:cgc_2046, :wechat_tesla_retry_max_delay_ms, 2_000)
+
   @retry_options [
-    delay: 500,
+    delay: @retry_delay,
     max_retries: 3,
-    max_delay: 2_000,
+    max_delay: @retry_max_delay,
     should_retry: &WeChat.Utils.request_should_retry/1
   ]
 
