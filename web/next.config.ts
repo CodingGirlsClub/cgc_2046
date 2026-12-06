@@ -36,6 +36,13 @@ const nextConfig: NextConfig = {
 	output: "standalone",
 	experimental: {
 		agentUpgrade: "security",
+		optimizePackageImports: [
+			"@apollo/client",
+			"react-markdown",
+			"katex",
+			"next-intl",
+			"qrcode",
+		],
 	},
 	allowedDevOrigins: WEB_DEV_ORIGINS,
 	async rewrites() {

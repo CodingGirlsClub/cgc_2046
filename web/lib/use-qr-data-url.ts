@@ -8,7 +8,6 @@
  */
 
 import { useEffect, useState } from "react";
-import QRCode from "qrcode";
 
 interface Generated {
 	source: string;
@@ -22,7 +21,8 @@ export function useQrDataUrl(source: string | null, width: number): string | nul
 	useEffect(() => {
 		if (source === null) return;
 		let cancelled = false;
-		QRCode.toDataURL(source, { width, margin: 1 })
+		import("qrcode")
+			.then(({ default: QRCode }) => QRCode.toDataURL(source, { width, margin: 1 }))
 			.then((url) => {
 				if (!cancelled) setGenerated({ source, width, url });
 			})
