@@ -674,29 +674,36 @@ defmodule Cgc2046.Accounts.Invitation do
 
     workspace_id = Ash.Changeset.get_argument(changeset, :workspace_id)
 
-    Enum.reduce(course_ids, changeset, fn course_id, cs ->
-      course =
-        Cgc2046.Courses.Course
-        |> Ash.Query.filter(id == ^course_id and workspace_id == ^workspace_id)
-        |> Ash.read_one(authorize?: false, tenant: workspace_id)
+    if course_ids == [] do
+      changeset
+    else
+      case Cgc2046.Courses.Course
+           |> Ash.Query.filter(id in ^course_ids and workspace_id == ^workspace_id)
+           |> Ash.Query.select([:id])
+           |> Ash.read(authorize?: false, tenant: workspace_id, page: false) do
+        {:ok, found_courses} ->
+          found_ids = MapSet.new(found_courses, & &1.id)
 
-      case course do
-        {:ok, nil} ->
-          Ash.Changeset.add_error(cs,
-            field: :prep_course_ids,
-            message: "课程 #{course_id} 不存在于目标工作台"
-          )
-
-        {:ok, _course} ->
-          cs
+          Enum.reduce(course_ids, changeset, fn course_id, cs ->
+            if MapSet.member?(found_ids, course_id) do
+              cs
+            else
+              Ash.Changeset.add_error(cs,
+                field: :prep_course_ids,
+                message: "课程 #{course_id} 不存在于目标工作台"
+              )
+            end
+          end)
 
         {:error, _} ->
-          Ash.Changeset.add_error(cs,
-            field: :prep_course_ids,
-            message: "课程 #{course_id} 校验失败"
-          )
+          Enum.reduce(course_ids, changeset, fn course_id, cs ->
+            Ash.Changeset.add_error(cs,
+              field: :prep_course_ids,
+              message: "课程 #{course_id} 校验失败"
+            )
+          end)
       end
-    end)
+    end
   end
 
   graphql do

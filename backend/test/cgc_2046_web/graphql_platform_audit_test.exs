@@ -8,7 +8,7 @@ defmodule Cgc2046Web.GraphqlPlatformAuditTest do
   - 非平台管理员 forbidden（负向）
   """
 
-  use Cgc2046Web.ConnCase, async: false
+  use Cgc2046Web.ConnCase, async: true
 
   alias Cgc2046.AccountsFixtures, as: Fixtures
   alias Cgc2046.Workflows.{WorkflowDefinition, WorkflowRun}

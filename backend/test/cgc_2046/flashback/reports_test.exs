@@ -2,7 +2,7 @@ defmodule Cgc2046.Flashback.ReportsTest do
   @moduledoc """
   U5 KTD5：举报 + admin set_hidden + 信用字段 + 收件箱提取。
   """
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
 
   alias Cgc2046.Flashback.{Reports, Wishes}
   alias Cgc2046.Accounts.User

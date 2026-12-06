@@ -245,24 +245,42 @@ defmodule Cgc2046.Flashback.Reports do
   """
   @spec list_inbox_private_wishes() :: list(map())
   def list_inbox_private_wishes do
-    Wish
-    |> Ash.Query.filter(visibility == "private" and is_nil(deleted_at))
-    |> Ash.Query.sort(inserted_at: :desc)
-    |> Ash.read!(authorize?: false, page: false, load: [:person])
-    |> Enum.map(fn wish ->
+    wishes =
+      Wish
+      |> Ash.Query.filter(visibility == "private" and is_nil(deleted_at))
+      |> Ash.Query.sort(inserted_at: :desc)
+      |> Ash.read!(authorize?: false, page: false, load: [:person])
+
+    user_uuid_bins =
+      wishes
+      |> Enum.map(&Cgc2046.Flashback.WishAuthors.user_id/1)
+      |> Enum.reject(&is_nil/1)
+      |> Enum.uniq()
+      |> Enum.map(&Repo.uuid!/1)
+
+    contacts_by_user_id =
+      if user_uuid_bins == [] do
+        %{}
+      else
+        case Repo.query(
+               "SELECT id, phone, email FROM users WHERE id = ANY($1::uuid[])",
+               [user_uuid_bins]
+             ) do
+          {:ok, %{rows: rows}} ->
+            Map.new(rows, fn [id_bin, phone, email] ->
+              {id_bin, %{phone: phone, email: email}}
+            end)
+
+          _ ->
+            %{}
+        end
+      end
+
+    Enum.map(wishes, fn wish ->
       user_contact =
         case Cgc2046.Flashback.WishAuthors.user_id(wish) do
-          nil ->
-            nil
-
-          user_id ->
-            case Repo.query(
-                   "SELECT phone, email FROM users WHERE id = $1",
-                   [Repo.uuid!(user_id)]
-                 ) do
-              {:ok, %{rows: [[phone, email]]}} -> %{phone: phone, email: email}
-              _ -> nil
-            end
+          nil -> nil
+          user_id -> Map.get(contacts_by_user_id, Repo.uuid!(user_id))
         end
 
       %{
@@ -281,31 +299,43 @@ defmodule Cgc2046.Flashback.Reports do
   """
   @spec list_listed_wishes() :: list(map())
   def list_listed_wishes do
-    Wish
-    |> Ash.Query.filter(
-      visibility == "public" and not is_nil(listed_at) and is_nil(hidden_at) and
-        is_nil(deleted_at)
-    )
-    |> Ash.Query.sort(listed_at: :desc)
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.map(fn wish ->
-      %{rows: rows} =
-        Repo.query!(
-          """
-          SELECT
-            COUNT(*) FILTER (WHERE status IN ('published', 'corrected')),
-            COUNT(*) FILTER (WHERE status = 'draft')
-          FROM flashback_wish_echoes
-          WHERE wish_id = $1
-          """,
-          [Repo.uuid!(wish.id)]
-        )
+    wishes =
+      Wish
+      |> Ash.Query.filter(
+        visibility == "public" and not is_nil(listed_at) and is_nil(hidden_at) and
+          is_nil(deleted_at)
+      )
+      |> Ash.Query.sort(listed_at: :desc)
+      |> Ash.read!(authorize?: false, page: false)
 
+    wish_uuid_bins = Enum.map(wishes, &Repo.uuid!(&1.id))
+
+    echo_counts_by_wish_id =
+      if wish_uuid_bins == [] do
+        %{}
+      else
+        %{rows: rows} =
+          Repo.query!(
+            """
+            SELECT
+              wish_id,
+              COUNT(*) FILTER (WHERE status IN ('published', 'corrected')),
+              COUNT(*) FILTER (WHERE status = 'draft')
+            FROM flashback_wish_echoes
+            WHERE wish_id = ANY($1::uuid[])
+            GROUP BY wish_id
+            """,
+            [wish_uuid_bins]
+          )
+
+        Map.new(rows, fn [wish_id_bin, published_count, draft_count] ->
+          {wish_id_bin, {published_count, draft_count}}
+        end)
+      end
+
+    Enum.map(wishes, fn wish ->
       {published_echo_count, draft_echo_count} =
-        case rows do
-          [[published_count, draft_count]] -> {published_count, draft_count}
-          _ -> {0, 0}
-        end
+        Map.get(echo_counts_by_wish_id, Repo.uuid!(wish.id), {0, 0})
 
       %{
         wish_id: wish.id,

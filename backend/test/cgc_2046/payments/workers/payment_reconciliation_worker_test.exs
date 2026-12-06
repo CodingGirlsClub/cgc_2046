@@ -9,7 +9,7 @@ defmodule Cgc2046.Payments.Workers.PaymentReconciliationWorkerTest do
   - 拉取失败：告警 telemetry + 不抛（本地判定仍执行）。
   """
 
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
   use Oban.Testing, repo: Cgc2046.Repo
 
   alias Cgc2046.LlmGateway.PaymentOrders, as: LlmPaymentOrders

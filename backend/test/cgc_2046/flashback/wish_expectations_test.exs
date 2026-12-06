@@ -3,7 +3,7 @@ defmodule Cgc2046.Flashback.WishExpectationsTest do
   U2 KTD2:`期待` 动作的 voter 解析、去重、限频、登录合并、
   目标可见性（KTD9）、双指标分离。
   """
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
 
   alias Cgc2046.Flashback.WishExpectations
   alias Cgc2046.Flashback.Wishes

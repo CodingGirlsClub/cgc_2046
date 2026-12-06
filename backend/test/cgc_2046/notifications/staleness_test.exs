@@ -8,7 +8,7 @@ defmodule Cgc2046.Notifications.StalenessTest do
   以及 id 缺失 / 未知类型的兜底投递。
   """
 
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
 
   alias Cgc2046.Notifications.Staleness
 

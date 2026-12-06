@@ -13,7 +13,7 @@ defmodule Cgc2046Web.GraphqlAdminQueriesTest do
   - createWorkspace（自动版，带 ownerUserId/ownerEmail）：owner 参数化生效
   """
 
-  use Cgc2046Web.ConnCase, async: false
+  use Cgc2046Web.ConnCase, async: true
 
   alias Cgc2046.Accounts.AdminActionLog
   alias Cgc2046.Accounts.Invitation

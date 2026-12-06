@@ -45,7 +45,6 @@ defmodule Cgc2046.Flashback.Deletion do
     Person,
     QuoteLicense,
     Today,
-    Token,
     Tokens,
     Wish,
     WishComment,
@@ -158,50 +157,61 @@ defmodule Cgc2046.Flashback.Deletion do
     ])
 
     # 1. token 作废（链接失效）
-    Token
-    |> Ash.Query.for_read(:read)
-    |> Ash.Query.filter(person_id == ^person.id and is_nil(revoked_at))
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.each(fn token ->
-      token
-      |> Ash.Changeset.for_update(:update, %{})
-      |> Ash.Changeset.force_change_attribute(:revoked_at, DateTime.utc_now())
-      |> Ash.update!(authorize?: false)
-    end)
+    now = DateTime.utc_now()
+
+    Repo.query!(
+      "UPDATE flashback_tokens SET revoked_at = $2, updated_at = $2 WHERE person_id = $1 AND revoked_at IS NULL",
+      [Repo.uuid!(person.id), now]
+    )
 
     # 2. 回信删除（含寄出态）
     Today
     |> Ash.Query.for_read(:read)
     |> Ash.Query.filter(person_id == ^person.id)
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.each(&Ash.destroy!(&1, authorize?: false, action: :destroy))
+    |> Ash.bulk_destroy!(:destroy, %{},
+      authorize?: false,
+      strategy: [:atomic, :stream],
+      return_errors?: true
+    )
 
     # 3. 许愿三项（U8/KTD9）：本人许愿硬删（PIPL——含私有内容），其上的他人
     #    留言与附议随 wish 外键 on_delete 级联；本人在他人许愿上的留言/附议同删
     Wish
     |> Ash.Query.for_read(:read)
     |> Ash.Query.filter(person_id == ^person.id)
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.each(&Ash.destroy!(&1, authorize?: false, action: :destroy))
+    |> Ash.bulk_destroy!(:destroy, %{},
+      authorize?: false,
+      strategy: [:atomic, :stream],
+      return_errors?: true
+    )
 
     WishComment
     |> Ash.Query.for_read(:read)
     |> Ash.Query.filter(person_id == ^person.id)
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.each(&Ash.destroy!(&1, authorize?: false, action: :destroy))
+    |> Ash.bulk_destroy!(:destroy, %{},
+      authorize?: false,
+      strategy: [:atomic, :stream],
+      return_errors?: true
+    )
 
     WishEndorsement
     |> Ash.Query.for_read(:read)
     |> Ash.Query.filter(person_id == ^person.id)
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.each(&Ash.destroy!(&1, authorize?: false, action: :destroy))
+    |> Ash.bulk_destroy!(:destroy, %{},
+      authorize?: false,
+      strategy: [:atomic, :stream],
+      return_errors?: true
+    )
 
     # 4. 金句授权删除（R37：其 Quote 行与点赞随 FK on_delete: :delete_all 级联）
     QuoteLicense
     |> Ash.Query.for_read(:read)
     |> Ash.Query.filter(person_id == ^person.id)
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.each(&Ash.destroy!(&1, authorize?: false, action: :destroy))
+    |> Ash.bulk_destroy!(:destroy, %{},
+      authorize?: false,
+      strategy: [:atomic, :stream],
+      return_errors?: true
+    )
 
     # 6. outreach 个人字段匿名化（U8 能力；行保留承接分母聚合）
     :ok = Dispatch.anonymize_person(person.id)
@@ -210,8 +220,11 @@ defmodule Cgc2046.Flashback.Deletion do
     Answer
     |> Ash.Query.for_read(:read)
     |> Ash.Query.filter(person_id == ^person.id)
-    |> Ash.read!(authorize?: false, page: false)
-    |> Enum.each(&Ash.destroy!(&1, authorize?: false, action: :destroy))
+    |> Ash.bulk_destroy!(:destroy, %{},
+      authorize?: false,
+      strategy: [:atomic, :stream],
+      return_errors?: true
+    )
 
     # 5/8/9. slug 下线 + 账号解绑 + deleted_at 置位（一次 update）；卡片分享
     # 两列一并强清（#771：删除 = 分享链接即刻失效，标识不留残值）。
