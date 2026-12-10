@@ -15,7 +15,7 @@ import { pageRegistered, type RoutePlatform } from './platform-pages'
  * campaign 落地 Initiative：slug 由上线检查单（plan R16）创建，发布后不可改
  * （ADR-0014）——集中在这里，改一处即可。
  */
-export const CAMPAIGN_INITIATIVE_SLUG = 'hackerstart1024'
+export const CAMPAIGN_INITIATIVE_SLUG = 'hackerstart-common-good'
 
 
 /** campaign 页自身（发现页入口卡的落点；页清单登记见 src/domain/platform-pages.ts） */

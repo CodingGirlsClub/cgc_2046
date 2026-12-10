@@ -1,3 +1,3 @@
 export default definePageConfig({
-  navigationBarTitleText: 'Hacker Start 1024'
+  navigationBarTitleText: 'CGC 公益赋能计划'
 })
