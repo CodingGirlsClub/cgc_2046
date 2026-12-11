@@ -36,14 +36,16 @@ export default function CampaignPage() {
           <View className={styles.cta} data-testid='campaign-hero-join' onClick={() => openCampaignEntry(Taro, 'join')}>
             <Text className={styles.ctaText}>大学生报名</Text>
           </View>
-          <View className={`${styles.cta} ${styles.ctaGhost}`} data-testid='campaign-hero-volunteer' onClick={() => openCampaignEntry(Taro, 'volunteer')}>
-            <Text className={styles.ctaTextGhost}>成为导师 / 志愿者</Text>
-          </View>
+          {brandContactVisible && (
+            <View className={`${styles.cta} ${styles.ctaGhost}`} data-testid='campaign-hero-mentor' onClick={() => openCampaignEntry(Taro, 'mentor')}>
+              <Text className={styles.ctaTextGhost}>成为行业导师</Text>
+            </View>
+          )}
         </View>
       </View>
 
       <View className={styles.body}>
-        <Text className={styles.sectionTitle}>参与方式<Text className={styles.sectionEn}>{brandContactVisible ? 'THREE WAYS IN' : 'TWO WAYS IN'}</Text></Text>
+        <Text className={styles.sectionTitle}>参与方式<Text className={styles.sectionEn}>{brandContactVisible ? 'THREE WAYS IN' : 'ONE WAY IN'}</Text></Text>
 
         <View className={`${styles.card} ${styles.cardBorder}`} data-testid='campaign-entry-join' onClick={() => openCampaignEntry(Taro, 'join')}>
           <View className={styles.cardTop}>
@@ -54,14 +56,21 @@ export default function CampaignPage() {
           <Text className={styles.cardDesc}>面向全国高校不限专业招募。先参加 Design × FDE 系统训练营，再组队进入公益组织交付真实可用的设计与数字化项目。</Text>
         </View>
 
-        <View className={`${styles.card} ${styles.cardBorder}`} data-testid='campaign-entry-volunteer' onClick={() => openCampaignEntry(Taro, 'volunteer')}>
-          <View className={styles.cardTop}>
-            <Text className={styles.kicker}>VOLUNTEER</Text>
-            <Text className={styles.arrow}>›</Text>
+        {brandContactVisible && (
+          <View className={`${styles.card} ${styles.cardBorder}`} data-testid='campaign-entry-mentor' onClick={() => openCampaignEntry(Taro, 'mentor')}>
+            <View className={styles.cardTop}>
+              <Text className={styles.kicker}>MENTOR</Text>
+              <Text className={styles.arrow}>›</Text>
+            </View>
+            <Text className={styles.cardTitle}>成为行业导师与共建伙伴</Text>
+            <Text className={styles.cardDesc}>欢迎一线设计师、产品经理与 FDE 工程师担任项目导师，每周 1–2 小时参与需求把关、架构评审与交付护航。</Text>
+            <View className={styles.brandRow}>
+              <Text className={styles.brandEmail} data-testid='campaign-mentor-email'>{CAMPAIGN_BRAND_EMAIL}</Text>
+              <Button className={styles.copyButton} size='mini' data-testid='campaign-copy-mentor-email'>复制邮箱</Button>
+            </View>
+            <Text className={styles.cardNote}>导师与伙伴共建统一通道 · 48 小时内回复</Text>
           </View>
-          <Text className={styles.cardTitle}>成为行业导师 / 志愿者</Text>
-          <Text className={styles.cardDesc}>欢迎一线设计师、产品经理与 FDE 工程师担任项目导师，每周 1–2 小时参与需求把关、架构评审与交付护航。</Text>
-        </View>
+        )}
 
         {/* 公益组织需求对接与伙伴共建：出口 = 复制邮箱（小红书端整卡不渲染，遵循规范 2.5） */}
         {brandContactVisible && (

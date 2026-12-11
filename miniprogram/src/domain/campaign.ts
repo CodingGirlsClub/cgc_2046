@@ -8,7 +8,6 @@
  */
 
 import { buildInitiativeSharePath } from './share-route'
-import { VOLUNTEER_APPLY_PATH } from './recruitment'
 import { pageRegistered, type RoutePlatform } from './platform-pages'
 
 /**
@@ -34,14 +33,20 @@ export function campaignBrandContactVisible(platform: RoutePlatform): boolean {
 /** 品牌合作收件邮箱（与 web 端 R3 的 mailto 同址；小程序出口 = 复制而非 mailto） */
 export const CAMPAIGN_BRAND_EMAIL = 'partners@codingirlsclub.com'
 
-/** 三入口定死：参加一场 / 成为志愿者 / 品牌合作 */
-export type CampaignEntryKey = 'join' | 'volunteer' | 'brand'
+/** 三入口定死：大学生报名 / 行业导师与共建伙伴 / 公益组织与伙伴共建 */
+export type CampaignEntryKey = 'join' | 'mentor' | 'brand'
 
-/** 入口跳转目标；null = 无页面可跳（brand 走页内复制邮箱） */
+/**
+ * 入口跳转目标；null = 无页面可跳，走页内复制共建邮箱。
+ *
+ * 导师入口不再复用 Hacker Start 1024 的志愿者招募流（那条流只有场次主理人 /
+ * 教程研究员 / 活动教练三个职位，没有公益项目导师）；web 宣传页的「导师与伙伴
+ * 支持」出口同为共建邮箱，这里保持同一收件口。
+ */
 export function campaignEntryUrl(key: CampaignEntryKey): string | null {
   switch (key) {
     case 'join': return buildInitiativeSharePath(CAMPAIGN_INITIATIVE_SLUG)
-    case 'volunteer': return VOLUNTEER_APPLY_PATH
+    case 'mentor':
     case 'brand': return null
   }
 }
@@ -59,7 +64,7 @@ export function openCampaignPage(taro: CampaignTaro): void {
 }
 
 /**
- * 三入口的唯一落地口：join / volunteer 走 navigateTo；brand 复制邮箱。
+ * 三入口的唯一落地口：join 走 navigateTo；mentor / brand 复制共建邮箱。
  *
  * 小程序没有 web-view 业务域名，对外出口 = 剪贴板（先例 pages/openclacky）：
  * 复制成功由平台自带「内容已复制」toast，只有失败才自己提示。

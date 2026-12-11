@@ -80,8 +80,12 @@ describe('campaign 三入口（R19）', () => {
     expect(campaignEntryUrl('join')).toBe('/pages/initiative-detail/index?slug=hackerstart-common-good')
   })
 
-  it('「成为志愿者」→ 招募流页面（U10 承载，本单元只引用路径）', () => {
-    expect(campaignEntryUrl('volunteer')).toBe('/pages/volunteer-apply/index')
+  it('「成为行业导师」→ 复制共建邮箱，不再误入 Hacker Start 1024 志愿者招募流', () => {
+    expect(campaignEntryUrl('mentor')).toBeNull()
+    const taro = fakeTaro()
+    openCampaignEntry(taro, 'mentor')
+    expect(taro.setClipboardData).toHaveBeenCalledWith({ data: CAMPAIGN_BRAND_EMAIL })
+    expect(taro.navigateTo).not.toHaveBeenCalled()
   })
 
   it('「品牌合作」无页面可跳：复制邮箱而不是 navigateTo', () => {
@@ -92,13 +96,11 @@ describe('campaign 三入口（R19）', () => {
     expect(taro.navigateTo).not.toHaveBeenCalled()
   })
 
-  it('两个可跳入口各自 navigateTo 到自己的目标（不串台）', () => {
-    for (const key of ['join', 'volunteer'] as const) {
-      const taro = fakeTaro()
-      openCampaignEntry(taro, key)
-      expect(taro.navigateTo).toHaveBeenCalledWith({ url: campaignEntryUrl(key) })
-      expect(taro.setClipboardData).not.toHaveBeenCalled()
-    }
+  it('唯一可跳入口 join 走 navigateTo，不碰剪贴板', () => {
+    const taro = fakeTaro()
+    openCampaignEntry(taro, 'join')
+    expect(taro.navigateTo).toHaveBeenCalledWith({ url: campaignEntryUrl('join') })
+    expect(taro.setClipboardData).not.toHaveBeenCalled()
   })
 
   it('复制失败 → 提示手动记录（不静默、不抛）', async () => {
@@ -128,18 +130,24 @@ describe('campaign 页渲染（advisor-plans/010：小红书端不渲染品牌�
     }
   }
 
-  it('xhs 端：不渲染 PARTNERSHIP 卡（品牌邮箱出口属规范 2.5 禁止的站外联系方式），标题降级 TWO WAYS IN', async () => {
+  it('xhs 端：不渲染导师/伙伴邮箱出口，仅保留报名入口（ONE WAY IN）', async () => {
     const html = await renderCampaignPage('xhs')
+    expect(html).not.toContain('data-testid="campaign-entry-mentor"')
+    expect(html).not.toContain('data-testid="campaign-hero-mentor"')
     expect(html).not.toContain('data-testid="campaign-entry-brand"')
     expect(html).not.toContain('data-testid="campaign-copy-email"')
+    expect(html).not.toContain('data-testid="campaign-copy-mentor-email"')
     expect(html).not.toContain('复制邮箱')
     expect(html).not.toContain(CAMPAIGN_BRAND_EMAIL)
-    expect(html).toContain('TWO WAYS IN')
+    expect(html).toContain('ONE WAY IN')
     expect(html).not.toContain('THREE WAYS IN')
   })
 
-  it('wechat 端：仍渲染 PARTNERSHIP 卡（原样迁移，Owner 决策 1 只改三处硬违规点）', async () => {
+  it('wechat 端：报名 + 导师 + 伙伴三入口齐全（THREE WAYS IN）', async () => {
     const html = await renderCampaignPage('wechat')
+    expect(html).toContain('data-testid="campaign-entry-mentor"')
+    expect(html).toContain('data-testid="campaign-hero-mentor"')
+    expect(html).toContain('data-testid="campaign-copy-mentor-email"')
     expect(html).toContain('data-testid="campaign-entry-brand"')
     expect(html).toContain('data-testid="campaign-copy-email"')
     expect(html).toContain('THREE WAYS IN')
@@ -168,16 +176,18 @@ describe('campaign 页内容（weapp 渲染）', () => {
     }
   })
 
-  it('三入口卡齐全（JOIN / VOLUNTEER / PARTNERSHIP）且各带自己的标题', () => {
-    for (const text of ['>JOIN<', '>VOLUNTEER<', '>PARTNERSHIP<', '全国大学生报名与培养', '成为行业导师 / 志愿者', '公益组织需求对接与伙伴共建']) {
+  it('三入口卡齐全（JOIN / MENTOR / PARTNERSHIP）且各带自己的标题', () => {
+    for (const text of ['>JOIN<', '>MENTOR<', '>PARTNERSHIP<', '全国大学生报名与培养', '成为行业导师与共建伙伴', '公益组织需求对接与伙伴共建']) {
       expect(html).toContain(text)
     }
   })
 
   it('hero 两个 CTA 各就各位（报名 / 导师）', () => {
     expect(html).toContain('data-testid="campaign-hero-join"')
-    expect(html).toContain('data-testid="campaign-hero-volunteer"')
+    expect(html).toContain('data-testid="campaign-hero-mentor"')
+    expect(html).not.toContain('data-testid="campaign-hero-volunteer"')
     expect(html).toContain('大学生报名')
+    expect(html).toContain('成为行业导师')
   })
 
   it('品牌合作：页内展示邮箱 + 复制按钮（不用 mailto）', () => {
