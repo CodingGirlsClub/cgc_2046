@@ -394,7 +394,7 @@ fn closed_course_and_badge_gates_hide_enroll_button(cx: &mut TestAppContext) {
 
 #[gpui_kit::test]
 fn closed_badge_event_hides_enroll_button(cx: &mut TestAppContext) {
-    let mut detail = sample_detail("public");
+    let mut detail = EventDetail::from_summary(&summary("public"));
     detail.enrollment_badge = Some("closed".into());
     let (handle, _root) = open_enrollment_area_with_detail(cx, detail, None);
     cx.update_window(handle, |_, window, cx| {
