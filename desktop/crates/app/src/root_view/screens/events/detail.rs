@@ -456,6 +456,26 @@ pub(in crate::root_view) fn render_enrollment_area(
             .child(translate(language, Key::EventsEnrollErrorNotOpen))
             .into_any_element();
     }
+    if matches!(detail.enrollment_badge.as_deref(), Some("full" | "closed")) {
+        let label = translate(
+            language,
+            if detail.enrollment_badge.as_deref() == Some("full") {
+                Key::EventsEnrollCapacityFull
+            } else {
+                Key::EventsEnrollDeadlinePassed
+            },
+        );
+        return div()
+            .id("events-enroll-badge-gate")
+            .test_support()
+            .role(Role::Status)
+            .aria_label(label.to_string())
+            .mt(space(2))
+            .text_size(px(12.0))
+            .text_color(palette.ink_3)
+            .child(label)
+            .into_any_element();
+    }
 
     let public_face = ctx
         .current

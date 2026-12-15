@@ -226,6 +226,7 @@ fn course_pages_project_detail_and_catalog_rows() {
         workspace_id: Some("ws-1".into()),
         pricing_enabled: false,
         enrollment_policy: "open".into(),
+        enrollment_badge: None,
         available_price_tiers: Vec::new(),
         enrollment_status: Some("confirmed".into()),
         revision_number: Some(7),

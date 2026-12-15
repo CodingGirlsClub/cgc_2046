@@ -104,6 +104,7 @@ const MY_ENROLLMENT_STATUS_LABEL: Record<MyEnrollmentStatus, string> = {
 const TRANSITION_LABEL: Record<EventTransition, string> = {
   launch: "transitionLaunch",
   close: "transitionClose",
+  reopen: "transitionReopen",
   cancel: "transitionCancel",
 };
 
@@ -128,7 +129,7 @@ function friendlyOfferingError(
   if (/ends_at must be after starts_at/.test(raw)) {
     return "scheduleOrderError";
   }
-  if (/cannot (launch|close|cancel) from status=/.test(raw)) {
+  if (/cannot (launch|close|cancel|reopen) from status=/.test(raw)) {
     return "saveStateError";
   }
   if (/failed: status changed concurrently/.test(raw)) {
@@ -1204,7 +1205,7 @@ export function OfferingDetailPage({
       cancelled = true;
     };
   }, [id, kind, manage, t]);
-  const transitions = offering ? allowedTransitions(offering.status) : [];
+  const transitions = offering ? allowedTransitions(offering.status, kind) : [];
   const label = OFFERING_LABEL[kind];
   const base = `/w/${slug}/${kind === "event" ? "events" : "courses"}`;
 
@@ -1571,6 +1572,9 @@ export function OfferingDetailPage({
             enrollmentPolicy: res.result.enrollmentPolicy,
             capacity: res.result.capacity,
             registrationDeadline: res.result.registrationDeadline,
+            ...(res.result.enrollmentBadge !== undefined
+              ? { enrollmentBadge: res.result.enrollmentBadge }
+              : {}),
             startsAt: res.result.startsAt ?? null,
             endsAt: res.result.endsAt ?? null,
             initiativeId: res.result.initiativeId ?? null,
@@ -1638,9 +1642,16 @@ export function OfferingDetailPage({
       if (res.result) {
         setState({
           id: offering.id,
-          row: { ...offering, status: res.result.status },
+          row: {
+            ...offering,
+            status: res.result.status,
+            ...(res.result.enrollmentBadge !== undefined
+              ? { enrollmentBadge: res.result.enrollmentBadge }
+              : {}),
+          },
           error: null,
         });
+        setConfirmingTransition(null);
       } else {
         setSaveMessage(
           offeringErrorText(

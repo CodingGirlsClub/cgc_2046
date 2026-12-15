@@ -24,6 +24,7 @@ import {
 	LIST_EVENT_ENROLLMENTS,
 	MY_COURSE_ENROLLMENT,
 	MY_EVENT_ENROLLMENT,
+	REOPEN_COURSE,
 	UPDATE_COURSE,
 	UPDATE_EVENT,
 } from "./graphql/events";
@@ -31,6 +32,7 @@ import {
 	MY_ACTIVE_ENROLLMENTS,
 	type ActiveEnrollmentRow,
 } from "./graphql/participations";
+import type { DocumentNode } from "@apollo/client";
 import { client } from "./apollo-client";
 
 /**
@@ -146,16 +148,21 @@ export function venueDraftToJson(venue: VenueInfo | null | undefined): string | 
 }
 
 /** 状态机动作（详情页按钮） */
-export type EventTransition = "launch" | "close" | "cancel";
+export type EventTransition = "launch" | "close" | "cancel" | "reopen";
 
-/** 后端状态机允许的动作（乐观前置守卫；后端仍会复验）。draft 仅 launch（后端
- * 只允许 open→cancel，draft 取消走删除语义 v1 不提供）。 */
-export function allowedTransitions(status: EventStatus): EventTransition[] {
+/** 后端状态机允许的动作（乐观前置守卫；后端仍会复验）。
+ * draft 仅 launch；open 可 close/cancel；course 的 closed 可 reopen（event 保持不可逆）。 */
+export function allowedTransitions(
+	status: EventStatus,
+	kind?: OfferingKind,
+): EventTransition[] {
 	switch (status) {
 		case "draft":
 			return ["launch"];
 		case "open":
 			return ["close", "cancel"];
+		case "closed":
+			return kind === "course" ? ["reopen"] : [];
 		default:
 			return [];
 	}
@@ -213,11 +220,15 @@ const MUTATION_BY_KIND = {
 		update: UPDATE_COURSE,
 		launch: LAUNCH_COURSE,
 		close: CLOSE_COURSE,
+		reopen: REOPEN_COURSE,
 		cancel: CANCEL_COURSE,
 	},
-};
+} as const;
 
-const MUTATION_FIELDS: Record<OfferingKind, Record<"create" | "update" | EventTransition, string>> = {
+const MUTATION_FIELDS: Record<
+	OfferingKind,
+	Partial<Record<"create" | "update" | EventTransition, string>>
+> = {
 	event: {
 		create: "createEvent",
 		update: "updateEvent",
@@ -230,6 +241,7 @@ const MUTATION_FIELDS: Record<OfferingKind, Record<"create" | "update" | EventTr
 		update: "updateCourse",
 		launch: "launchCourse",
 		close: "closeCourse",
+		reopen: "reopenCourse",
 		cancel: "cancelCourse",
 	},
 };
@@ -274,9 +286,8 @@ export async function createOffering(
 	});
 
 	const result = data as unknown as Record<string, OfferingMutationResult>;
-	return (
-		result[MUTATION_FIELDS[kind].create] ?? { result: null, errors: [] }
-	);
+	const field = MUTATION_FIELDS[kind].create ?? "";
+	return result[field] ?? { result: null, errors: [] };
 }
 
 export async function updateOffering(
@@ -301,26 +312,44 @@ export async function updateOffering(
 	});
 
 	const result = data as unknown as Record<string, OfferingMutationResult>;
-	return (
-		result[MUTATION_FIELDS[kind].update] ?? { result: null, errors: [] }
-	);
+	const field = MUTATION_FIELDS[kind].update ?? "";
+	return result[field] ?? { result: null, errors: [] };
 }
+
+const TRANSITION_MUTATION_BY_KIND: Record<
+	OfferingKind,
+	Partial<Record<EventTransition, DocumentNode>>
+> = {
+	event: {
+		launch: LAUNCH_EVENT,
+		close: CLOSE_EVENT,
+		cancel: CANCEL_EVENT,
+	},
+	course: {
+		launch: LAUNCH_COURSE,
+		close: CLOSE_COURSE,
+		reopen: REOPEN_COURSE,
+		cancel: CANCEL_COURSE,
+	},
+};
 
 export async function transitionOffering(
 	id: string,
 	kind: OfferingKind,
 	transition: EventTransition,
 ): Promise<OfferingMutationResult> {
+	const mutation = TRANSITION_MUTATION_BY_KIND[kind][transition];
+	const field = MUTATION_FIELDS[kind][transition];
+	if (!mutation || !field) {
+		throw new Error(`unsupported transition ${transition} for ${kind}`);
+	}
 	const { data } = await client.mutate({
-		mutation: MUTATION_BY_KIND[kind][transition],
+		mutation,
 		variables: { id },
 	});
 
 	const result = data as unknown as Record<string, OfferingMutationResult>;
-	return (
-		result[MUTATION_FIELDS[kind][transition]] ??
-		{ result: null, errors: [] }
-	);
+	return result[field] ?? { result: null, errors: [] };
 }
 
 /** pending 报名数（request 策略待审批；详情页报名数据视图） */

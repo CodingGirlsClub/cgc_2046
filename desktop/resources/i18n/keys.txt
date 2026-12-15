@@ -21,6 +21,7 @@ courses.public.title
 courses.public_detail.title
 courses.public_learning.title
 courses.enroll.invite_required
+courses.enroll.not_open
 courses.site_tree.enroll_to_unlock
 nav.site_tree.search
 nav.site_tree.empty
@@ -136,6 +137,8 @@ events.enroll.status.expired
 events.enroll.error.duplicate
 events.enroll.error.not_open
 events.enroll.error.full
+events.enroll.deadline_passed
+events.enroll.capacity_full
 events.enroll.error.invite_required
 events.enroll.error.tier_required
 events.enroll.error.tier_unavailable

@@ -647,6 +647,25 @@ defmodule Cgc2046.Events.Event do
          skip_unless: &__MODULE__.capacity_or_deadline_changed?/2}
       )
 
+      # 对已 open 活动改 capacity / registration_deadline 时同事务回写名额账本，
+      # 消除管理员延长/清空报名截止后、Oban 异步投递前的短窗拒绝（#587 同源纪律）。
+      change(fn changeset, _context ->
+        if capacity_or_deadline_changed?(changeset, nil) do
+          Ash.Changeset.after_action(changeset, fn _cs, event ->
+            if event.status == :open do
+              case Cgc2046.Admission.CapacityLedger.sync_from_offering(event) do
+                :ok -> {:ok, event}
+                {:error, reason} -> {:error, reason}
+              end
+            else
+              {:ok, event}
+            end
+          end)
+        else
+          changeset
+        end
+      end)
+
       change(
         {Cgc2046.Workflows.SignalEmitter,
          type: "event.schedule_changed",

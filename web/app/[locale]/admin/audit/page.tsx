@@ -165,6 +165,7 @@ const ACTION_LABEL: Record<string, string> = {
 	admin_course_update: "actionAdminCourseUpdate",
 	admin_course_launch: "actionAdminCourseLaunch",
 	admin_course_close: "actionAdminCourseClose",
+	admin_course_reopen: "actionAdminCourseReopen",
 	admin_course_cancel: "actionAdminCourseCancel",
 };
 

@@ -7,6 +7,7 @@ const adminLib = vi.hoisted(() => ({
 	adminCancelCourse: vi.fn(),
 	adminCloseCourse: vi.fn(),
 	adminLaunchCourse: vi.fn(),
+	adminReopenCourse: vi.fn(),
 	adminUpdateCourse: vi.fn(),
 	fetchAdminCourse: vi.fn(),
 	fetchAdminCourses: vi.fn(),
@@ -208,7 +209,7 @@ describe("/admin/courses 列表与定位", () => {
 });
 
 describe("生命周期操作可见性矩阵", () => {
-	it("draft 只有发布；open 有结束 + 取消；终态无生命周期按钮", async () => {
+	it("draft 只有发布；open 有结束 + 取消；closed 有重新开放", async () => {
 		render(<AdminCoursesPage />);
 
 		const draftRow = (await screen.findByText("draft-course")).closest("tr")!;
@@ -218,14 +219,38 @@ describe("生命周期操作可见性矩阵", () => {
 		expect(within(draftRow).getByRole("button", { name: "发布" })).toBeInTheDocument();
 		expect(within(draftRow).queryByRole("button", { name: "结束" })).toBeNull();
 		expect(within(draftRow).queryByRole("button", { name: "取消课程" })).toBeNull();
+		expect(within(draftRow).queryByRole("button", { name: "重新开放" })).toBeNull();
 
 		expect(within(openRow).getByRole("button", { name: "结束" })).toBeInTheDocument();
 		expect(within(openRow).getByRole("button", { name: "取消课程" })).toBeInTheDocument();
 		expect(within(openRow).queryByRole("button", { name: "发布" })).toBeNull();
+		expect(within(openRow).queryByRole("button", { name: "重新开放" })).toBeNull();
 
 		expect(within(closedRow).queryByRole("button", { name: "发布" })).toBeNull();
 		expect(within(closedRow).queryByRole("button", { name: "结束" })).toBeNull();
 		expect(within(closedRow).queryByRole("button", { name: "取消课程" })).toBeNull();
+		expect(within(closedRow).getByRole("button", { name: "重新开放" })).toBeInTheDocument();
+	});
+
+	it("重新开放成功：列表行状态切回 open", async () => {
+		adminLib.adminReopenCourse.mockResolvedValue({
+			result: { id: "c-closed", slug: "closed-course", status: "open" },
+			errors: [],
+		});
+		adminLib.fetchAdminCourses
+			.mockResolvedValueOnce([DRAFT_ROW, OPEN_ROW, CLOSED_ROW])
+			.mockResolvedValue([DRAFT_ROW, OPEN_ROW, { ...CLOSED_ROW, status: "open" }]);
+
+		render(<AdminCoursesPage />);
+		const closedRow = (await screen.findByText("closed-course")).closest("tr")!;
+		fireEvent.click(within(closedRow).getByRole("button", { name: "重新开放" }));
+
+		await waitFor(() =>
+			expect(adminLib.adminReopenCourse).toHaveBeenCalledWith("c-closed"),
+		);
+		await waitFor(() =>
+			expect(within(closedRow).getByRole("button", { name: "结束" })).toBeInTheDocument(),
+		);
 	});
 
 	it("发布成功：列表行状态切为 open", async () => {

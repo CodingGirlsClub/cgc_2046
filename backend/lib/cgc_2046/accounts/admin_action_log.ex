@@ -87,6 +87,7 @@ defmodule Cgc2046.Accounts.AdminActionLog do
           :admin_course_update,
           :admin_course_launch,
           :admin_course_close,
+          :admin_course_reopen,
           :admin_course_cancel,
           # 闪念间触达运营（R1/R2，PlatformAdmin 确认流工具）：批量发送与
           # 单人重发各一行（metadata 带场次/模板/通道/入队计数，非每人一行）

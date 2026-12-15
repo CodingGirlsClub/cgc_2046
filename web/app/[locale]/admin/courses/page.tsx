@@ -37,6 +37,7 @@ import {
 	adminCancelCourse,
 	adminCloseCourse,
 	adminLaunchCourse,
+	adminReopenCourse,
 	adminUpdateCourse,
 	fetchAdminCourse,
 	fetchAdminCourses,
@@ -734,6 +735,18 @@ function AdminCoursesContent() {
 															{t("courseCancel")}
 														</button>
 													</>
+												) : null}
+												{row.status === "closed" ? (
+													<button
+														type="button"
+														className="l-btn-outline"
+														disabled={busy === row.id}
+														onClick={() =>
+															void runMutation(row.id, () => adminReopenCourse(row.id))
+														}
+													>
+														{t("courseReopen")}
+													</button>
 												) : null}
 											</td>
 										</tr>

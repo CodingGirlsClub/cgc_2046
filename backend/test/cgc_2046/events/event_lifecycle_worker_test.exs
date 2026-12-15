@@ -25,6 +25,15 @@ defmodule Cgc2046.Events.EventLifecycleWorkerTest do
       )
   end
 
+  defp set_ends_at(table, id, offset_hours) do
+    {:ok, _} =
+      Ecto.Adapters.SQL.query(
+        Cgc2046.Repo,
+        "UPDATE #{table} SET ends_at = NOW() + ($2 || ' hours')::interval WHERE id = $1",
+        [Ecto.UUID.dump!(id), Integer.to_string(offset_hours)]
+      )
+  end
+
   defp status_of(resource, id), do: Ash.get!(resource, id, authorize?: false).status
 
   # event.ended 信号按实体 id 计数（cancel 与 close 同发 event.ended，D4 语义）
@@ -34,35 +43,33 @@ defmodule Cgc2046.Events.EventLifecycleWorkerTest do
     |> Enum.count(&(get_in(&1.args, ["data", "event_id"]) == event_id))
   end
 
-  test "deadline 过点的 open Event/Course 被 close，未过点/无截止不动" do
+  test "仅 ends_at 过点的 open Event/Course 被 close；registration_deadline 过点不自动关闭" do
     admin = Fixtures.platform_admin()
     workspace = Fixtures.create_workspace(admin)
 
-    overdue_event = EventFixtures.create_event(workspace, admin)
-    overdue_course = EventFixtures.create_course(workspace, admin)
-    future_event = EventFixtures.create_event(workspace, admin)
-    no_deadline_event = EventFixtures.create_event(workspace, admin)
+    ended_event = EventFixtures.create_event(workspace, admin)
+    ended_course = EventFixtures.create_course(workspace, admin)
+    deadline_passed_event = EventFixtures.create_event(workspace, admin)
+    deadline_passed_course = EventFixtures.create_course(workspace, admin)
+    future_ends_course = EventFixtures.create_course(workspace, admin)
 
-    backdate_deadline("events", overdue_event.id, "1 hour")
-    backdate_deadline("courses", overdue_course.id, "1 hour")
-    backdate_deadline("events", future_event.id, "-1 hour")
-
-    {:ok, _} =
-      Ecto.Adapters.SQL.query(
-        Cgc2046.Repo,
-        "UPDATE events SET registration_deadline = NULL WHERE id = $1",
-        [Ecto.UUID.dump!(no_deadline_event.id)]
-      )
+    set_ends_at("events", ended_event.id, -1)
+    set_ends_at("courses", ended_course.id, -1)
+    backdate_deadline("events", deadline_passed_event.id, "1 hour")
+    backdate_deadline("courses", deadline_passed_course.id, "1 hour")
+    backdate_deadline("courses", future_ends_course.id, "1 hour")
+    set_ends_at("courses", future_ends_course.id, 24)
 
     assert :ok = perform_job(EventLifecycleWorker, %{})
 
-    assert status_of(Event, overdue_event.id) == :closed
-    assert status_of(Course, overdue_course.id) == :closed
-    assert status_of(Event, future_event.id) == :open
-    assert status_of(Event, no_deadline_event.id) == :open
+    assert status_of(Event, ended_event.id) == :closed
+    assert status_of(Course, ended_course.id) == :closed
+    assert status_of(Event, deadline_passed_event.id) == :open
+    assert status_of(Course, deadline_passed_course.id) == :open
+    assert status_of(Course, future_ends_course.id) == :open
   end
 
-  test "无成班判定且无报名截止的 open 活动在 ends_at 过点关闭（押金场进 no-show 结算的前提）" do
+  test "无成班判定的 open 活动在 ends_at 过点关闭（含押金场与有 deadline 场，押金场进 no-show 结算的前提）" do
     admin = Fixtures.platform_admin()
     workspace = Fixtures.create_workspace(admin)
 
@@ -73,7 +80,7 @@ defmodule Cgc2046.Events.EventLifecycleWorkerTest do
         ends_at: DateTime.add(DateTime.utc_now(), -1, :hour)
       })
 
-    # 对照：有 deadline 的仍在 deadline 关闭（ends_at 未过点也关）
+    # 对照：有 deadline 已过但 ends_at 仍在未来 → 保持 open（报名由 deadline 守卫拦截，不提前关场）
     deadline_event =
       EventFixtures.create_event(workspace, admin, %{
         ends_at: DateTime.add(DateTime.utc_now(), 10, :day)
@@ -81,7 +88,7 @@ defmodule Cgc2046.Events.EventLifecycleWorkerTest do
 
     backdate_deadline("events", deadline_event.id, "1 hour")
 
-    # 对照：min_participants 非空 + 无截止 + ends_at 已过 → 不受新分支影响
+    # 对照：min_participants 非空 + 无截止 + ends_at 已过 → pending 未成班，不走直接 close
     qualified_shaped =
       EventFixtures.create_event(workspace, admin, %{
         min_participants: 2,
@@ -99,7 +106,7 @@ defmodule Cgc2046.Events.EventLifecycleWorkerTest do
     assert :ok = perform_job(EventLifecycleWorker, %{})
 
     assert status_of(Event, deposit_shaped.id) == :closed
-    assert status_of(Event, deadline_event.id) == :closed
+    assert status_of(Event, deadline_event.id) == :open
     assert status_of(Event, qualified_shaped.id) == :open
     assert status_of(Event, future_ends.id) == :open
   end
@@ -108,7 +115,7 @@ defmodule Cgc2046.Events.EventLifecycleWorkerTest do
     admin = Fixtures.platform_admin()
     workspace = Fixtures.create_workspace(admin)
     event = EventFixtures.create_event(workspace, admin)
-    backdate_deadline("events", event.id, "1 hour")
+    set_ends_at("events", event.id, -1)
 
     assert :ok = perform_job(EventLifecycleWorker, %{})
     assert :ok = perform_job(EventLifecycleWorker, %{})

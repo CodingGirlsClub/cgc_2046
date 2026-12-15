@@ -3,6 +3,7 @@
     "attendance_already_checked_in",
     "attendance_invalid_code",
     "attendance_rate_limited",
+    "course_ends_at_passed",
     "course_slug_locked",
     "course_slug_taken",
     "database_error",
