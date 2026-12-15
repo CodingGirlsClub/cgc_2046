@@ -189,10 +189,8 @@ pub(in crate::root_view) fn render_course_detail(
                             .text_color(palette.danger)
                             .child(label)
                             .into_any_element()
-                    } else if matches!(
-                        detail.enrollment_badge.as_deref(),
-                        Some("full" | "closed")
-                    ) {
+                    } else if matches!(detail.enrollment_badge.as_deref(), Some("full" | "closed"))
+                    {
                         let label = translate(
                             language,
                             if detail.enrollment_badge.as_deref() == Some("full") {

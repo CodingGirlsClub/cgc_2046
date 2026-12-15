@@ -333,7 +333,11 @@ fn invite_only_course_explains_the_gate(cx: &mut TestAppContext) {
 #[gpui_kit::test]
 fn closed_course_and_badge_gates_hide_enroll_button(cx: &mut TestAppContext) {
     for (course_status, badge, expected_label) in [
-        ("closed", Some("enrolling"), "Enrollment is not open for this course"),
+        (
+            "closed",
+            Some("enrolling"),
+            "Enrollment is not open for this course",
+        ),
         (
             "open",
             Some("closed"),
