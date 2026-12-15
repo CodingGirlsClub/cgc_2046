@@ -179,10 +179,36 @@ pub(in crate::root_view) fn render_course_detail(
                             .child(translate(language, Key::CoursesEnrollInviteRequired))
                             .into_any_element()
                     } else if detail.status != "open" {
+                        let label = translate(language, Key::CoursesEnrollNotOpen);
                         div()
+                            .id("course-enroll-not-open")
+                            .test_support()
+                            .role(Role::Status)
+                            .aria_label(label.to_string())
                             .text_size(px(12.0))
                             .text_color(palette.danger)
-                            .child(translate(language, Key::EventsEnrollErrorNotOpen))
+                            .child(label)
+                            .into_any_element()
+                    } else if matches!(
+                        detail.enrollment_badge.as_deref(),
+                        Some("full" | "closed")
+                    ) {
+                        let label = translate(
+                            language,
+                            if detail.enrollment_badge.as_deref() == Some("full") {
+                                Key::EventsEnrollCapacityFull
+                            } else {
+                                Key::EventsEnrollDeadlinePassed
+                            },
+                        );
+                        div()
+                            .id("course-enroll-badge-gate")
+                            .test_support()
+                            .role(Role::Status)
+                            .aria_label(label.to_string())
+                            .text_size(px(12.0))
+                            .text_color(palette.ink_3)
+                            .child(label)
                             .into_any_element()
                     } else {
                         let selected_tier = ctx.selected_tier.clone();

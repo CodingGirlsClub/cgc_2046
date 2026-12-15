@@ -239,12 +239,18 @@ defmodule Cgc2046Web.GraphqlAdminOfferingGovernanceTest do
 
       assert closed["status"] == "closed"
 
+      assert %{"data" => %{"adminReopenCourse" => %{"result" => reopened, "errors" => []}}} =
+               graphql(status_mutation("adminReopenCourse", close_course.id), token)
+
+      assert reopened["status"] == "open"
+
       assert audit_row(graphql(audit_query("admin_course_update"), token), draft.id)["actorId"] ==
                admin.id
 
       assert audit_row(graphql(audit_query("admin_course_launch"), token), draft.id)
       assert audit_row(graphql(audit_query("admin_course_cancel"), token), cancel_course.id)
       assert audit_row(graphql(audit_query("admin_course_close"), token), close_course.id)
+      assert audit_row(graphql(audit_query("admin_course_reopen"), token), close_course.id)
     end
 
     test "非平台管理员（工作台 Owner）调用被拒" do

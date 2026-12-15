@@ -681,6 +681,15 @@ type CancelCourseResult {
   errors: [MutationError!]!
 }
 
+"The result of the :reopen_course mutation"
+type ReopenCourseResult {
+  "The successful result of the mutation"
+  result: Course
+
+  "Any errors generated, if the mutation failed"
+  errors: [MutationError!]!
+}
+
 "The result of the :close_course mutation"
 type CloseCourseResult {
   "The successful result of the mutation"
@@ -5975,6 +5984,9 @@ type RootMutationType {
   "平台管理员：结束课程（open → closed；发 course.ended 信号）"
   adminCloseCourse(id: ID!): AdminCoursePayload
 
+  "平台管理员：重新开放课程（closed → open；同步名额账本缓存）"
+  adminReopenCourse(id: ID!): AdminCoursePayload
+
   "平台管理员：取消课程（open → cancelled；报名\/退款按既有取消链路异步处理）"
   adminCancelCourse(id: ID!): AdminCoursePayload
 
@@ -6404,6 +6416,9 @@ type RootMutationType {
 
   "结束课程：open → closed，发 course.ended 信号"
   closeCourse(id: ID!): CloseCourseResult!
+
+  "重新开放课程：closed → open，同事务同步名额账本缓存"
+  reopenCourse(id: ID!): ReopenCourseResult!
 
   "取消课程：open → cancelled，发 course.ended 信号"
   cancelCourse(id: ID!): CancelCourseResult!

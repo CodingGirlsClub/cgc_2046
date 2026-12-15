@@ -226,6 +226,7 @@ fn open_course_detail(
                         workspace_id: Some("ws-1".into()),
                         pricing_enabled: false,
                         enrollment_policy: policy.into(),
+                        enrollment_badge: None,
                         available_price_tiers: Vec::new(),
                         enrollment_status: status.map(str::to_string),
                         revision_number: None,
@@ -324,6 +325,85 @@ fn invite_only_course_explains_the_gate(cx: &mut TestAppContext) {
                 .try_find_by_label("Invitation required for this course.")
                 .is_some(),
             "invite-only course must explain the gate"
+        );
+    })
+    .unwrap();
+}
+
+#[gpui_kit::test]
+fn closed_course_and_badge_gates_hide_enroll_button(cx: &mut TestAppContext) {
+    for (course_status, badge, expected_label) in [
+        ("closed", Some("enrolling"), "Enrollment is not open for this course"),
+        (
+            "open",
+            Some("closed"),
+            "Enrollment is closed and no longer accepts new submissions.",
+        ),
+        (
+            "open",
+            Some("full"),
+            "Capacity is full and no longer accepts new submissions.",
+        ),
+    ] {
+        let (handle, root) = open_course_detail(cx, "public", "open", None);
+        root.update(cx, |root, _| {
+            let mut service = cgc_courses::catalog::CourseDetailService::new(Arc::new(
+                cgc_courses::catalog::FakeCoursesApi::with_seed(1),
+            ));
+            service.adopt(cgc_courses::catalog::CourseDetail {
+                id: "c-1".into(),
+                title: "Gated course".into(),
+                description: None,
+                status: course_status.into(),
+                visibility: "public".into(),
+                workspace_id: Some("ws-1".into()),
+                pricing_enabled: false,
+                enrollment_policy: "open".into(),
+                enrollment_badge: badge.map(str::to_string),
+                available_price_tiers: Vec::new(),
+                enrollment_status: None,
+                revision_number: None,
+            });
+            root.state.course_detail = service;
+        });
+        cx.update_window(handle, |_, window, cx| {
+            window.render_frame(cx);
+            let paths = window
+                .elements()
+                .iter()
+                .map(|element| format!("{:?}", element.path()))
+                .collect::<Vec<_>>();
+            assert!(
+                !paths
+                    .iter()
+                    .any(|path| path.contains("Name(\"course-enroll-button\")")),
+                "gated course (status={course_status}, badge={badge:?}) must not offer enrollment: {paths:?}"
+            );
+            assert!(
+                window.try_find_by_label(expected_label).is_some(),
+                "expected gate label {expected_label:?} for status={course_status}, badge={badge:?}"
+            );
+        })
+        .unwrap();
+    }
+}
+
+#[gpui_kit::test]
+fn closed_badge_event_hides_enroll_button(cx: &mut TestAppContext) {
+    let mut detail = sample_detail("public");
+    detail.enrollment_badge = Some("closed".into());
+    let (handle, _root) = open_enrollment_area_with_detail(cx, detail, None);
+    cx.update_window(handle, |_, window, cx| {
+        window.render_frame(cx);
+        assert!(
+            window
+                .try_find_by_label("Enrollment is closed and no longer accepts new submissions.")
+                .is_some(),
+            "deadline-passed open event must show closed badge gate"
+        );
+        assert!(
+            window.try_find_by_label("Enroll").is_none(),
+            "deadline-passed open event must not render Enroll button"
         );
     })
     .unwrap();

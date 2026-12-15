@@ -18,6 +18,7 @@ import {
 	UPDATE_COURSE,
 	LAUNCH_EVENT,
 	CLOSE_EVENT,
+	REOPEN_COURSE,
 	CANCEL_EVENT,
 	PUBLIC_LIST_EVENTS,
 	PUBLIC_LIST_COURSES,
@@ -57,6 +58,10 @@ describe("events GraphQL 契约（对齐 event.ex/course.ex graphql 段 + schema
 		expect(print(CREATE_EVENT)).toContain("mutation CreateEvent($input: CreateEventInput!)");
 		expect(print(CREATE_COURSE)).toContain("mutation CreateCourse($input: CreateCourseInput!)");
 		expect(print(UPDATE_EVENT)).toContain("updateEvent(id: $id, input: $input)");
+		expect(print(UPDATE_EVENT)).toContain("enrollmentBadge");
+		expect(print(UPDATE_COURSE)).toContain("enrollmentBadge");
+		expect(print(REOPEN_COURSE)).toContain("reopenCourse(id: $id)");
+		expect(print(REOPEN_COURSE)).toContain("enrollmentBadge");
 		expect(print(LAUNCH_EVENT)).toContain("launchEvent(id: $id)");
 		expect(print(CLOSE_EVENT)).toContain("closeEvent(id: $id)");
 		expect(print(CANCEL_EVENT)).toContain("cancelEvent(id: $id)");
@@ -224,10 +229,13 @@ describe("成员读写面（U5/R14：Owner 表单预填与保存回读）", () =
 });
 
 describe("events 状态机前置守卫", () => {
-	it("draft 仅 launch；open 可 close/cancel；终态不可再动作（v1 不可逆）", () => {
+	it("draft 仅 launch；open 可 close/cancel；course 的 closed 可 reopen，event 终态不可逆", () => {
 		expect(allowedTransitions("draft")).toEqual(["launch"]);
 		expect(allowedTransitions("open").sort()).toEqual(["cancel", "close"]);
 		expect(allowedTransitions("closed")).toEqual([]);
+		expect(allowedTransitions("closed", "event")).toEqual([]);
+		expect(allowedTransitions("closed", "course")).toEqual(["reopen"]);
 		expect(allowedTransitions("cancelled")).toEqual([]);
+		expect(allowedTransitions("cancelled", "course")).toEqual([]);
 	});
 });

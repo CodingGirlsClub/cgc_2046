@@ -450,6 +450,25 @@ defmodule Cgc2046.Courses.Course do
          skip_unless: &__MODULE__.capacity_or_deadline_changed?/2}
       )
 
+      # 对已 open 课程改 capacity / registration_deadline 时同事务回写名额账本，
+      # 消除管理员清空/延长报名截止后、Oban 异步投递前的短窗拒绝（#587 同源纪律）。
+      change(fn changeset, _context ->
+        if capacity_or_deadline_changed?(changeset, nil) do
+          Ash.Changeset.after_action(changeset, fn _cs, course ->
+            if course.status == :open do
+              case Cgc2046.Admission.CapacityLedger.sync_from_offering(course) do
+                :ok -> {:ok, course}
+                {:error, reason} -> {:error, reason}
+              end
+            else
+              {:ok, course}
+            end
+          end)
+        else
+          changeset
+        end
+      end)
+
       # 治理写留痕（U1/KTD2）：平台管理员的 update 同事务落一行 admin_course_update
       # （闭集标量前后值），非平台管理员跳过。raise 型：留痕失败整体回滚（fail-closed）。
       change(
@@ -570,6 +589,60 @@ defmodule Cgc2046.Courses.Course do
       change(
         {Cgc2046.Accounts.Changes.LogAdminAction,
          action: :admin_course_close,
+         target_type: :course,
+         skip_unless: &Cgc2046.Accounts.Changes.LogAdminAction.platform_admin_actor?/2,
+         raise_on_failure?: true}
+      )
+    end
+
+    # closed → open：重新开放已结束课程。Course 无押金没收与活动级赞助级联，
+    # 允许管理员恢复因误关或旧版 registration_deadline 自动结束的课程；
+    # cancelled 仍为不可逆终态（已触发批量退款）。若 ends_at 已过，须先修改或
+    # 清空结课时间，避免重新开放后被 EventLifecycleWorker 再次自动关闭。
+    update :reopen do
+      description("重新开放课程：closed → open，同事务同步名额账本缓存")
+      require_atomic?(false)
+      accept([])
+
+      change(fn changeset, _context ->
+        Ash.Changeset.before_action(changeset, fn cs ->
+          ends_at = Ash.Changeset.get_data(cs, :ends_at)
+
+          if ends_at != nil and DateTime.compare(ends_at, DateTime.utc_now()) != :gt do
+            Ash.Changeset.add_error(
+              cs,
+              Cgc2046.Errors.BusinessError.exception(
+                message:
+                  "cannot reopen course after ends_at has passed; update or clear ends_at first",
+                code: "course_ends_at_passed",
+                fields: [:ends_at]
+              )
+            )
+          else
+            cs
+          end
+        end)
+      end)
+
+      change({StatusTransition.Change, from: :closed, to: :open})
+
+      change(fn changeset, _context ->
+        Ash.Changeset.after_action(changeset, fn _cs, course ->
+          case Cgc2046.Admission.CapacityLedger.sync_from_offering(course) do
+            :ok -> {:ok, course}
+            {:error, reason} -> {:error, reason}
+          end
+        end)
+      end)
+
+      change(
+        {Cgc2046.Workflows.SignalEmitter,
+         type: "offering.capacity_changed", payload: &__MODULE__.capacity_changed_payload/2}
+      )
+
+      change(
+        {Cgc2046.Accounts.Changes.LogAdminAction,
+         action: :admin_course_reopen,
          target_type: :course,
          skip_unless: &Cgc2046.Accounts.Changes.LogAdminAction.platform_admin_actor?/2,
          raise_on_failure?: true}
@@ -1000,6 +1073,7 @@ defmodule Cgc2046.Courses.Course do
       update(:update_course, :update)
       update(:launch_course, :launch)
       update(:close_course, :close)
+      update(:reopen_course, :reopen)
       update(:cancel_course, :cancel)
 
       # draft-only 删除（#676，ADR-0015）：授权面 = Owner ∪ 平台管理员（见 policies）。

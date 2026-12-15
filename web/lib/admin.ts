@@ -35,7 +35,7 @@ import type {
 } from "./graphql/admin";
 import {
   ADMIN_CANCEL_EVENT, ADMIN_CLOSE_EVENT, ADMIN_LAUNCH_EVENT, ADMIN_UPDATE_EVENT,
-  ADMIN_CANCEL_COURSE, ADMIN_CLOSE_COURSE, ADMIN_LAUNCH_COURSE, ADMIN_UPDATE_COURSE,
+  ADMIN_CANCEL_COURSE, ADMIN_CLOSE_COURSE, ADMIN_LAUNCH_COURSE, ADMIN_REOPEN_COURSE, ADMIN_UPDATE_COURSE,
   APPROVE_WORKSPACE_APPLICATION,
   CREATE_WORKSPACE_APPLICATION,
   DEMOTE_USER,
@@ -374,6 +374,15 @@ export async function adminCloseCourse(id: string): Promise<AdminCoursePayload> 
 		variables: { id },
 	});
 	return coursePayloadEnvelope(data?.adminCloseCourse);
+}
+
+/** 平台管理员：重新开放课程（closed → open；同步名额账本缓存） */
+export async function adminReopenCourse(id: string): Promise<AdminCoursePayload> {
+	const { data } = await client.mutate<{ adminReopenCourse: AdminCoursePayload }>({
+		mutation: ADMIN_REOPEN_COURSE,
+		variables: { id },
+	});
+	return coursePayloadEnvelope(data?.adminReopenCourse);
 }
 
 /**

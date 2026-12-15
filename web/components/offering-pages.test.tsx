@@ -42,12 +42,14 @@ vi.mock("@/lib/payment-errors", async () => {
 	};
 });
 vi.mock("@/lib/events", () => ({
-  allowedTransitions: (status: string) =>
+  allowedTransitions: (status: string, kind?: string) =>
     status === "draft"
       ? ["launch"]
       : status === "open"
         ? ["close", "cancel"]
-        : [],
+        : status === "closed" && kind === "course"
+          ? ["reopen"]
+          : [],
   canManageEvents: (myAbilities: string[] = []) =>
     myAbilities.includes("manage_events"),
   createOffering: mocks.createOffering,
@@ -1066,6 +1068,106 @@ describe("OfferingDetailPage 报名状态分叉（支付接续）", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("open + badge=closed 清空报名截止保存后，enrollmentBadge 就地刷新为 enrolling 并恢复报名按钮", async () => {
+    mocks.useWorkspaceBySlug.mockReturnValue({
+      ws: OWNER_WORKSPACE,
+      readOnlyVisitor: false,
+      loading: false,
+      error: null,
+      retry: vi.fn(),
+    });
+    mocks.fetchOffering.mockResolvedValueOnce({
+      id: "course-clear-deadline",
+      title: "科研设计",
+      status: "open",
+      visibility: "workspace",
+      enrollmentPolicy: "open",
+      registrationDeadline: "2026-01-01T12:00:00.000Z",
+      enrollmentBadge: "closed",
+      capacity: null,
+      confirmedCount: 0,
+    });
+    mocks.fetchMyEnrollment.mockResolvedValueOnce(null);
+    mocks.updateOffering.mockResolvedValueOnce({
+      result: {
+        id: "course-clear-deadline",
+        title: "科研设计",
+        status: "open",
+        visibility: "workspace",
+        enrollmentPolicy: "open",
+        registrationDeadline: null,
+        enrollmentBadge: "enrolling",
+        capacity: null,
+        confirmedCount: 0,
+      },
+      errors: [],
+    });
+
+    render(<OfferingDetailPage slug="demo" id="course-clear-deadline" kind="course" />);
+
+    expect(await screen.findByTestId("enrollment-badge-gate")).toHaveTextContent(
+      "报名已截止，不再接受新的报名。",
+    );
+    expect(screen.queryByRole("button", { name: "报名" })).not.toBeInTheDocument();
+
+    const deadlineInput = screen.getByLabelText("报名截止（留空 = 不设截止）");
+    fireEvent.change(deadlineInput, { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "保存元数据" }));
+
+    expect(await screen.findByRole("button", { name: "报名" })).toBeInTheDocument();
+    expect(screen.queryByTestId("enrollment-badge-gate")).not.toBeInTheDocument();
+  });
+
+  it("closed 课程管理员点击「重新开放」→ 调用 reopen 并恢复报名按钮", async () => {
+    mocks.useWorkspaceBySlug.mockReturnValue({
+      ws: OWNER_WORKSPACE,
+      readOnlyVisitor: false,
+      loading: false,
+      error: null,
+      retry: vi.fn(),
+    });
+    mocks.fetchOffering.mockResolvedValueOnce({
+      id: "course-reopen",
+      title: "已关课程",
+      status: "closed",
+      visibility: "workspace",
+      enrollmentPolicy: "open",
+      registrationDeadline: null,
+      enrollmentBadge: "enrolling",
+      capacity: null,
+      confirmedCount: 0,
+    });
+    mocks.fetchMyEnrollment.mockResolvedValueOnce(null);
+    mocks.transitionOffering.mockResolvedValueOnce({
+      result: {
+        id: "course-reopen",
+        title: "已关课程",
+        status: "open",
+        visibility: "workspace",
+        enrollmentPolicy: "open",
+        registrationDeadline: null,
+        enrollmentBadge: "enrolling",
+        capacity: null,
+        confirmedCount: 0,
+      },
+      errors: [],
+    });
+
+    render(<OfferingDetailPage slug="demo" id="course-reopen" kind="course" />);
+
+    expect(await screen.findByText("报名已关闭。")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "重新开放" }));
+
+    await waitFor(() => {
+      expect(mocks.transitionOffering).toHaveBeenCalledWith(
+        "course-reopen",
+        "course",
+        "reopen",
+      );
+    });
+    expect(await screen.findByRole("button", { name: "报名" })).toBeInTheDocument();
+  });
+
   it("英文 locale 已报名态渲染 CTA（回归：offerings en 键缺失 → MISSING_MESSAGE）", async () => {
     mocks.useWorkspaceBySlug.mockReturnValue({
       ws: WORKSPACE,
@@ -1673,7 +1775,11 @@ describe("OfferingDetailPage 生命周期调用链", () => {
         screen.queryByRole("button", { name: "取消" }),
       ).not.toBeInTheDocument();
       expect(screen.queryByText(/确认结束该/)).not.toBeInTheDocument();
-      expect(screen.getByText(/终态/)).toBeInTheDocument();
+      if (kind === "course") {
+        expect(screen.getByRole("button", { name: "重新开放" })).toBeInTheDocument();
+      } else {
+        expect(screen.getByText(/终态/)).toBeInTheDocument();
+      }
     },
   );
 
