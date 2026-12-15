@@ -18,6 +18,22 @@ develop→main 发布时把该段改名为 `## [发布日期]` 并重新立一�
 commit scope 平台化：`mp-wechat` / `mp-xhs` / `mp-dy`（取代笼统的 `miniprogram`）。
 ## [Unreleased]
 
+## [2026-12-15]
+
+### Added
+
+- [Web] 新增公开中英双语「公益赋能计划 · Design & FDE」活动页（`/hackerstart-common-good`）：hero、为什么、非营利组织、学员、节奏、FAQ、我们是谁、导师/伙伴、跟进；页眉入口与 sitemap 从已退役的 `hackerstart-1024` 改指新 slug（旧路由保留仍可直达）。
+
+### Changed
+
+- [Web] 懒加载二维码组件与 `CourseContentViewer`；`eslint` 启用缓存，`next.config.ts` 开启 `optimizePackageImports`。
+- [Backend] 消除若干 N+1 查询，flashback 操作改为批量；测试环境微信重试不再 sleep，25 个测试并行化。
+
+### Security
+
+- [Web] 升级 Next.js `16.4.2` → `16.4.6`（安全公告），`eslint-config-next` 同步至 `16.4.6`。
+- [Backend] 升级 `ash` 3.38.0 → 3.40.1、`ash_authentication` 4.15.1 → 4.15.4、`ash_postgres` 2.15.2 → 2.16.0、`ash_sql` 0.8.7 → 0.9.2、`phoenix` 1.8.17 → 1.8.18、`phoenix_live_view` 1.2.14 → 1.2.16、`ecto`/`ecto_sql` → 3.15.0、`plug` 1.20.4 → 1.20.5、`spark` 2.7.10 → 2.7.12、`db_connection` 2.10.2 → 2.10.3、`yaml_elixir` 2.12.2 → 2.13.0、`postgrex` 0.22.4 → 0.23.0、`req` 0.6.3 → 0.7.5、`joken` 2.7.0 → 2.8.0，清除 2026-12 `mix hex.audit` 告警（`EEF-CVE-2026-144442` 等）。
+
 ## [Desktop v0.1.0-dev.20261124]
 
 > 桌面客户端内测版由 tag `desktop-v*` 触发发布，不走 develop→main 的 Web/后端发布流程。
