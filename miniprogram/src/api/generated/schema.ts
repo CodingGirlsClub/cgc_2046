@@ -4884,6 +4884,14 @@ export type RejectWorkspaceApplicationResult = {
   result?: Maybe<WorkspaceApplication>;
 };
 
+/** The result of the :reopen_course mutation */
+export type ReopenCourseResult = {
+  /** Any errors generated, if the mutation failed */
+  errors: Array<MutationError>;
+  /** The successful result of the mutation */
+  result?: Maybe<Course>;
+};
+
 export type ReplaceProviderInput = {
   /** 待替换的旧订单（本人 pending 单） */
   orderId: Scalars['ID']['input'];
@@ -5085,6 +5093,8 @@ export type RootMutationType = {
   adminLaunchCourse?: Maybe<AdminCoursePayload>;
   /** 平台管理员：发布活动（draft → open；同工作台 launch action 语义） */
   adminLaunchEvent?: Maybe<AdminEventPayload>;
+  /** 平台管理员：重新开放课程（closed → open；同步名额账本缓存） */
+  adminReopenCourse?: Maybe<AdminCoursePayload>;
   /** PlatformAdmin 批量保存 Provider 下的模型配置与单价 */
   adminSaveLlmProviderModels: Array<AdminLlmProviderModel>;
   /** PlatformAdmin 向工作台算力池充值；与 AdminActionLog 同事务 */
@@ -5312,6 +5322,8 @@ export type RootMutationType = {
   /** 拒绝创建工作台申请（platform_admin） */
   rejectWorkspaceApplication: RejectWorkspaceApplicationResult;
   removeEventModerator?: Maybe<EventModeratorPayload>;
+  /** 重新开放课程：closed → open，同事务同步名额账本缓存 */
+  reopenCourse: ReopenCourseResult;
   /** 换渠道：旧 pending 单 cancelled + 新单（新 out_trade_no），R11 */
   replaceProvider: ReplaceProviderResult;
   /** 请求发送密码重置邮件（无论邮箱是否存在都返回统一成功结果） */
@@ -5478,6 +5490,11 @@ export type RootMutationTypeAdminLaunchCourseArgs = {
 
 
 export type RootMutationTypeAdminLaunchEventArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type RootMutationTypeAdminReopenCourseArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -6172,6 +6189,11 @@ export type RootMutationTypeRejectWorkspaceApplicationArgs = {
 export type RootMutationTypeRemoveEventModeratorArgs = {
   moderatorId: Scalars['ID']['input'];
   workspaceId: Scalars['ID']['input'];
+};
+
+
+export type RootMutationTypeReopenCourseArgs = {
+  id: Scalars['ID']['input'];
 };
 
 

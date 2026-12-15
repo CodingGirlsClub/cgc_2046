@@ -149,7 +149,7 @@ pub(in crate::root_view) fn render_events_list(
                                 .flex()
                                 .items_center()
                                 .gap(space(1))
-                                .child(if public_face {
+                                .child(if public_face && event.status == "open" {
                                     let badge = event
                                         .enrollment_badge
                                         .as_deref()

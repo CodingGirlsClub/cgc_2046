@@ -1,24 +1,29 @@
 defmodule Cgc2046.Events.EventLifecycleWorker do
   @moduledoc """
-  生命周期到点扫描（E-9 #124）：registration_deadline 过点的 open Event/Course
-  → :close 动作转 closed（close 的 after_transaction 发 ended 信号）。
+  生命周期到点扫描（E-9 #124）：`ends_at` 过点的 open Event/Course → `:close`
+  动作转 closed（close 的 after_transaction 发 ended 信号）。
+
+  `registration_deadline` 只控制报名截止（由 Enrollment SQL 守卫、CapacityLedger
+  CAS 与派生 `enrollment_badge` 实时执行），不再触发自动 `:close`——管理员可随时
+  延长或清空报名截止时间，无需受制于提前关课/关活动。
 
   v1 落地形态：Oban cron 周期扫描（复用 ApprovalExpiryWorker 模式），替代
   Schedule Directive 的 deadline 唤醒（报名 #5-② 同款消解：run 语义随实体
-  自序贯消失，报名窗锁定由 close + Enrollment 的 SQL 守卫承担）。
+  自序贯消失，报名窗锁定由 Enrollment / CapacityLedger SQL 守卫承担）。
 
   并发纪律同 ApprovalExpiryWorker：
   - Oban 唯一任务（300s 窗口，与 cron 周期对齐）防并发双拍；
   - 拍内转换幂等（close 状态守卫拒绝重复/竞态转换），单记录失败记 warning
     跳过不中断整拍（手动 close 先落库属预期竞态）。
 
-  无成班判定且无报名截止的活动（min_participants 与 registration_deadline
-  均 nil，押金场即属此类）在 ends_at 过点时关闭——这也是押金场进入 no-show
-  结算的前提（DepositForfeitWorker 只结算 closed 场）。
+  无成班判定的活动与课程在 `ends_at` 过点时关闭——这也是押金场进入 no-show
+  结算的前提（DepositForfeitWorker 只结算 closed 场）；无 `ends_at` 时保持
+  open，由管理员手动结束。
 
-  无截止场的成班判定兜底（#585 R2）：registration_deadline 未设的场以
-  starts_at - 72h 为判定锚点（单源 `Qualification.effective_deadline/1`）；
-  starts_at 也未设的场显式永不判定（接受语义，见该函数 doc）。
+  无截止场的成班判定兜底（#585 R2）：配置了 `min_participants` 但未设
+  `registration_deadline` 的活动以 `starts_at - 72h` 为判定锚点（单源
+  `Qualification.effective_deadline/1`）；`starts_at` 也未设的场显式永不判定
+  （接受语义，见该函数 doc）。
   """
 
   use Oban.Worker,
@@ -49,9 +54,11 @@ defmodule Cgc2046.Events.EventLifecycleWorker do
     :ok
   end
 
-  # Event 的 deadline 语义分两支：未配置最小开班人数的旧活动仍在报名截止时
-  # 结束；配置了阈值的活动在截止时只落一次 qualification 事实，成班活动保持
-  # open 到 ends_at，未达活动转 cancelled 触发现有批量退款信号。
+  # Event 的生命周期语义分两支：
+  # 1. 配置了最小开班人数（min_participants）的活动在 effective_deadline 到点时
+  #    落一次 qualification 事实：未达转 cancelled 触发批量退款，成班保持 open 到 ends_at；
+  # 2. 未配置最小开班人数的活动与已成班活动统一在 ends_at 过点时转 closed
+  #    （registration_deadline 仅截止报名，不再提前把未结束的活动/课程关为终态）。
   defp sweep_events(now) do
     # 无截止场候选（#585 R2）：判定锚点 = starts_at - 72h（单源
     # Qualification.effective_deadline/1），候选按 starts_at < now + 72h 圈入
@@ -63,10 +70,12 @@ defmodule Cgc2046.Events.EventLifecycleWorker do
       Event
       |> Ash.Query.filter(
         status == :open and
-          ((not is_nil(registration_deadline) and registration_deadline < ^now) or
+          (qualification_status == :underfilled or
              (not is_nil(ends_at) and ends_at < ^now) or
-             (is_nil(registration_deadline) and not is_nil(starts_at) and
-                starts_at < ^fallback_cutoff))
+             (not is_nil(min_participants) and
+                ((not is_nil(registration_deadline) and registration_deadline < ^now) or
+                   (is_nil(registration_deadline) and not is_nil(starts_at) and
+                      starts_at < ^fallback_cutoff))))
       )
       |> Ash.read!(authorize?: false)
 
@@ -96,21 +105,7 @@ defmodule Cgc2046.Events.EventLifecycleWorker do
               {qualified, closed}
           end
 
-        is_nil(event.min_participants) && event.registration_deadline &&
-            DateTime.compare(event.registration_deadline, now) == :lt ->
-          case close_record(event) do
-            :ok -> {qualified, closed + 1}
-            :skip -> {qualified, closed}
-          end
-
-        event.qualification_status == :confirmed && event.ends_at &&
-            DateTime.compare(event.ends_at, now) == :lt ->
-          case close_record(event) do
-            :ok -> {qualified, closed + 1}
-            :skip -> {qualified, closed}
-          end
-
-        is_nil(event.min_participants) && is_nil(event.registration_deadline) &&
+        (is_nil(event.min_participants) || event.qualification_status == :confirmed) &&
           event.ends_at && DateTime.compare(event.ends_at, now) == :lt ->
           case close_record(event) do
             :ok -> {qualified, closed + 1}
@@ -127,14 +122,11 @@ defmodule Cgc2046.Events.EventLifecycleWorker do
     Qualification.qualify(event)
   end
 
-  # registration_deadline = nil（无截止）永不在此扫中（同 Invitation expires_at
-  # 语义；仅指 Course 关闭面——Event 成班判定的无截止兜底见 sweep_events 的
-  # starts_at 支）。
+  # Course 仅在 ends_at 过点时自动结束；ends_at = nil 永不在此扫中（由管理员手动
+  # 结束）。registration_deadline 仅截止报名，不再触发自动 close。
   defp close_overdue(resource, now) do
     resource
-    |> Ash.Query.filter(
-      status == :open and not is_nil(registration_deadline) and registration_deadline < ^now
-    )
+    |> Ash.Query.filter(status == :open and not is_nil(ends_at) and ends_at < ^now)
     |> Ash.read!(authorize?: false)
     |> Enum.reduce(0, fn entity, acc ->
       case close_record(entity) do

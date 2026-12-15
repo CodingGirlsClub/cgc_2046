@@ -59,7 +59,8 @@ defmodule Cgc2046.Offering.PlatformAdminGovernanceWrite do
 
   def match?(_actor, _context, _opts), do: false
 
-  defp governance_write?(name, _changeset) when name in [:launch, :close, :cancel], do: true
+  defp governance_write?(name, _changeset) when name in [:launch, :close, :cancel, :reopen],
+    do: true
 
   defp governance_write?(:update, %Ash.Changeset{} = changeset) do
     excluded = Map.fetch!(@excluded_update_attrs, changeset.resource)

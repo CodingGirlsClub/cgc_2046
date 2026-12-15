@@ -18,6 +18,18 @@ develop→main 发布时把该段改名为 `## [发布日期]` 并重新立一�
 commit scope 平台化：`mp-wechat` / `mp-xhs` / `mp-dy`（取代笼统的 `miniprogram`）。
 ## [Unreleased]
 
+## [2026-12-16]
+
+### Fixed
+
+- [Backend] 生命周期到点扫描改为按 `ends_at` 自动结束活动/课程，`registration_deadline` 仅控制报名截止、不再提前关闭；管理员修改已开放活动/课程的容量或报名截止时同事务同步名额账本。
+- [Backend] 新增课程重新开放（`closed → open`）及 `adminReopenCourse` mutation；结课时间已过的课程须先修改或清空 `ends_at`。
+- [Web] 活动/课程管理页支持课程「重新开放」，状态切换后同步更新报名徽章并关闭确认框；补充 `course_ends_at_passed` 错误文案。
+
+### Security
+
+- [Backend] 升级补丁版本依赖（Absinthe 1.14.2 / Ash 3.42.1 / Phoenix 1.8.19 / Bandit 1.16.0 等），清除 `mix hex.audit` 告警。
+
 ## [2026-12-15]
 
 ### Added

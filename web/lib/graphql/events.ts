@@ -373,6 +373,7 @@ export const UPDATE_EVENT: TypedDocumentNode<
         enrollmentPolicy
         capacity
         registrationDeadline
+        enrollmentBadge
         startsAt
         endsAt
         venue
@@ -407,6 +408,7 @@ export const UPDATE_COURSE: TypedDocumentNode<
         enrollmentPolicy
         capacity
         registrationDeadline
+        enrollmentBadge
         startsAt
         endsAt
         curriculumRequirements
@@ -430,6 +432,7 @@ export const LAUNCH_EVENT: TypedDocumentNode<
       result {
         id
         status
+        enrollmentBadge
       }
       errors {
         code
@@ -448,6 +451,7 @@ export const LAUNCH_COURSE: TypedDocumentNode<
       result {
         id
         status
+        enrollmentBadge
       }
       errors {
         code
@@ -466,6 +470,7 @@ export const CLOSE_EVENT: TypedDocumentNode<
       result {
         id
         status
+        enrollmentBadge
       }
       errors {
         code
@@ -484,6 +489,26 @@ export const CLOSE_COURSE: TypedDocumentNode<
       result {
         id
         status
+        enrollmentBadge
+      }
+      errors {
+        code
+        message
+      }
+    }
+  }
+`;
+
+export const REOPEN_COURSE: TypedDocumentNode<
+  { reopenCourse: OfferingMutationResult },
+  { id: string }
+> = gql`
+  mutation ReopenCourse($id: ID!) {
+    reopenCourse(id: $id) {
+      result {
+        id
+        status
+        enrollmentBadge
       }
       errors {
         code
@@ -502,6 +527,7 @@ export const CANCEL_EVENT: TypedDocumentNode<
       result {
         id
         status
+        enrollmentBadge
       }
       errors {
         code
@@ -520,6 +546,7 @@ export const CANCEL_COURSE: TypedDocumentNode<
       result {
         id
         status
+        enrollmentBadge
       }
       errors {
         code
@@ -602,6 +629,7 @@ export const PUBLIC_LIST_EVENTS: TypedDocumentNode<{
         visibility
         enrollmentPolicy
         registrationDeadline
+        enrollmentBadge
         startsAt
         endsAt
         enrollmentBadge
@@ -628,6 +656,7 @@ export const PUBLIC_LIST_COURSES: TypedDocumentNode<{
         visibility
         enrollmentPolicy
         registrationDeadline
+        enrollmentBadge
         startsAt
         endsAt
         enrollmentBadge

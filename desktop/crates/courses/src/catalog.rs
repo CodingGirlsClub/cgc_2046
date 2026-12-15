@@ -43,7 +43,7 @@ const GET_COURSE_QUERY: &str = r#"
 query GetCourse($id: ID!) {
   getCourse(id: $id) {
     id title description status visibility enrollmentPolicy
-    registrationDeadline startsAt endsAt pricingEnabled availablePriceTiers
+    registrationDeadline enrollmentBadge startsAt endsAt pricingEnabled availablePriceTiers
   }
 }
 "#;
@@ -96,6 +96,7 @@ pub struct CourseDetail {
     pub workspace_id: Option<String>,
     pub pricing_enabled: bool,
     pub enrollment_policy: String,
+    pub enrollment_badge: Option<String>,
     pub available_price_tiers: Vec<CoursePriceTier>,
     /// 本人报名状态（confirmed/pending/...；None = 未报名或未登录）。
     pub enrollment_status: Option<String>,
@@ -223,6 +224,7 @@ fn course_detail_from_learning(
             .map(str::to_string),
         pricing_enabled: false,
         enrollment_policy: "open".to_string(),
+        enrollment_badge: None,
         available_price_tiers: Vec::new(),
         enrollment_status,
         revision_number: learning.get("revisionNumber").and_then(Value::as_i64),
@@ -453,6 +455,10 @@ impl CoursesApi for HttpCoursesApi {
                 .and_then(Value::as_str)
                 .unwrap_or("open")
                 .to_string(),
+            enrollment_badge: value
+                .get("enrollmentBadge")
+                .and_then(Value::as_str)
+                .map(str::to_string),
             available_price_tiers: value
                 .get("availablePriceTiers")
                 .map(parse_course_price_tiers)
@@ -619,6 +625,7 @@ impl CoursesApi for FakeCoursesApi {
             workspace_id: summary.workspace_id.clone(),
             pricing_enabled: summary.pricing_enabled,
             enrollment_policy: "open".to_string(),
+            enrollment_badge: summary.enrollment_badge.clone(),
             available_price_tiers: Vec::new(),
             enrollment_status: enrolled.then(|| "confirmed".to_string()),
             revision_number: enrolled.then(|| (index as i64) + 1),

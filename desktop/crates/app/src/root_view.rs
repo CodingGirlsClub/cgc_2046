@@ -2749,10 +2749,16 @@ fn course_row(
                 })),
         )
         .child({
-            let badge_key = course
-                .enrollment_badge
-                .as_deref()
-                .and_then(crate::root_view::nav_copy::enrollment_badge_key);
+            // 仅 open 状态采用派生 enrollment_badge；非 open（closed/cancelled/draft）
+            // 优先显示条目状态词，避免「已结束但清空截止时间」在列表误标「报名中」。
+            let badge_key = (course.status == "open")
+                .then(|| {
+                    course
+                        .enrollment_badge
+                        .as_deref()
+                        .and_then(crate::root_view::nav_copy::enrollment_badge_key)
+                })
+                .flatten();
             let label = match badge_key {
                 Some(key) => translate(language, key),
                 None => status_label(language, course.status.as_str()),
@@ -3815,6 +3821,7 @@ mod tests {
                 workspace_id: Some("course-workspace".into()),
                 pricing_enabled: false,
                 enrollment_policy: "open".into(),
+                enrollment_badge: None,
                 available_price_tiers: Vec::new(),
                 enrollment_status: Some("confirmed".into()),
                 revision_number: previous_revision,
@@ -3986,6 +3993,7 @@ mod tests {
                 workspace_id: Some("course-workspace".into()),
                 pricing_enabled: false,
                 enrollment_policy: "open".into(),
+                enrollment_badge: None,
                 available_price_tiers: Vec::new(),
                 enrollment_status: None,
                 revision_number: Some(3),
@@ -4043,6 +4051,7 @@ mod tests {
                 workspace_id: Some("ws-beta".into()),
                 pricing_enabled: false,
                 enrollment_policy: "open".into(),
+                enrollment_badge: None,
                 available_price_tiers: Vec::new(),
                 enrollment_status: None,
                 revision_number: Some(1),
@@ -4086,6 +4095,7 @@ mod tests {
                 workspace_id: Some("ws-owner".into()),
                 pricing_enabled: false,
                 enrollment_policy: "open".into(),
+                enrollment_badge: None,
                 available_price_tiers: Vec::new(),
                 enrollment_status: Some("confirmed".into()),
                 revision_number: Some(1),
@@ -4144,6 +4154,7 @@ mod tests {
             workspace_id: Some("ws-beta".into()),
             pricing_enabled: false,
             enrollment_policy: "open".into(),
+            enrollment_badge: None,
             available_price_tiers: Vec::new(),
             enrollment_status: None,
             revision_number: Some(1),

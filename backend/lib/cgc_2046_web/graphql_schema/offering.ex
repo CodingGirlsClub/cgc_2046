@@ -247,6 +247,12 @@ defmodule Cgc2046Web.GraphqlSchema.Offering do
       resolve(offering_status_mutation(Cgc2046.Courses.Course, :close, Cgc2046.Courses))
     end
 
+    @desc "平台管理员：重新开放课程（closed → open；同步名额账本缓存）"
+    field :admin_reopen_course, :admin_course_payload do
+      arg(:id, non_null(:id))
+      resolve(offering_status_mutation(Cgc2046.Courses.Course, :reopen, Cgc2046.Courses))
+    end
+
     @desc "平台管理员：取消课程（open → cancelled；报名/退款按既有取消链路异步处理）"
     field :admin_cancel_course, :admin_course_payload do
       arg(:id, non_null(:id))

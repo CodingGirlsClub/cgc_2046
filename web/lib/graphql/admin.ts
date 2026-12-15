@@ -1642,5 +1642,6 @@ export type AdminCoursePayload = MutationResult<AdminCourseMutationResult>;
 /** 状态迁移：draft → open / open → closed / open → cancelled（后端状态机复验） */
 export const ADMIN_LAUNCH_COURSE = gql`mutation AdminLaunchCourse($id: ID!) { adminLaunchCourse(id: $id) { result { id slug status } errors { code message fields } } }`;
 export const ADMIN_CLOSE_COURSE = gql`mutation AdminCloseCourse($id: ID!) { adminCloseCourse(id: $id) { result { id slug status } errors { code message fields } } }`;
+export const ADMIN_REOPEN_COURSE = gql`mutation AdminReopenCourse($id: ID!) { adminReopenCourse(id: $id) { result { id slug status } errors { code message fields } } }`;
 export const ADMIN_CANCEL_COURSE = gql`mutation AdminCancelCourse($id: ID!) { adminCancelCourse(id: $id) { result { id slug status } errors { code message fields } } }`;
 export const ADMIN_UPDATE_COURSE = gql`mutation AdminUpdateCourse($id: ID!, $input: AdminCourseUpdateInput!) { adminUpdateCourse(id: $id, input: $input) { result { id slug status } errors { code message fields } } }`;
