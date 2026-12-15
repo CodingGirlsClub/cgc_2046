@@ -24,8 +24,8 @@ const STATIC_PATHS: ReadonlyArray<{
 	{ path: "/events", changeFrequency: "daily", priority: 0.8 },
 	{ path: "/courses", changeFrequency: "daily", priority: 0.8 },
 	{ path: "/initiatives", changeFrequency: "daily", priority: 0.8 },
-	// Hacker Start 1024 宣传页（U6）：静态 campaign 入口页，随 campaign 进展更新
-	{ path: "/hackerstart-1024", changeFrequency: "weekly", priority: 0.7 },
+	// CGC 公益赋能计划 · Design & FDE 专题页（替代已下线的 /hackerstart-1024 静态入口）
+	{ path: "/hackerstart-common-good", changeFrequency: "weekly", priority: 0.7 },
 	{ path: "/login", changeFrequency: "monthly", priority: 0.3 },
 	{ path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
 	{ path: "/terms", changeFrequency: "yearly", priority: 0.2 },

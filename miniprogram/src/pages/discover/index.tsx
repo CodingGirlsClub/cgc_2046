@@ -123,11 +123,11 @@ export default function DiscoverPage() {
             起微信 + 小红书，tt 不注册）——否则裁剪端上是一条死链（且文案会撞零导流扫描）。 */}
         {campaignEntryVisible(currentPlatform()) && (
           <View className={styles.campaignCard} data-testid='campaign-entry' onClick={() => openCampaignPage(Taro)}>
-            <Text className={styles.campaignKicker}>十周年 CAMPAIGN</Text>
-            <Text className={styles.campaignTitle}>Hacker Start 1024</Text>
-            <Text className={styles.campaignDesc}>让普通人第一次亲手用 Agent 做出能跑的作品</Text>
+            <Text className={styles.campaignKicker}>公益赋能 · DESIGN &amp; FDE</Text>
+            <Text className={styles.campaignTitle}>CGC 公益赋能计划</Text>
+            <Text className={styles.campaignDesc}>全国招募培养大学生，为公益组织交付设计咨询与 FDE 真实项目</Text>
             <View className={styles.campaignFoot}>
-              <Text className={styles.campaignMeta}>全国 1,024 场 · 2026.10.24 启动</Text>
+              <Text className={styles.campaignMeta}>设计咨询 · FDE · 公益实战</Text>
               <Text className={styles.campaignArrow}>›</Text>
             </View>
           </View>

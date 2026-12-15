@@ -47,7 +47,7 @@ describe("SiteFooter 全站页脚（瘦身收敛：与顶导零重复）", () =>
 
 		// 导航在头部与抽屉平铺，页脚不再重复（决策 2026-09 user review）
 		for (const name of [
-			"Hacker Start 1024",
+			"公益赋能计划",
 			"活动",
 			"课程",
 			"倡导活动",

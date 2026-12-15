@@ -95,14 +95,18 @@ describe("sitemap", () => {
 			en: "https://codingirlsclub.com/en/initiatives",
 		});
 
-		// campaign 宣传页登记钉（U6）：静态条目 + 双语言 alternates 一并进索引
+		// campaign 宣传页登记钉：/hackerstart-common-good 进索引，已下线外链的 /hackerstart-1024 不再进 sitemap
+		const base = "https://codingirlsclub.com";
 		const campaignEntry = entries.find(
-			(e) => e.url === "https://codingirlsclub.com/hackerstart-1024",
+			(e) => e.url === `${base}/hackerstart-common-good`,
 		);
 		expect(campaignEntry?.alternates?.languages).toEqual({
-			"zh-CN": "https://codingirlsclub.com/hackerstart-1024",
-			en: "https://codingirlsclub.com/en/hackerstart-1024",
+			"zh-CN": `${base}/hackerstart-common-good`,
+			en: `${base}/en/hackerstart-common-good`,
 		});
+		expect(
+			entries.some((e) => e.url === `${base}/hackerstart-1024`),
+		).toBe(false);
 	});
 
 	it("后端不可达时降级为纯静态条目，不抛错", async () => {
