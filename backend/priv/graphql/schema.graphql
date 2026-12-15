@@ -231,7 +231,7 @@ input InviteBatchFilterInput {
 }
 
 input InviteBatchSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: InviteBatchSortField!
 }
 
@@ -629,7 +629,7 @@ input EnrollmentFilterInput {
 }
 
 input EnrollmentSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: EnrollmentSortField!
 }
 
@@ -721,19 +721,19 @@ input UpdateCourseInput {
   "课程标题；create 缺省时由 change 生成临时占位标题（未命名课程 <hex8>，见 provisional_title），读取面恒非空"
   title: String
 
-  "公开 URL 段（\/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/courses/[slug]，全局唯一）"
   slug: String
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
   description: String
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: JsonString
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: String
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: String
 
   "报名名额上限；nil 表示不限"
@@ -742,7 +742,7 @@ input UpdateCourseInput {
   "报名截止时间；nil 表示不设截止"
   registrationDeadline: DateTime
 
-  "开课时间；nil 表示未定（R1，Course 语义为开课\/结课）"
+  "开课时间；nil 表示未定（R1，Course 语义为开课/结课）"
   startsAt: DateTime
 
   "结课时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
@@ -768,19 +768,19 @@ input CreateCourseInput {
   "课程标题；create 缺省时由 change 生成临时占位标题（未命名课程 <hex8>，见 provisional_title），读取面恒非空"
   title: String!
 
-  "公开 URL 段（\/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/courses/[slug]，全局唯一）"
   slug: String
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
   description: String
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: JsonString
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: String
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: String
 
   "报名名额上限；nil 表示不限"
@@ -789,7 +789,7 @@ input CreateCourseInput {
   "报名截止时间；nil 表示不设截止"
   registrationDeadline: DateTime
 
-  "开课时间；nil 表示未定（R1，Course 语义为开课\/结课）"
+  "开课时间；nil 表示未定（R1，Course 语义为开课/结课）"
   startsAt: DateTime
 
   "结课时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
@@ -1091,28 +1091,28 @@ input CourseFilterInput {
   "课程标题；create 缺省时由 change 生成临时占位标题（未命名课程 <hex8>，见 provisional_title），读取面恒非空"
   title: CourseFilterTitle
 
-  "当前标题是否为系统生成的临时占位（role-agent-journeys-v2 S3 零输入草稿，R21\/AE1）；设置真实标题即清除，发布前置门"
+  "当前标题是否为系统生成的临时占位（role-agent-journeys-v2 S3 零输入草稿，R21/AE1）；设置真实标题即清除，发布前置门"
   provisionalTitle: CourseFilterProvisionalTitle
 
-  "公开 URL 段（\/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/courses/[slug]，全局唯一）"
   slug: CourseFilterSlug
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
   description: CourseFilterDescription
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: CourseFilterCurriculumRequirements
 
-  "课程状态：draft 草稿 \/ open 已发布 \/ closed 已结束 \/ cancelled 已取消"
+  "课程状态：draft 草稿 / open 已发布 / closed 已结束 / cancelled 已取消"
   status: CourseFilterStatus
 
   "教研 workflow 产物引用（领域模型 §5.2 ER）"
   workflowRunId: CourseFilterWorkflowRunId
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: CourseFilterEnrollmentPolicy
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: CourseFilterVisibility
 
   "报名名额上限；nil 表示不限"
@@ -1124,7 +1124,7 @@ input CourseFilterInput {
   "报名截止时间；nil 表示不设截止"
   registrationDeadline: CourseFilterRegistrationDeadline
 
-  "开课时间；nil 表示未定（R1，Course 语义为开课\/结课）"
+  "开课时间；nil 表示未定（R1，Course 语义为开课/结课）"
   startsAt: CourseFilterStartsAt
 
   "结课时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
@@ -1135,7 +1135,7 @@ input CourseFilterInput {
 }
 
 input CourseSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: CourseSortField!
 }
 
@@ -1148,28 +1148,28 @@ type Course {
   "课程标题；create 缺省时由 change 生成临时占位标题（未命名课程 <hex8>，见 provisional_title），读取面恒非空"
   title: String!
 
-  "当前标题是否为系统生成的临时占位（role-agent-journeys-v2 S3 零输入草稿，R21\/AE1）；设置真实标题即清除，发布前置门"
+  "当前标题是否为系统生成的临时占位（role-agent-journeys-v2 S3 零输入草稿，R21/AE1）；设置真实标题即清除，发布前置门"
   provisionalTitle: Boolean!
 
-  "公开 URL 段（\/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/courses/[slug]，全局唯一）"
   slug: String
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
   description: String
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: JsonString
 
-  "课程状态：draft 草稿 \/ open 已发布 \/ closed 已结束 \/ cancelled 已取消"
+  "课程状态：draft 草稿 / open 已发布 / closed 已结束 / cancelled 已取消"
   status: String!
 
   "教研 workflow 产物引用（领域模型 §5.2 ER）"
   workflowRunId: ID
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: String!
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: String!
 
   "报名名额上限；nil 表示不限"
@@ -1181,7 +1181,7 @@ type Course {
   "报名截止时间；nil 表示不设截止"
   registrationDeadline: DateTime
 
-  "开课时间；nil 表示未定（R1，Course 语义为开课\/结课）"
+  "开课时间；nil 表示未定（R1，Course 语义为开课/结课）"
   startsAt: DateTime
 
   "结课时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
@@ -1225,10 +1225,10 @@ type SpeakerInvitation {
   "备注（可选）"
   note: String
 
-  "发起人（Owner\/Admin）"
+  "发起人（Owner/Admin）"
   invitedBy: ID!
 
-  "状态机：invited \/ accepted \/ declined \/ completed"
+  "状态机：invited / accepted / declined / completed"
   status: String!
 
   acceptedBy: ID
@@ -1295,7 +1295,7 @@ input UpdateEventInput {
   "活动标题"
   title: String
 
-  "公开 URL 段（\/events\/[slug] 或 \/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/events/[slug] 或 /courses/[slug]，全局唯一）"
   slug: String
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
@@ -1304,13 +1304,13 @@ input UpdateEventInput {
   "是否启用教研 workflow"
   curriculumEnabled: Boolean
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: JsonString
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: String
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: String
 
   "报名名额上限；nil 表示不限"
@@ -1325,7 +1325,7 @@ input UpdateEventInput {
   "活动结束时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
   endsAt: DateTime
 
-  "结构化场地（country\/province\/city\/district 四键，KTD5\/R2）；nil 表示线上或未定"
+  "结构化场地（country/province/city/district 四键，KTD5/R2）；nil 表示线上或未定"
   venue: JsonString
 
   "配套课程锚点（issue #505 D1）：指向一门普通课程的 published revision；nil = 无配套课（宣讲会）。公开读面经 companionCourse 计算字段投影，属性本身不进公开 SDL（courses.current_revision_id 同款纪律）"
@@ -1375,7 +1375,7 @@ input CreateEventInput {
   "活动标题"
   title: String!
 
-  "公开 URL 段（\/events\/[slug] 或 \/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/events/[slug] 或 /courses/[slug]，全局唯一）"
   slug: String
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
@@ -1384,13 +1384,13 @@ input CreateEventInput {
   "是否启用教研 workflow"
   curriculumEnabled: Boolean
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: JsonString
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: String
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: String
 
   "报名名额上限；nil 表示不限"
@@ -1405,7 +1405,7 @@ input CreateEventInput {
   "活动结束时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
   endsAt: DateTime
 
-  "结构化场地（country\/province\/city\/district 四键，KTD5\/R2）；nil 表示线上或未定"
+  "结构化场地（country/province/city/district 四键，KTD5/R2）；nil 表示线上或未定"
   venue: JsonString
 
   "配套课程锚点（issue #505 D1）：指向一门普通课程的 published revision；nil = 无配套课（宣讲会）。公开读面经 companionCourse 计算字段投影，属性本身不进公开 SDL（courses.current_revision_id 同款纪律）"
@@ -1871,7 +1871,7 @@ input EventFilterInput {
   "活动标题"
   title: EventFilterTitle
 
-  "公开 URL 段（\/events\/[slug] 或 \/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/events/[slug] 或 /courses/[slug]，全局唯一）"
   slug: EventFilterSlug
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
@@ -1880,19 +1880,19 @@ input EventFilterInput {
   "是否启用教研 workflow"
   curriculumEnabled: EventFilterCurriculumEnabled
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: EventFilterCurriculumRequirements
 
-  "活动状态：draft 草稿 \/ open 已发布 \/ closed 已结束 \/ cancelled 已取消"
+  "活动状态：draft 草稿 / open 已发布 / closed 已结束 / cancelled 已取消"
   status: EventFilterStatus
 
   "教研 workflow 产物引用（领域模型 §5.2 ER）"
   workflowRunId: EventFilterWorkflowRunId
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: EventFilterEnrollmentPolicy
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: EventFilterVisibility
 
   "报名名额上限；nil 表示不限"
@@ -1910,7 +1910,7 @@ input EventFilterInput {
   "活动结束时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
   endsAt: EventFilterEndsAt
 
-  "结构化场地（country\/province\/city\/district 四键，KTD5\/R2）；nil 表示线上或未定"
+  "结构化场地（country/province/city/district 四键，KTD5/R2）；nil 表示线上或未定"
   venue: EventFilterVenue
 
   "所属平台级 Initiative；仅草稿可挂载"
@@ -1930,7 +1930,7 @@ input EventFilterInput {
   "成班最低确认人数；nil 表示不判定成班"
   minParticipants: EventFilterMinParticipants
 
-  "成班事实：pending \/ confirmed \/ underfilled"
+  "成班事实：pending / confirmed / underfilled"
   qualificationStatus: EventFilterQualificationStatus
 
   "是否开放赞助入口（默认开；tiers 未配置时入口隐藏，E-5 readiness ②）"
@@ -1944,7 +1944,7 @@ input EventFilterInput {
 }
 
 input EventSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: EventSortField!
 }
 
@@ -1957,7 +1957,7 @@ type Event {
   "活动标题"
   title: String!
 
-  "公开 URL 段（\/events\/[slug] 或 \/courses\/[slug]，全局唯一）"
+  "公开 URL 段（/events/[slug] 或 /courses/[slug]，全局唯一）"
   slug: String
 
   "公开展示文案（可空；null 由展示层按空串呈现）"
@@ -1966,19 +1966,19 @@ type Event {
   "是否启用教研 workflow"
   curriculumEnabled: Boolean!
 
-  "教研材料需求（audience\/duration\/sections 等），作为 run input 注入"
+  "教研材料需求（audience/duration/sections 等），作为 run input 注入"
   curriculumRequirements: JsonString
 
-  "活动状态：draft 草稿 \/ open 已发布 \/ closed 已结束 \/ cancelled 已取消"
+  "活动状态：draft 草稿 / open 已发布 / closed 已结束 / cancelled 已取消"
   status: String!
 
   "教研 workflow 产物引用（领域模型 §5.2 ER）"
   workflowRunId: ID
 
-  "报名策略：open \/ request \/ invite_only"
+  "报名策略：open / request / invite_only"
   enrollmentPolicy: String!
 
-  "可见性：public 公开可见 \/ workspace 仅工作台可见（可随时双向切换，D9）"
+  "可见性：public 公开可见 / workspace 仅工作台可见（可随时双向切换，D9）"
   visibility: String!
 
   "报名名额上限；nil 表示不限"
@@ -1996,7 +1996,7 @@ type Event {
   "活动结束时间；须严格晚于 starts_at（KTD6），nil 表示未定（R1）"
   endsAt: DateTime
 
-  "结构化场地（country\/province\/city\/district 四键，KTD5\/R2）；nil 表示线上或未定"
+  "结构化场地（country/province/city/district 四键，KTD5/R2）；nil 表示线上或未定"
   venue: JsonString
 
   "所属平台级 Initiative；仅草稿可挂载"
@@ -2019,7 +2019,7 @@ type Event {
   "成班最低确认人数；nil 表示不判定成班"
   minParticipants: Int
 
-  "成班事实：pending \/ confirmed \/ underfilled"
+  "成班事实：pending / confirmed / underfilled"
   qualificationStatus: String!
 
   "是否开放赞助入口（默认开；tiers 未配置时入口隐藏，E-5 readiness ②）"
@@ -2041,7 +2041,7 @@ type Event {
 
   shortBy: Int
 
-  "配套课程投影（JsonString 序列化的 {id, slug, title}；null = 无配套课\/宣讲会）"
+  "配套课程投影（JsonString 序列化的 {id, slug, title}；null = 无配套课/宣讲会）"
   companionCourse: JsonString
 
   availablePriceTiers: [JsonString!]
@@ -2390,7 +2390,7 @@ input WorkspaceApplicationFilterInput {
 }
 
 input WorkspaceApplicationSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: WorkspaceApplicationSortField!
 }
 
@@ -2672,7 +2672,7 @@ input InvitationFilterInput {
 }
 
 input InvitationSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: InvitationSortField!
 }
 
@@ -2971,7 +2971,7 @@ input JoinRequestFilterInput {
 }
 
 input JoinRequestSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: JoinRequestSortField!
 }
 
@@ -3082,7 +3082,7 @@ input RoleFilterInput {
   "所属工作台（租户）ID"
   workspaceId: RoleFilterWorkspaceId
 
-  "角色名：owner \/ admin \/ tutor \/ volunteer \/ learner"
+  "角色名：owner / admin / tutor / volunteer / learner"
   name: RoleFilterName
 
   "角色说明"
@@ -3090,7 +3090,7 @@ input RoleFilterInput {
 }
 
 input RoleSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: RoleSortField!
 }
 
@@ -3100,7 +3100,7 @@ type Role {
   "所属工作台（租户）ID"
   workspaceId: ID!
 
-  "角色名：owner \/ admin \/ tutor \/ volunteer \/ learner"
+  "角色名：owner / admin / tutor / volunteer / learner"
   name: String!
 
   "角色说明"
@@ -3260,7 +3260,7 @@ input WorkspaceMembershipFilterInput {
 }
 
 input WorkspaceMembershipSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: WorkspaceMembershipSortField!
 }
 
@@ -3337,13 +3337,13 @@ type UpdateWorkspaceResult {
 }
 
 input UpdateWorkspaceInput {
-  "工作台唯一标识（小写字母\/数字\/连字符，创建者提供）"
+  "工作台唯一标识（小写字母/数字/连字符，创建者提供）"
   slug: String
 
   "工作台名称"
   name: String
 
-  "加入策略：open 公开直接加入 \/ request 公开申请审批 \/ invite_only 私密仅邀请"
+  "加入策略：open 公开直接加入 / request 公开申请审批 / invite_only 私密仅邀请"
   joinPolicy: String
 
   "是否开放赞助入口（默认开）"
@@ -3377,13 +3377,13 @@ type CreateWorkspaceResult {
 }
 
 input CreateWorkspaceInput {
-  "工作台唯一标识（小写字母\/数字\/连字符，创建者提供）"
+  "工作台唯一标识（小写字母/数字/连字符，创建者提供）"
   slug: String!
 
   "工作台名称"
   name: String!
 
-  "加入策略：open 公开直接加入 \/ request 公开申请审批 \/ invite_only 私密仅邀请"
+  "加入策略：open 公开直接加入 / request 公开申请审批 / invite_only 私密仅邀请"
   joinPolicy: String
 
   "是否开放赞助入口（默认开）"
@@ -3530,13 +3530,13 @@ input WorkspaceFilterInput {
 
   id: WorkspaceFilterId
 
-  "工作台唯一标识（小写字母\/数字\/连字符，创建者提供）"
+  "工作台唯一标识（小写字母/数字/连字符，创建者提供）"
   slug: WorkspaceFilterSlug
 
   "工作台名称"
   name: WorkspaceFilterName
 
-  "加入策略：open 公开直接加入 \/ request 公开申请审批 \/ invite_only 私密仅邀请"
+  "加入策略：open 公开直接加入 / request 公开申请审批 / invite_only 私密仅邀请"
   joinPolicy: WorkspaceFilterJoinPolicy
 
   "是否开放赞助入口（默认开）"
@@ -3550,20 +3550,20 @@ input WorkspaceFilterInput {
 }
 
 input WorkspaceSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: WorkspaceSortField!
 }
 
 type Workspace {
   id: ID!
 
-  "工作台唯一标识（小写字母\/数字\/连字符，创建者提供）"
+  "工作台唯一标识（小写字母/数字/连字符，创建者提供）"
   slug: String!
 
   "工作台名称"
   name: String!
 
-  "加入策略：open 公开直接加入 \/ request 公开申请审批 \/ invite_only 私密仅邀请"
+  "加入策略：open 公开直接加入 / request 公开申请审批 / invite_only 私密仅邀请"
   joinPolicy: String!
 
   "是否开放赞助入口（默认开）"
@@ -3584,10 +3584,10 @@ type Workspace {
   "当前用户在该工作台的成员资格 ID（非成员为 null）"
   myMembershipId: ID
 
-  "当前用户是否可进入该工作台（成员\/创建者）"
+  "当前用户是否可进入该工作台（成员/创建者）"
   canAccess: Boolean
 
-  "当前用户在该工作台的能力列表（能力接口，与 Rbac.abilities_for\/2 一致）"
+  "当前用户在该工作台的能力列表（能力接口，与 Rbac.abilities_for/2 一致）"
   myAbilities: [String!]
 
   "成员数量（P1 计算字段，SQL count(memberships)）"
@@ -3689,7 +3689,7 @@ input ReplaceProviderInput {
 }
 
 type CreateOrderMetadata {
-  "渠道支付凭据（jsapi 调起参数 \/ 二维码链接 \/ 跳转 URL）"
+  "渠道支付凭据（jsapi 调起参数 / 二维码链接 / 跳转 URL）"
   credential: JsonString
 }
 
@@ -4136,7 +4136,7 @@ input OrderFilterInput {
 }
 
 input OrderSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: OrderSortField!
 }
 
@@ -4191,7 +4191,7 @@ type Order {
   "报名人会员编号（由 user id 确定性生成，非敏感）"
   learnerMemberNumber: String
 
-  "订单所属活动\/课程现值标题"
+  "订单所属活动/课程现值标题"
   offeringTitle: String
 
   "订单所属供给物类型（event | course）"
@@ -4259,7 +4259,7 @@ type ResumeProfile {
   "所属工作台（租户）ID"
   workspaceId: ID!
 
-  "档案所属用户 ID（创建\/upsert 时由 actor 强制填充）"
+  "档案所属用户 ID（创建/upsert 时由 actor 强制填充）"
   userId: ID!
 
   "姓名"
@@ -4277,7 +4277,7 @@ type ResumeProfile {
   "简历文件名（U2 上传管道写入）"
   fileName: String
 
-  "简历文件 MIME（PDF\/Word；U2 上传管道写入）"
+  "简历文件 MIME（PDF/Word；U2 上传管道写入）"
   fileContentType: String
 
   "简历文件字节数（原始文件；U2 上传管道写入）"
@@ -4305,7 +4305,7 @@ type RecruitmentCohort {
   "执行周期结束（可空）"
   endsAt: DateTime
 
-  "状态：draft | open | closed（仅 :open \/ :close 动作可迁移）"
+  "状态：draft | open | closed（仅 :open / :close 动作可迁移）"
   status: String!
 }
 
@@ -4475,7 +4475,7 @@ input SponsorshipDeliveryFilterInput {
 }
 
 input SponsorshipDeliverySortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: SponsorshipDeliverySortField!
 }
 
@@ -4532,7 +4532,7 @@ type CreateSponsorshipResult {
 }
 
 input CreateSponsorshipInput {
-  "赞助级别：event 单场 \/ workspace 长期"
+  "赞助级别：event 单场 / workspace 长期"
   level: String!
 
   eventId: ID
@@ -4546,7 +4546,7 @@ input CreateSponsorshipInput {
   "意向金额（元，v1 仅登记不收款；可空）"
   amount: Int
 
-  "赞助方公司\/展示名"
+  "赞助方公司/展示名"
   companyName: String!
 
   "联系邮箱（必填）"
@@ -4554,7 +4554,7 @@ input CreateSponsorshipInput {
 
   contactPhone: String
 
-  "备注\/合作意向"
+  "备注/合作意向"
   message: String
 
   targetWorkspaceId: ID
@@ -4911,7 +4911,7 @@ input SponsorshipFilterInput {
 
   id: SponsorshipFilterId
 
-  "赞助级别：event 单场 \/ workspace 长期"
+  "赞助级别：event 单场 / workspace 长期"
   level: SponsorshipFilterLevel
 
   "所属工作台（租户）：Event 级 = 活动所属工作台；Workspace 级 = 目标工作台"
@@ -4927,7 +4927,7 @@ input SponsorshipFilterInput {
   "意向档位（指向目标 sponsorship_tiers 配置内的档位 id，可选）"
   tierId: SponsorshipFilterTierId
 
-  "档位展示名冗余（审批\/展示用）"
+  "档位展示名冗余（审批/展示用）"
   tierName: SponsorshipFilterTierName
 
   status: SponsorshipFilterStatus
@@ -4935,7 +4935,7 @@ input SponsorshipFilterInput {
   "意向金额（元，v1 仅登记不收款；可空）"
   amount: SponsorshipFilterAmount
 
-  "赞助方公司\/展示名"
+  "赞助方公司/展示名"
   companyName: SponsorshipFilterCompanyName
 
   "联系邮箱（必填）"
@@ -4943,7 +4943,7 @@ input SponsorshipFilterInput {
 
   contactPhone: SponsorshipFilterContactPhone
 
-  "备注\/合作意向"
+  "备注/合作意向"
   message: SponsorshipFilterMessage
 
   approvedBy: SponsorshipFilterApprovedBy
@@ -4964,14 +4964,14 @@ input SponsorshipFilterInput {
 }
 
 input SponsorshipSortInput {
-  order: SortOrder
+  order: SortOrder = ASC
   field: SponsorshipSortField!
 }
 
 type Sponsorship {
   id: ID!
 
-  "赞助级别：event 单场 \/ workspace 长期"
+  "赞助级别：event 单场 / workspace 长期"
   level: String!
 
   "所属工作台（租户）：Event 级 = 活动所属工作台；Workspace 级 = 目标工作台"
@@ -4987,7 +4987,7 @@ type Sponsorship {
   "意向档位（指向目标 sponsorship_tiers 配置内的档位 id，可选）"
   tierId: ID
 
-  "档位展示名冗余（审批\/展示用）"
+  "档位展示名冗余（审批/展示用）"
   tierName: String
 
   status: String!
@@ -4995,7 +4995,7 @@ type Sponsorship {
   "意向金额（元，v1 仅登记不收款；可空）"
   amount: Int
 
-  "赞助方公司\/展示名"
+  "赞助方公司/展示名"
   companyName: String!
 
   "联系邮箱（必填）"
@@ -5003,7 +5003,7 @@ type Sponsorship {
 
   contactPhone: String
 
-  "备注\/合作意向"
+  "备注/合作意向"
   message: String
 
   approvedBy: ID
@@ -5051,7 +5051,7 @@ type RootQueryType {
   "角色权限矩阵（#66 Rbac）：五角色 × 八能力，对齐前端权限表（需登录；#1 能力接口：abilities 为通用列表）"
   permissionMatrix: PermissionMatrixPayload
 
-  "当前登录用户个人资料（#68 Profile API，需登录）：id\/email\/displayName\/isPlatformAdmin + memberNumber\/joinedAt（ADR-0004 收窄为全局身份）"
+  "当前登录用户个人资料（#68 Profile API，需登录）：id/email/displayName/isPlatformAdmin + memberNumber/joinedAt（ADR-0004 收窄为全局身份）"
   me: User
 
   "当前登录用户的掩码手机号（仅本人；未绑定返回 null；前 6 后 4 中间 ****，明文不出 GraphQL 面）"
@@ -5078,10 +5078,10 @@ type RootQueryType {
   "公开 Initiative 列表；匿名可读"
   publicInitiatives: [PublicInitiativeCard!]!
 
-  "闪念间圆梦线 CTA 两态（U4\/R9）：本城最近一场可报名公开场次；未命中时前端落 Initiative 公开页。匿名可读，仅指路字段"
+  "闪念间圆梦线 CTA 两态（U4/R9）：本城最近一场可报名公开场次；未命中时前端落 Initiative 公开页。匿名可读，仅指路字段"
   flashbackDreamTarget(city: String): FlashbackDreamTarget
 
-  "闪念间时间胶囊（U5\/R12\/R13）：token 或登录态（绑定账号）双入口的校友层投影；失效三态同 enter"
+  "闪念间时间胶囊（U5/R12/R13）：token 或登录态（绑定账号）双入口的校友层投影；失效三态同 enter"
   flashbackCapsule(
     token: String
 
@@ -5095,16 +5095,16 @@ type RootQueryType {
     city: String
   ): FlashbackArchivesResult
 
-  "看板四率（U11\/R24\/KTD10，PlatformAdmin）：分子=FlashbackTouch 各事件 distinct person；分母=成功送达（硬退信与退订剔除）；分线=记忆线\/圆梦线。batch 可选——按波次筛（#984，拆批=放弃跨批去重）"
+  "看板四率（U11/R24/KTD10，PlatformAdmin）：分子=FlashbackTouch 各事件 distinct person；分母=成功送达（硬退信与退订剔除）；分线=记忆线/圆梦线。batch 可选——按波次筛（#984，拆批=放弃跨批去重）"
   flashbackAdminStats(batch: String): FlashbackAdminStats
 
   "波次下拉选项（#984，PlatformAdmin）：outreaches distinct batch 倒序，含 resend-* 补救批次；空库为 []"
   flashbackAdminBatches: [String!]!
 
-  "兑换申请队列（U11\/R25，PlatformAdmin）：倒序封顶；channel_note 为用户提交的收款渠道（admin-only）"
+  "兑换申请队列（U11/R25，PlatformAdmin）：倒序封顶；channel_note 为用户提交的收款渠道（admin-only）"
   flashbackAdminRedemptions(limit: Int): [FlashbackRedemption!]!
 
-  "触达预览（R4\/R7，PlatformAdmin）：批量发送前的影响面——三档分布、退订剔除、短信腿就绪位；与确认摘要同源（KTD2）；batch 非空时附 campaign 去重预判"
+  "触达预览（R4/R7，PlatformAdmin）：批量发送前的影响面——三档分布、退订剔除、短信腿就绪位；与确认摘要同源（KTD2）；batch 非空时附 campaign 去重预判"
   flashbackOutreachPreview(
     archiveKey: String!
 
@@ -5120,24 +5120,24 @@ type RootQueryType {
   "触达批次历史（R8，PlatformAdmin）：按批次聚合发送计数（通道 × 状态），含 resend-* 补救批次"
   flashbackOutreachBatches(archiveKey: String!): [FlashbackOutreachBatch!]!
 
-  "场次名册（R9，PlatformAdmin）：档案 + 最近触达结果 + 完整联系方式（KD6\/R13）；filter = unclaimed|unsubscribed|sms_only|send_failed"
+  "场次名册（R9，PlatformAdmin）：档案 + 最近触达结果 + 完整联系方式（KD6/R13）；filter = unclaimed|unsubscribed|sms_only|send_failed"
   flashbackOutreachRoster(archiveKey: String!, filter: String, search: String): [FlashbackOutreachRosterEntry!]!
 
-  "删除摘要（U10\/R30 二次确认页数据源）：将失去什么——强提示依据；双入口（token 或登录账号）"
+  "删除摘要（U10/R30 二次确认页数据源）：将失去什么——强提示依据；双入口（token 或登录账号）"
   flashbackDeletePreview(token: String): FlashbackDeletePreviewResult
 
   "登录账号的全部未删除愿望，含公开、私密和待审；无历史档案也可使用。"
   flashbackMyWishes: FlashbackMyWishes
 
-  "闪念间公开统计层（U6\/R32）：场次档案聚合 + 已回来\/已寄出计数；匿名可读，空库为零值（前端空态叙事承接）"
+  "闪念间公开统计层（U6/R32）：场次档案聚合 + 已回来/已寄出计数；匿名可读，空库为零值（前端空态叙事承接）"
   flashbackPublicStats: FlashbackPublicStats
 
-  "闪念间匿名金句墙（U6\/R31\/R32\/R36\/R37）：授权者的脱敏金句（姓** · 年 · 城），按句输出；未授权\/已撤回内容零出现。排序=点赞数优先、更新时间次之；voterKey 用于 likedByViewer（不传恒 false）"
+  "闪念间匿名金句墙（U6/R31/R32/R36/R37）：授权者的脱敏金句（姓** · 年 · 城），按句输出；未授权/已撤回内容零出现。排序=点赞数优先、更新时间次之；voterKey 用于 likedByViewer（不传恒 false）"
   flashbackPublicQuotes(
     "城市短名；筛选先于热门 60 条限量"
     city: String
 
-    "客户端去重键（u:<user_id> \/ a:<device_uuid>）：只影响 likedByViewer 回显"
+    "客户端去重键（u:<user_id> / a:<device_uuid>）：只影响 likedByViewer 回显"
     voterKey: String
   ): [FlashbackPublicQuote!]!
 
@@ -5146,25 +5146,25 @@ type RootQueryType {
     "句数（默认 3，上限 20）"
     limit: Int
 
-    "客户端去重键（u:<user_id> \/ a:<device_uuid>）：只影响 likedByViewer 回显"
+    "客户端去重键（u:<user_id> / a:<device_uuid>）：只影响 likedByViewer 回显"
     voterKey: String
   ): [FlashbackPublicQuote!]!
 
-  "单句直达（R37 分享链接 ?item=）：按 quoteId 取一句；已撤回\/未授权\/不存在统一 null（不泄露存在性，前端渲染失效页）"
+  "单句直达（R37 分享链接 ?item=）：按 quoteId 取一句；已撤回/未授权/不存在统一 null（不泄露存在性，前端渲染失效页）"
   flashbackPublicQuote(
     quoteId: ID!
 
-    "客户端去重键（u:<user_id> \/ a:<device_uuid>）：只影响 likedByViewer 回显"
+    "客户端去重键（u:<user_id> / a:<device_uuid>）：只影响 likedByViewer 回显"
     voterKey: String
   ): FlashbackPublicQuote
 
-  "闪念间实名档案页（U6\/R31 credited 档）：仅已发布 public_slug 者可解析；null = 未授权（前端 404 态）"
+  "闪念间实名档案页（U6/R31 credited 档）：仅已发布 public_slug 者可解析；null = 未授权（前端 404 态）"
   flashbackPublicProfile(slug: String!): FlashbackPublicProfile
 
-  "卡片分享链接（#771）：匿名可读（无 token \/ 无 slug \/ 无授权依赖）；null = 未命中 \/ 已关闭 \/ 已删除（不区分原因，不做存在性预言机）"
+  "卡片分享链接（#771）：匿名可读（无 token / 无 slug / 无授权依赖）；null = 未命中 / 已关闭 / 已删除（不区分原因，不做存在性预言机）"
   flashbackSharedCard(shareId: String!): FlashbackSharedCard
 
-  "公开许愿树（wish2 U6\/KTD10）：listed+public+未 hidden+未删 四条件；带种子加权随机排序（-ln(u)\/w，w=(1+期待+2×附议)×freshness）；seed 缺省=当日+voterKey；字段白名单（无 phone\/email\/message）"
+  "公开许愿树（wish2 U6/KTD10）：listed+public+未 hidden+未删 四条件；带种子加权随机排序（-ln(u)/w，w=(1+期待+2×附议)×freshness）；seed 缺省=当日+voterKey；字段白名单（无 phone/email/message）"
   flashbackPublicWishes(
     "城市过滤（Cities.normalize 短名；null = 不过滤）"
     city: String
@@ -5181,15 +5181,15 @@ type RootQueryType {
     "页大小（默认 60，上限 120）"
     limit: Int
 
-    "客户端去重键（u:<user_id> \/ a:<device_uuid>）：只影响 expected\/endorsedByViewer 回显"
+    "客户端去重键（u:<user_id> / a:<device_uuid>）：只影响 expected/endorsedByViewer 回显"
     voterKey: String
   ): [FlashbackPublicWish!]!
 
-  "许愿单条直达（?item=<wish_id>）：四条件可见才返回；不可见\/不存在统一 null（不泄露存在性）"
+  "许愿单条直达（?item=<wish_id>）：四条件可见才返回；不可见/不存在统一 null（不泄露存在性）"
   flashbackPublicWish(
     wishId: ID!
 
-    "客户端去重键：只影响 expected\/endorsedByViewer 回显"
+    "客户端去重键：只影响 expected/endorsedByViewer 回显"
     voterKey: String
   ): FlashbackPublicWish
 
@@ -5199,46 +5199,46 @@ type RootQueryType {
   "公开金句所在城市，按拼音排序；只计仍获授权、未撤下、未删除的金句，不受热门限量影响"
   flashbackVoiceCities: [FlashbackCity!]!
 
-  "全国城市名单（wish2 U6\/KTD11，静态 ~370 条）：name + fullName + pinyin + lngLat——表单自动补全与树图钉点共源"
+  "全国城市名单（wish2 U6/KTD11，静态 ~370 条）：name + fullName + pinyin + lngLat——表单自动补全与树图钉点共源"
   flashbackCities: [FlashbackCity!]!
 
-  "「说给主办方听」收件箱（wish2 U5\/KTD5 PlatformAdmin）：private 未删愿望 + 作者登录账号联系方式（phone\/email 仅 admin；公开响应禁出）"
+  "「说给主办方听」收件箱（wish2 U5/KTD5 PlatformAdmin）：private 未删愿望 + 作者登录账号联系方式（phone/email 仅 admin；公开响应禁出）"
   flashbackAdminWishInbox: [FlashbackAdminWishInboxEntry!]!
 
-  "举报队列（wish2 U5\/KTD5 PlatformAdmin）：status=pending 按时间正序"
+  "举报队列（wish2 U5/KTD5 PlatformAdmin）：status=pending 按时间正序"
   flashbackAdminWishReports: [FlashbackAdminReportEntry!]!
 
   "许愿树回响（#834，PlatformAdmin）：读取某愿望全部回响及当前可通知附议数"
   flashbackAdminWishEchoes(wishId: ID!): FlashbackAdminWishEchoesResult
 
-  "回响管理队列（#835 PlatformAdmin）：公开树可见愿望（listed\/public\/unhidden\/未删），按挂树时间倒序，附回响计数"
+  "回响管理队列（#835 PlatformAdmin）：公开树可见愿望（listed/public/unhidden/未删），按挂树时间倒序，附回响计数"
   flashbackAdminListedWishes: [FlashbackAdminListedWishEntry!]!
 
-  "公开愿望巡检（#817 PlatformAdmin）：作者已授权挂树（listing_consent_at）的公开愿望，待审置前 → 已下架 → 已挂树；三态标记 listed\/pending_review\/hidden；未授权与软删不出现"
+  "公开愿望巡检（#817 PlatformAdmin）：作者已授权挂树（listing_consent_at）的公开愿望，待审置前 → 已下架 → 已挂树；三态标记 listed/pending_review/hidden；未授权与软删不出现"
   flashbackAdminPublicWishes(
     "返回上限（默认 50，最大 200）"
     limit: Int
   ): [FlashbackAdminPublicWishEntry!]!
 
-  "附议留言聚合（#817 PlatformAdmin）：有附议的未删愿望按最新附议倒序；分布 + 明细（留言\/出力类型\/时间）；附议者登录账号 phone\/email 仅 admin，公开响应禁出（KTD5 双层断言）"
+  "附议留言聚合（#817 PlatformAdmin）：有附议的未删愿望按最新附议倒序；分布 + 明细（留言/出力类型/时间）；附议者登录账号 phone/email 仅 admin，公开响应禁出（KTD5 双层断言）"
   flashbackAdminWishEndorsements(
     "返回愿望数上限（默认 50，最大 100）"
     limit: Int
   ): [FlashbackAdminWishEndorsementEntry!]!
 
-  "邀请卡片（Speaker 着陆页，无需登录）：token 公开校验，返回邀请主题\/时间 + Event 公开信息 + viewerIsInviter；无效\/过期\/已用 token 统一错误，不泄露其它邀请"
+  "邀请卡片（Speaker 着陆页，无需登录）：token 公开校验，返回邀请主题/时间 + Event 公开信息 + viewerIsInviter；无效/过期/已用 token 统一错误，不泄露其它邀请"
   speakerInvitationCard(token: String!): SpeakerInvitationCard
 
-  "某 Event 的 Speaker 邀请列表（仅 Owner\/Admin 或平台管理员，read policy 兜底）"
+  "某 Event 的 Speaker 邀请列表（仅 Owner/Admin 或平台管理员，read policy 兜底）"
   speakerInvitations(eventId: ID!): [SpeakerInvitation!]!
 
-  "平台管理员：用户列表（R8；search 匹配 email\/display_name，分页 first\/after）"
+  "平台管理员：用户列表（R8；search 匹配 email/display_name，分页 first/after）"
   listUsers(search: String, first: Int, after: String): [AdminUser!]!
 
-  "平台管理员：工作台列表（R13；search 匹配 name\/slug，分页 first\/after）"
+  "平台管理员：工作台列表（R13；search 匹配 name/slug，分页 first/after）"
   listWorkspaces(search: String, first: Int, after: String): [AdminWorkspace!]!
 
-  "平台管理员：工作台创建申请列表（R7；status 过滤，分页 first\/after）"
+  "平台管理员：工作台创建申请列表（R7；status 过滤，分页 first/after）"
   listWorkspaceApplications(status: String, first: Int, after: String): [AdminWorkspaceApplication!]!
 
   "平台管理员：MCP 工具调用审计日志（R10；workspaceId 按 params JSONB 过滤，D5）"
@@ -5251,15 +5251,15 @@ type RootQueryType {
     workspaceId: ID, status: String, insertedAfter: DateTime, insertedBefore: DateTime, first: Int, after: String
   ): [AdminPendingOperation!]!
 
-  "平台管理员：workflow 信号日志（R10；workspaceId 按真实列过滤，分页 first\/after）"
+  "平台管理员：workflow 信号日志（R10；workspaceId 按真实列过滤，分页 first/after）"
   listSignalLogs(
     workspaceId: ID, signalType: String, insertedAfter: DateTime, insertedBefore: DateTime, first: Int, after: String
   ): [AdminSignalLog!]!
 
-  "平台管理员：治理操作留痕（#116 R10a；action 过滤，分页 first\/after）"
+  "平台管理员：治理操作留痕（#116 R10a；action 过滤，分页 first/after）"
   listAdminActionLogs(action: String, insertedAfter: DateTime, insertedBefore: DateTime, first: Int, after: String): [AdminActionLog!]!
 
-  "平台管理员：对账扫描发现（E-10 #125；rule\/entity_type 枚举过滤、workspaceId 真实列过滤，分页 first\/after；entityId 必须与 entityType 成对——KTD5）"
+  "平台管理员：对账扫描发现（E-10 #125；rule/entity_type 枚举过滤、workspaceId 真实列过滤，分页 first/after；entityId 必须与 entityType 成对——KTD5）"
   reconciliationFindings(rule: String, entityType: String, entityId: String, workspaceId: ID, first: Int, after: String): [AdminReconciliationFinding!]!
 
   "平台管理员：倡导活动列表"
@@ -5268,10 +5268,10 @@ type RootQueryType {
   "平台管理员：倡导活动详情及四项规则"
   getInitiative(id: ID!): AdminInitiative
 
-  "平台管理员：跨租户活动列表（R1；status\/search 过滤 + 工作台过滤 + first\/after 分页，含 draft\/cancelled）"
+  "平台管理员：跨租户活动列表（R1；status/search 过滤 + 工作台过滤 + first/after 分页，含 draft/cancelled）"
   listAdminEvents(status: String, search: String, workspaceId: ID, first: Int, after: String): [AdminEvent!]!
 
-  "平台管理员：跨租户课程列表（R1；status\/search 过滤 + 工作台过滤 + first\/after 分页，含 draft\/cancelled）"
+  "平台管理员：跨租户课程列表（R1；status/search 过滤 + 工作台过滤 + first/after 分页，含 draft/cancelled）"
   listAdminCourses(status: String, search: String, workspaceId: ID, first: Int, after: String): [AdminCourse!]!
 
   "平台管理员：活动治理详情（R3；权威报名计数 + 主理人清单 + 解除挂载来源标记；id 不存在返回 null）"
@@ -5280,27 +5280,27 @@ type RootQueryType {
   "平台管理员：课程治理详情（R3；权威报名计数 + 当前版本指针 + 占位标题标记；id 不存在返回 null）"
   getAdminCourse(id: ID!): AdminCourseDetail
 
-  "Owner\/Admin：挂载前预览 Initiative 四项规则的值与锁态（#596）；非本台 Owner\/Admin 一律 forbidden"
+  "Owner/Admin：挂载前预览 Initiative 四项规则的值与锁态（#596）；非本台 Owner/Admin 一律 forbidden"
   initiativeMountPreview(workspaceId: ID!, initiativeId: ID!): InitiativeMountPreview
 
-  "活动主理人列表；主理人或所属 Workspace Owner\/Admin 可读"
+  "活动主理人列表；主理人或所属 Workspace Owner/Admin 可读"
   eventModerators(workspaceId: ID!, eventId: ID!): [EventModerator!]!
 
   offeringReadiness(id: ID!): OfferingReadinessPayload
 
-  "当前 open 招募批次（公开申请页数据面，匿名可读；R10\/AE12）：批次区三态中的「有批次」与「无批次」由本字段 null 区分；draft\/closed 不因本字段露面"
+  "当前 open 招募批次（公开申请页数据面，匿名可读；R10/AE12）：批次区三态中的「有批次」与「无批次」由本字段 null 区分；draft/closed 不因本字段露面"
   currentRecruitmentCohort(workspaceId: ID!): RecruitmentCohort
 
-  "本人简历档案（R11 第 1 步；仅本人 ∪ Owner\/Admin ∪ platform_admin 可读，未建档返回 null）；不含文件内容"
+  "本人简历档案（R11 第 1 步；仅本人 ∪ Owner/Admin ∪ platform_admin 可读，未建档返回 null）；不含文件内容"
   myResumeProfile(workspaceId: ID!): ResumeProfile
 
   "本人的志愿者申请列表（申请人视角：跨批次、新→旧；含当前段位与拒绝原因）"
   myVolunteerApplications(workspaceId: ID!): [VolunteerApplication!]!
 
-  "Owner\/Admin（platform_admin 穿透）招募批次全量列表（R13 批次管理：draft\/closed 只在管理面可见，公开面仅 open）；无分页（批次数有限）"
+  "Owner/Admin（platform_admin 穿透）招募批次全量列表（R13 批次管理：draft/closed 只在管理面可见，公开面仅 open）；无分页（批次数有限）"
   listRecruitmentCohorts(workspaceId: ID!): [RecruitmentCohort!]!
 
-  "Owner\/Admin（platform_admin 穿透）招募申请列表（R13）：按批次 \/ 职位 \/ 段位过滤，分页沿用 AdminList.paginate（first 默认 50 封顶 200，after 为偏移）；非本台管理角色 forbidden"
+  "Owner/Admin（platform_admin 穿透）招募申请列表（R13）：按批次 / 职位 / 段位过滤，分页沿用 AdminList.paginate（first 默认 50 封顶 200，after 为偏移）；非本台管理角色 forbidden"
   listVolunteerApplications(
     workspaceId: ID!
 
@@ -5317,13 +5317,13 @@ type RootQueryType {
     after: String
   ): [VolunteerApplication!]!
 
-  "Owner\/Admin（platform_admin 穿透）申请详情（R13）：申请记录 + 申请人简历档案元数据（未建档为 null；文件内容不经 GraphQL 面）；非本台管理角色 forbidden"
+  "Owner/Admin（platform_admin 穿透）申请详情（R13）：申请记录 + 申请人简历档案元数据（未建档为 null；文件内容不经 GraphQL 面）；非本台管理角色 forbidden"
   volunteerApplicationDetail(workspaceId: ID!, id: ID!): VolunteerApplicationDetail
 
   "当前用户 confirmed 课程报名的学习 run 进度（非成员可读；event 报名不走 objective 学习不返回，已取消课程除外）"
   myLearningRuns: [MyLearningRun!]!
 
-  "当前用户在目标活动\/课程上的活跃报名（pending\/payment_pending\/confirmed；无报名或未登录为 null）"
+  "当前用户在目标活动/课程上的活跃报名（pending/payment_pending/confirmed；无报名或未登录为 null）"
   myEnrollment(
     "event | course"
     kind: String!
@@ -5331,7 +5331,7 @@ type RootQueryType {
     offeringId: ID!
   ): Enrollment
 
-  "公开课程地图(U7\/R10):issue key\/标题\/kind\/goal 一行;匿名可读,不露 checklist"
+  "公开课程地图(U7/R10):issue key/标题/kind/goal 一行;匿名可读,不露 checklist"
   courseMap(slug: String!): CourseMap
 
   "当前用户的课程学习详情（U7 抽屉数据：课程地图 + 本人记录合成；恒 actor 视角无他人面）"
@@ -5340,16 +5340,16 @@ type RootQueryType {
   "当前用户可读的已发布课程内容（chapter + typed materials；不含原始 WorkflowRun）"
   courseContent(courseId: ID!): CourseContent
 
-  "Tutor\/Owner\/Admin 课程草稿（不向 learner 暴露；无权\/课程不存在统一 null，不泄露存在性）"
+  "Tutor/Owner/Admin 课程草稿（不向 learner 暴露；无权/课程不存在统一 null，不泄露存在性）"
   courseDraft(courseId: ID!): CourseDraft
 
-  "Tutor\/Owner\/Admin 课程学习聚合（不含 learner evidence）"
+  "Tutor/Owner/Admin 课程学习聚合（不含 learner evidence）"
   courseLearningAnalytics(courseId: ID!): CourseLearningAnalytics
 
   "当前用户在课程下的 Notes（服务端真源；可按 issue 过滤）"
   myCourseNotes(courseId: ID!, issueId: String): [CourseNote!]!
 
-  "当前用户\/购买人读取单笔 LLM 收银台订单"
+  "当前用户/购买人读取单笔 LLM 收银台订单"
   llmPaymentOrder(id: ID!): LlmPaymentOrder
 
   "当前用户 LLM 钱包（含活跃授信批次）；未登录 unauthorized"
@@ -5361,7 +5361,7 @@ type RootQueryType {
   "PlatformAdmin 按日 × 上游渠道聚合的 LLM 营收、成本与毛利指标（days 默认 14、范围 1..90）"
   adminLlmUsageAnalytics(days: Int): [LlmDailyChannelMetric!]!
 
-  "工作台算力池与最近派发记录（Owner\/Admin；PlatformAdmin 跨租户可读）"
+  "工作台算力池与最近派发记录（Owner/Admin；PlatformAdmin 跨租户可读）"
   workspaceLlmPool(workspaceId: ID!): LlmWorkspacePoolSummary
 
   "当前登录用户可用的 CGC 官方网关模型列表"
@@ -5376,13 +5376,13 @@ type RootQueryType {
   "Placeholder query until the first resource is added"
   ping: String
 
-  "当前用户作为 Owner\/Admin 的跨工作台待审批项（Enrollment + JoinRequest + Sponsorship）；include_expired=true 时附带已过期行（只读展示，E-8 #123）"
+  "当前用户作为 Owner/Admin 的跨工作台待审批项（Enrollment + JoinRequest + Sponsorship）；include_expired=true 时附带已过期行（只读展示，E-8 #123）"
   myPendingApprovals(includeExpired: Boolean): [PendingApproval!]!
 
-  "当前用户作为 Owner\/Admin 的跨工作台可操作待办总数（Enrollment + JoinRequest + Sponsorship 的 pending 且未过审批截止）；已过期不计（KTD8 口径，与 \/approvals 展示含过期行存在有意差异）"
+  "当前用户作为 Owner/Admin 的跨工作台可操作待办总数（Enrollment + JoinRequest + Sponsorship 的 pending 且未过审批截止）；已过期不计（KTD8 口径，与 /approvals 展示含过期行存在有意差异）"
   pendingApprovalsCount: Int!
 
-  "平台管理员：脱敏 workflow 运行元数据（不含 facts\/input snapshot）"
+  "平台管理员：脱敏 workflow 运行元数据（不含 facts/input snapshot）"
   platformWorkflowAudit(workspaceId: ID, status: String, startedAfter: DateTime, startedBefore: DateTime): [PlatformWorkflowAudit!]!
 
   sponsorships(
@@ -5485,7 +5485,7 @@ type RootQueryType {
     workspaceId: ID!
   ): KeysetPageOfOrder
 
-  "工作台收款统计（R24\/U4）：已收\/待收\/已退；可选 eventId\/courseId 收敛到单活动口径"
+  "工作台收款统计（R24/U4）：已收/待收/已退；可选 eventId/courseId 收敛到单活动口径"
   workspacePaymentStats(workspaceId: ID!, eventId: ID, courseId: ID): JsonString!
 
   notificationFeed(
@@ -5527,7 +5527,7 @@ type RootQueryType {
     filter: WorkspaceFilterInput
   ): [Workspace!]!
 
-  "工作台成员列表（成员本人仅见自己；Owner\/Admin 见全部，供成员管理页）"
+  "工作台成员列表（成员本人仅见自己；Owner/Admin 见全部，供成员管理页）"
   workspaceMembers(
     "How to sort the records in the response"
     sort: [WorkspaceMembershipSortInput]
@@ -5548,7 +5548,7 @@ type RootQueryType {
     last: Int
   ): KeysetPageOfWorkspaceMembership
 
-  "加入申请列表（申请人仅见自己；Owner\/Admin 见全部）"
+  "加入申请列表（申请人仅见自己；Owner/Admin 见全部）"
   joinRequests(
     "How to sort the records in the response"
     sort: [JoinRequestSortInput]
@@ -5569,7 +5569,7 @@ type RootQueryType {
     last: Int
   ): KeysetPageOfJoinRequest
 
-  "邀请列表（邀请人仅见自己；Owner\/Admin 见全部）"
+  "邀请列表（邀请人仅见自己；Owner/Admin 见全部）"
   invitations(
     "How to sort the records in the response"
     sort: [InvitationSortInput]
@@ -5808,25 +5808,25 @@ type RootMutationType {
   """
   signInForDesktop(login: String!, password: String!): DesktopSignInResult
 
-  "桌面端手机验证码登录\/注册：JWT 直接经响应体交付（第一方客户端，不写 cookie）"
+  "桌面端手机验证码登录/注册：JWT 直接经响应体交付（第一方客户端，不写 cookie）"
   signInWithPhoneCodeForDesktop(phone: String!, code: String!): DesktopSignInResult
 
-  "请求发送手机验证码（plan 002 U3；限流 phone 1\/60s + 5\/1h + 20\/1d、IP 30\/1d）"
+  "请求发送手机验证码（plan 002 U3；限流 phone 1/60s + 5/1h + 20/1d、IP 30/1d）"
   requestPhoneCode(phone: String!, purpose: PhoneCodePurpose!): RequestPhoneCodeResult
 
   "手机验证码登录（plan 002 U3；用户不存在自动建号；token 经 httpOnly cookie 交付）"
   signInWithPhoneCode(phone: String!, code: String!): SignInWithPhoneCodeResult
 
-  "发起微信扫码登录（plan 002 U4；未配置 → wechat_login_unavailable；IP 20\/15min 限流）"
+  "发起微信扫码登录（plan 002 U4；未配置 → wechat_login_unavailable；IP 20/15min 限流）"
   wechatLoginStart(
     "发起微信扫码登录(plan 002 U4);next 透传进 redirect_uri(callback 页同源校验后跳转)"
     next: String
   ): WechatLoginStartResult
 
-  "微信扫码回调（plan 002 U4；IP 20\/15min 限流）：已绑定直登，未绑定返回绑定票据"
+  "微信扫码回调（plan 002 U4；IP 20/15min 限流）：已绑定直登，未绑定返回绑定票据"
   signInWithWechat(code: String!, state: String!): SignInWithWechatResult
 
-  "微信扫码绑定手机号完成登录（plan 002 U4；phone 5\/15min 限流）"
+  "微信扫码绑定手机号完成登录（plan 002 U4；phone 5/15min 限流）"
   bindWechatWithPhone(bindTicket: String!, phone: String!, code: String!): SignInWithPhoneCodeResult
 
   "手机号注册（验证码 + 密码；httpOnly cookie 交付 token，自动登录）"
@@ -5838,7 +5838,7 @@ type RootMutationType {
   "使用一次性密码重置 token 设置新密码"
   resetPassword(resetToken: String!, password: String!): ResetPasswordResult
 
-  "登录态设置\/重设密码（小程序密码中心）：免旧密码；成功后当前会话换发新 token，其他端全部失效"
+  "登录态设置/重设密码（小程序密码中心）：免旧密码；成功后当前会话换发新 token，其他端全部失效"
   setPassword(password: String!): SetPasswordResult
 
   "小程序平台一键登录（N1，Phase 1）：code2session + 平台手机号锚定统一身份，token 经 httpOnly cookie 交付"
@@ -5870,7 +5870,7 @@ type RootMutationType {
   "桌面端撤销尚未消费的扫码请求"
   wechatMiniWebLoginCancelForDesktop(requestId: String!, proof: String!): MiniWebLoginDesktopResult
 
-  "Owner\/Admin 创建一次性工作台邀请小程序码"
+  "Owner/Admin 创建一次性工作台邀请小程序码"
   generateMiniProgramCode(workspaceId: ID!, platform: String!): MiniprogramCodeResult
 
   "使用一次性小程序 scene 接受工作台邀请"
@@ -5882,7 +5882,7 @@ type RootMutationType {
   "更新当前用户全局显示名（ADR-0004：displayName 保留全局身份字段）"
   updateDisplayName(displayName: String!): User
 
-  "绑定\/换绑当前用户手机号（验证码 purpose=CHANGE_PHONE 验新号；仅本人；目标号已被他人占用即拒绝，不做自助合并）"
+  "绑定/换绑当前用户手机号（验证码 purpose=CHANGE_PHONE 验新号；仅本人；目标号已被他人占用即拒绝，不做自助合并）"
   updateMyPhone(phone: String!, code: String!): User
 
   "更新当前用户界面语言偏好（i18n Phase 1；zh-CN | en，仅本人）"
@@ -5907,7 +5907,7 @@ type RootMutationType {
   deletePortfolioItem(id: ID!, workspaceId: ID!): PortfolioItem
 
   "签发 MCP 连接 token（切片 D #44；明文仅本次经 plainToken 返回一次，库中只存 SHA256 hash；kind 缺省 TERMINAL，LEARNING_HOST 签发学习凭证，ADR-0022）"
-  createMcpToken(name: String!, kind: McpTokenKind): CreateMcpTokenPayload
+  createMcpToken(name: String!, kind: McpTokenKind = TERMINAL): CreateMcpTokenPayload
 
   "撤销 MCP 连接 token（切片 D #44；仅本人，置 revokedAt 保留审计行；他人 token 一律 not_found 不泄露存在性）"
   revokeMcpToken(id: ID!): McpToken
@@ -5927,10 +5927,10 @@ type RootMutationType {
   "取消 pending 操作（仅本人、pending；取消后不执行，过期自动失效）"
   cancelOperation(pendingId: ID!): OperationResolution
 
-  "Owner\/Admin 创建 Speaker 邀请；明文 token 仅经 plainToken 返回一次（库中只存 SHA256 哈希）"
+  "Owner/Admin 创建 Speaker 邀请；明文 token 仅经 plainToken 返回一次（库中只存 SHA256 哈希）"
   createSpeakerInvitation(input: CreateSpeakerInvitationInput!): CreateSpeakerInvitationPayload
 
-  "Owner\/Admin 重发邀请\/重新生成链接：旧链接即刻作废，新明文 token 仅经 plainToken 返回一次；有邮箱的同时异步发出新邮件（尽力而为，不承诺送达）"
+  "Owner/Admin 重发邀请/重新生成链接：旧链接即刻作废，新明文 token 仅经 plainToken 返回一次；有邮箱的同时异步发出新邮件（尽力而为，不承诺送达）"
   resendSpeakerInvitation(id: ID!): ResendSpeakerInvitationPayload
 
   "Speaker 用邀请 token 接受邀请（着陆页；token 一次性，接受后失效）"
@@ -5939,10 +5939,10 @@ type RootMutationType {
   "Speaker 用邀请 token 婉拒邀请（着陆页；token 一次性，婉拒后失效）"
   declineSpeakerInvitation(token: String!): SpeakerInvitationActionPayload
 
-  "Speaker 保存分享材料（落 WorkflowRun.facts[materials]；Speaker 本人自助或 Owner\/Admin 兜底；materials 为 JSON 字符串）"
+  "Speaker 保存分享材料（落 WorkflowRun.facts[materials]；Speaker 本人自助或 Owner/Admin 兜底；materials 为 JSON 字符串）"
   saveSpeakerMaterials(invitationId: ID!, materials: JsonString!): SpeakerInvitationActionPayload
 
-  "材料产出后完成邀请（Speaker 本人自助或 Owner\/Admin 兜底；accepted → completed）"
+  "材料产出后完成邀请（Speaker 本人自助或 Owner/Admin 兜底；accepted → completed）"
   completeSpeakerInvitation(id: ID!): SpeakerInvitationActionPayload
 
   "平台管理员：提升用户为 platform_admin（R9；仅 platform_admin 可调）"
@@ -5972,7 +5972,7 @@ type RootMutationType {
   "平台管理员：结束活动（open → closed；发 event.ended 信号）"
   adminCloseEvent(id: ID!): AdminEventPayload
 
-  "平台管理员：取消活动（open → cancelled；报名\/退款按既有取消链路异步处理）"
+  "平台管理员：取消活动（open → cancelled；报名/退款按既有取消链路异步处理）"
   adminCancelEvent(id: ID!): AdminEventPayload
 
   "平台管理员：编辑活动元数据（R5 标准元数据全集；slug 锁与教研内容不放行）"
@@ -5987,7 +5987,7 @@ type RootMutationType {
   "平台管理员：重新开放课程（closed → open；同步名额账本缓存）"
   adminReopenCourse(id: ID!): AdminCoursePayload
 
-  "平台管理员：取消课程（open → cancelled；报名\/退款按既有取消链路异步处理）"
+  "平台管理员：取消课程（open → cancelled；报名/退款按既有取消链路异步处理）"
   adminCancelCourse(id: ID!): AdminCoursePayload
 
   "平台管理员：编辑课程元数据（R5 标准元数据全集；slug 锁与教研内容不放行）"
@@ -6001,7 +6001,7 @@ type RootMutationType {
 
     eventId: ID!
 
-    "被指派用户锚：邮箱 \/ CGC 编号 \/ 用户 ID 任一精确匹配"
+    "被指派用户锚：邮箱 / CGC 编号 / 用户 ID 任一精确匹配"
     userId: ID!
   ): EventModeratorPayload
 
@@ -6017,13 +6017,13 @@ type RootMutationType {
     method: String!
   ): CheckInEnrollmentPayload
 
-  "闪念间首程进入（R1\/R2）：token 分流记忆线\/圆梦线；失效原因可区分（not_found\/claimed\/revoked），写 link_opened 行为事件"
+  "闪念间首程进入（R1/R2）：token 分流记忆线/圆梦线；失效原因可区分（not_found/claimed/revoked），写 link_opened 行为事件"
   flashbackEnter(token: String!): FlashbackEnterResult
 
   "认领显影完成（四率之 revealed；其余三事件由后端在对应 mutation 内写入）"
   flashbackMarkRevealed(token: String!): FlashbackTouchResult
 
-  "提交「今天的你」（R8\/R18\/R19\/R20，覆盖式；token 面写 intent_submitted）；联系方式更新走独立验证通道 flashbackUpdateContact。U9 起双入口：token 省略时按登录账号绑定档案（回访编辑不重计意图率）"
+  "提交「今天的你」（R8/R18/R19/R20，覆盖式；token 面写 intent_submitted）；联系方式更新走独立验证通道 flashbackUpdateContact。U9 起双入口：token 省略时按登录账号绑定档案（回访编辑不重计意图率）"
   flashbackSubmitToday(token: String, input: FlashbackTodayInput!): FlashbackTodayResult
 
   "寄出上墙（R11，幂等；token 旅程写 sent_to_wall touch）：返回注册引导掩码回显（R27）。#931 起 token 省略时按登录账号绑定档案"
@@ -6032,29 +6032,29 @@ type RootMutationType {
   "撤下（R30 免注册一键）：sent_to_wall_at 清回 nil，名册回到结构化卡。#931 起 token 省略时按登录账号绑定档案"
   flashbackRetract(token: String): FlashbackRetractResult
 
-  "调整雾面区间（R16\/KTD4）：只改 fog_spans，原文不可达。U9 起双入口：token 省略时按登录账号绑定档案"
+  "调整雾面区间（R16/KTD4）：只改 fog_spans，原文不可达。U9 起双入口：token 省略时按登录账号绑定档案"
   flashbackAdjustFog(token: String, answerId: ID!, spans: [FlashbackFogSpanInput!]!): FlashbackAdjustFogResult
 
   flashbackAdjustTodayFog(token: String, field: String!, spans: [FlashbackFogSpanInput!]!): FlashbackAdjustTodayFogResult
 
-  "金句授权（R31 两档 + 关）：level ∈ off\/anonymous\/credited，默认关。U9 起双入口：token 省略时按登录账号绑定档案"
+  "金句授权（R31 两档 + 关）：level ∈ off/anonymous/credited，默认关。U9 起双入口：token 省略时按登录账号绑定档案"
   flashbackSetQuoteLicense(
     token: String, level: String!, chosenQuoteSpans: [FlashbackQuoteSpanInput], creditedNote: String
   ): FlashbackQuoteLicenseResult
 
-  "卡片分享开关（#771）：开启 = 铸分享标识并放行公开链接，关闭 = 只清开关（标识保留，重开同号）。与金句授权档\/公开 slug 无依赖。双入口（token 或登录账号）"
+  "卡片分享开关（#771）：开启 = 铸分享标识并放行公开链接，关闭 = 只清开关（标识保留，重开同号）。与金句授权档/公开 slug 无依赖。双入口（token 或登录账号）"
   flashbackSetCardSharing(enabled: Boolean!, token: String): FlashbackCardSharing
 
   "注册绑定（R27 寄出时刻一步注册）：手机验证码 → find-or-create User → 档案绑定 + 链接作废；会话 token 经 httpOnly cookie 交付"
   flashbackRegisterBind(token: String!, phone: String!, code: String!): FlashbackRegisterBindResult
 
-  "更新手机号（R17\/KTD7 防劫持）：新通道须先验证码验证；原通道收变更通知；回显仅掩码"
+  "更新手机号（R17/KTD7 防劫持）：新通道须先验证码验证；原通道收变更通知；回显仅掩码"
   flashbackUpdateContact(token: String!, phone: String!, code: String!): FlashbackUpdateContactResult
 
-  "删除我的档案（U10\/R30\/ADR-0015）：不可逆——卡从墙上撤下、链接作废、答案\/回信\/附议\/金句授权清除、公开页下线；触达记录去个人字段。二次确认 confirm 必须为 \"DELETE\"。双入口（token 或登录账号）"
+  "删除我的档案（U10/R30/ADR-0015）：不可逆——卡从墙上撤下、链接作废、答案/回信/附议/金句授权清除、公开页下线；触达记录去个人字段。二次确认 confirm 必须为 \"DELETE\"。双入口（token 或登录账号）"
   flashbackDelete(token: String, confirm: String!): FlashbackDeleteResult
 
-  "许愿（R5\/R6 + wish2 U8\/KTD1\/KTD11）：visibility 二选一——public 进走廊可附议留言；private 仅平台与自己可见。signatureChoice 署名快照、expectedCity 期望地归一（名单外 flashback_wish_city_unknown 带 ≤3 候选）、publicListingConsent 公开树授权（public 且 true 才写 listed_at 挂树）。每年最多 3 条（R20 年度额度，含私有与已软删，删除不退还），超限返回 flashback_wish_quota_exceeded"
+  "许愿（R5/R6 + wish2 U8/KTD1/KTD11）：visibility 二选一——public 进走廊可附议留言；private 仅平台与自己可见。signatureChoice 署名快照、expectedCity 期望地归一（名单外 flashback_wish_city_unknown 带 ≤3 候选）、publicListingConsent 公开树授权（public 且 true 才写 listed_at 挂树）。每年最多 3 条（R20 年度额度，含私有与已软删，删除不退还），超限返回 flashback_wish_quota_exceeded"
   flashbackCreateWish(
     token: String
 
@@ -6064,7 +6064,7 @@ type RootMutationType {
 
     visibility: String!
 
-    "署名快照：anonymous（默认，姓氏遮罩）\/ display_name（实名展示——展示名语义，不暗示法定名，R17）"
+    "署名快照：anonymous（默认，姓氏遮罩）/ display_name（实名展示——展示名语义，不暗示法定名，R17）"
     signatureChoice: String
 
     "期望地（Cities 名单短名；缺省取名册城市宽容归一）"
@@ -6074,11 +6074,11 @@ type RootMutationType {
     publicListingConsent: Boolean
   ): FlashbackWishResult
 
-  "附议愿望（wish2 U6\/KTD3 改造）：**要求登录**（旧 token\/person 匿名腿下线——未登录 flashback_auth_required）；出力类型 + 留言(≤500 机审) + 回响通知意愿；返回实时计数与本人态"
+  "附议愿望（wish2 U6/KTD3 改造）：**要求登录**（旧 token/person 匿名腿下线——未登录 flashback_auth_required）；出力类型 + 留言(≤500 机审) + 回响通知意愿；返回实时计数与本人态"
   flashbackEndorseWish(
     wishId: ID!
 
-    "出力类型（可多选）：venue \/ organize \/ speak \/ sponsor \/ other"
+    "出力类型（可多选）：venue / organize / speak / sponsor / other"
     contributionTypes: [String]
 
     "给平台的留言（≤500；非空过机审；仅运营可见）"
@@ -6099,25 +6099,25 @@ type RootMutationType {
 
   flashbackRedeem(token: String, channelNote: String!): FlashbackRedeemResult
 
-  "自助找回·发起（U6\/R21\/KTD7）：手机精确匹配→邮箱兜底；命中与未命中同形返回（不泄露存在性）；双窗口限流。手机通道暂停时手机号同形返回、不发码"
+  "自助找回·发起（U6/R21/KTD7）：手机精确匹配→邮箱兜底；命中与未命中同形返回（不泄露存在性）；双窗口限流。手机通道暂停时手机号同形返回、不发码"
   flashbackRecover(identifier: String!): FlashbackRecoverResult
 
-  "自助找回·验证（U6\/R21）：手机验证码通过 → find-or-create User + 绑定全部匹配档案（token 全部作废，R1）；返回脱敏卡列表（你的 N 张卡）。手机通道暂停时一律 invalid_or_expired_code"
+  "自助找回·验证（U6/R21）：手机验证码通过 → find-or-create User + 绑定全部匹配档案（token 全部作废，R1）；返回脱敏卡列表（你的 N 张卡）。手机通道暂停时一律 invalid_or_expired_code"
   flashbackRecoverVerify(identifier: String!, code: String!): FlashbackRecoverVerifyResult
 
   "自助找回·验证（已登录，#932）：手机验证码通过 → 匹配档案绑定到当前登录账号（不 find-or-create、不换会话）；号码或档案已属于另一个账号 → flashback_recover_account_conflict（不静默合并）；发起沿用 flashbackRecover。手机通道暂停时一律 invalid_or_expired_code"
   flashbackRecoverVerifyForAccount(identifier: String!, code: String!): FlashbackRecoverVerifyResult
 
-  "自助找回·贴链接（已登录，小程序邮箱通道）：找回邮件里的入口链接（或其中的 fb_ token）贴回来 → 同邮箱的全部档案绑定到当前登录账号并作废链接；档案已属于另一个账号 → flashback_recover_account_conflict；链接无效 \/ 已用过 → flashback_token_*"
+  "自助找回·贴链接（已登录，小程序邮箱通道）：找回邮件里的入口链接（或其中的 fb_ token）贴回来 → 同邮箱的全部档案绑定到当前登录账号并作废链接；档案已属于另一个账号 → flashback_recover_account_conflict；链接无效 / 已用过 → flashback_token_*"
   flashbackRecoverClaimForAccount(link: String!): FlashbackRecoverVerifyResult
 
-  "兑换状态流转（U11\/R25，PlatformAdmin）：pending→contacted→settled|rejected 人工处理；非法转移 fail-closed"
+  "兑换状态流转（U11/R25，PlatformAdmin）：pending→contacted→settled|rejected 人工处理；非法转移 fail-closed"
   flashbackAdminUpdateRedemption(id: ID!, status: String!, handledNote: String): FlashbackRedemptionUpdateResult
 
-  "闪念间·单人重发（R2\/R10，PlatformAdmin；有副作用，属 Mutation）：不可重发者带原因业务错误（R5 拒绝表）；resend-* 独立批次"
+  "闪念间·单人重发（R2/R10，PlatformAdmin；有副作用，属 Mutation）：不可重发者带原因业务错误（R5 拒绝表）；resend-* 独立批次"
   flashbackAdminResendOutreach(personId: ID!, template: String!, channel: String): FlashbackOutreachDispatchResult
 
-  "闪念间·批量触达（U8\/R23，PlatformAdmin）：按场次解析可触达校友（未退订）逐人入 outreach 队列（错峰限速、幂等可重跑）；channel 三档 = all（email 优先\/phone 兜底）| email | sms（R11）；token 铸造在 worker 内完成"
+  "闪念间·批量触达（U8/R23，PlatformAdmin）：按场次解析可触达校友（未退订）逐人入 outreach 队列（错峰限速、幂等可重跑）；channel 三档 = all（email 优先/phone 兜底）| email | sms（R11）；token 铸造在 worker 内完成"
   flashbackAdminSendOutreach(
     archiveKey: String!
 
@@ -6129,10 +6129,10 @@ type RootMutationType {
     batch: String
   ): FlashbackOutreachDispatchResult
 
-  "微信一键收好（R27 小程序路径）：已登录用户绑定档案——带 token 收该链接的档案（并作废链接）；不带 token 按登录手机\/邮箱自动匹配未认领档案"
+  "微信一键收好（R27 小程序路径）：已登录用户绑定档案——带 token 收该链接的档案（并作废链接）；不带 token 按登录手机/邮箱自动匹配未认领档案"
   flashbackClaim(token: String): FlashbackClaimResult
 
-  "金句点赞\/取消（R36\/R37）：公开无登录——voterKey（u:<user_id> \/ a:<device_uuid>）客户端生成去重，IP 窗口 + voterKey 窗口双层限频；返回该句实时计数"
+  "金句点赞/取消（R36/R37）：公开无登录——voterKey（u:<user_id> / a:<device_uuid>）客户端生成去重，IP 窗口 + voterKey 窗口双层限频；返回该句实时计数"
   flashbackLikeQuote(
     quoteId: ID!
 
@@ -6142,7 +6142,7 @@ type RootMutationType {
     liked: Boolean!
   ): FlashbackQuoteLikeResult
 
-  "金句下线开关（R38，PlatformAdmin）：hidden_at 置位\/清空——置位后立即从金句墙与实名档案页消失（人工红线处理，无审核流水线）"
+  "金句下线开关（R38，PlatformAdmin）：hidden_at 置位/清空——置位后立即从金句墙与实名档案页消失（人工红线处理，无审核流水线）"
   flashbackAdminSetQuoteHidden(
     personId: ID!
 
@@ -6150,7 +6150,7 @@ type RootMutationType {
     hidden: Boolean!
   ): FlashbackQuoteHiddenResult
 
-  "期待\/取消期待（wish2 U6\/KTD2）：公开无登录——voterKey（u:\/a:）去重；登录 actor 传 anonVoterKey 时服务端合并匿名行；双窗限频（30\/min voter + 60\/h IP）"
+  "期待/取消期待（wish2 U6/KTD2）：公开无登录——voterKey（u:/a:）去重；登录 actor 传 anonVoterKey 时服务端合并匿名行；双窗限频（30/min voter + 60/h IP）"
   flashbackExpectWish(
     wishId: ID!
 
@@ -6164,14 +6164,14 @@ type RootMutationType {
     voterKey: String
   ): FlashbackWishExpectResult
 
-  "取消附议（wish2 U6\/KTD3）：要求登录；删 u: 行；期待数不动（双指标分离）"
+  "取消附议（wish2 U6/KTD3）：要求登录；删 u: 行；期待数不动（双指标分离）"
   flashbackCancelEndorseWish(wishId: ID!): FlashbackWishEndorseResult
 
-  "举报愿望（wish2 U6\/KTD5）：匿名可报——reason 预设 + 补充 ≤200；10\/15min\/IP 限频；举报是治理信号不进排序（举报≠踩）"
+  "举报愿望（wish2 U6/KTD5）：匿名可报——reason 预设 + 补充 ≤200；10/15min/IP 限频；举报是治理信号不进排序（举报≠踩）"
   flashbackReportWish(
     wishId: ID!
 
-    "预设理由：spam \/ irrelevant \/ scam \/ inappropriate \/ other"
+    "预设理由：spam / irrelevant / scam / inappropriate / other"
     reasonType: String!
 
     "补充说明（≤200 字，可选）"
@@ -6181,7 +6181,7 @@ type RootMutationType {
     anonVoterKey: String
   ): FlashbackReportResult
 
-  "下架\/恢复愿望（wish2 U5\/KTD5 PlatformAdmin）：hidden=true 联动置位作者信用字段 wishes_review_required_at；false 只清 hidden_at 不动信用"
+  "下架/恢复愿望（wish2 U5/KTD5 PlatformAdmin）：hidden=true 联动置位作者信用字段 wishes_review_required_at；false 只清 hidden_at 不动信用"
   flashbackAdminSetWishHidden(
     wishId: ID!
 
@@ -6216,19 +6216,19 @@ type RootMutationType {
   "提交志愿者申请（R11 第 2 步；登录限本人，user_id 由 actor 强制填充、不可代提交）：同批重复申请 → volunteer_application_already_submitted；批次已关闭 → volunteer_application_cohort_closed"
   createVolunteerApplication(workspaceId: ID!, input: CreateVolunteerApplicationInput!): VolunteerApplicationPayload
 
-  "完善 \/ 更新本人简历档案（R11 第 1 步；一人一档，重复提交更新同一行；仅本人可写）；含姓名 \/ 联系邮箱 \/ 每周可投入 \/ 技能；文件内容经 U2 上传专线，不走本 mutation"
+  "完善 / 更新本人简历档案（R11 第 1 步；一人一档，重复提交更新同一行；仅本人可写）；含姓名 / 联系邮箱 / 每周可投入 / 技能；文件内容经 U2 上传专线，不走本 mutation"
   upsertResumeProfile(workspaceId: ID!, input: UpsertResumeProfileInput!): ResumeProfilePayload
 
-  "上传本人简历文件（R9；KTD3 最小上传管道单入口，base64-over-JSON，不接 multipart）：PDF\/Word，原始文件 ≤5MB，扩展名\/声明 MIME\/文件头魔数三者一致才收。二次上传覆盖旧文件（一人一档）。需先 upsertResumeProfile 建档——未建档 → resume_profile_not_found；类型不一致\/伪装 → resume_profile_file_type_invalid；超限 → resume_profile_file_too_large；内容非 base64 或空 → resume_profile_file_content_invalid"
+  "上传本人简历文件（R9；KTD3 最小上传管道单入口，base64-over-JSON，不接 multipart）：PDF/Word，原始文件 ≤5MB，扩展名/声明 MIME/文件头魔数三者一致才收。二次上传覆盖旧文件（一人一档）。需先 upsertResumeProfile 建档——未建档 → resume_profile_not_found；类型不一致/伪装 → resume_profile_file_type_invalid；超限 → resume_profile_file_too_large；内容非 base64 或空 → resume_profile_file_content_invalid"
   uploadResumeFile(workspaceId: ID!, input: UploadResumeFileInput!): ResumeProfilePayload
 
-  "初审通过：submitted → interview（Owner\/Admin ∪ platform_admin；非法段位 → volunteer_application_invalid_transition）"
+  "初审通过：submitted → interview（Owner/Admin ∪ platform_admin；非法段位 → volunteer_application_invalid_transition）"
   advanceVolunteerApplicationToInterview(workspaceId: ID!, id: ID!): VolunteerApplicationPayload
 
-  "群面通过：interview → training（Owner\/Admin ∪ platform_admin；非法段位 → volunteer_application_invalid_transition）"
+  "群面通过：interview → training（Owner/Admin ∪ platform_admin；非法段位 → volunteer_application_invalid_transition）"
   advanceVolunteerApplicationToTraining(workspaceId: ID!, id: ID!): VolunteerApplicationPayload
 
-  "训练营完成·项目分配：training → assigned（Owner\/Admin ∪ platform_admin；可带场次与备注，assignedAt 由域层落）"
+  "训练营完成·项目分配：training → assigned（Owner/Admin ∪ platform_admin；可带场次与备注，assignedAt 由域层落）"
   assignVolunteerApplication(
     workspaceId: ID!
 
@@ -6241,7 +6241,7 @@ type RootMutationType {
     assignmentNote: String
   ): VolunteerApplicationPayload
 
-  "拒绝申请：submitted | interview | training → rejected（Owner\/Admin ∪ platform_admin）。reason 空白或缺失 → volunteer_application_rejection_reason_required（必填规则单源在域层，此处不做 schema 级拦截）"
+  "拒绝申请：submitted | interview | training → rejected（Owner/Admin ∪ platform_admin）。reason 空白或缺失 → volunteer_application_rejection_reason_required（必填规则单源在域层，此处不做 schema 级拦截）"
   rejectVolunteerApplication(
     workspaceId: ID!
 
@@ -6251,7 +6251,7 @@ type RootMutationType {
     reason: String
   ): VolunteerApplicationPayload
 
-  "取消申请：submitted | interview | training → canceled（Owner\/Admin ∪ platform_admin；备注选填，与拒绝原因不同：canceled 无必填约束）"
+  "取消申请：submitted | interview | training → canceled（Owner/Admin ∪ platform_admin；备注选填，与拒绝原因不同：canceled 无必填约束）"
   cancelVolunteerApplication(
     workspaceId: ID!
 
@@ -6261,16 +6261,16 @@ type RootMutationType {
     reason: String
   ): VolunteerApplicationPayload
 
-  "创建招募批次（Owner\/Admin ∪ platform_admin；初始 draft，开放走 openRecruitmentCohort）"
+  "创建招募批次（Owner/Admin ∪ platform_admin；初始 draft，开放走 openRecruitmentCohort）"
   createRecruitmentCohort(workspaceId: ID!, input: CreateRecruitmentCohortInput!): RecruitmentCohortPayload
 
-  "编辑招募批次元数据（Owner\/Admin ∪ platform_admin；状态迁移不经本 mutation）"
+  "编辑招募批次元数据（Owner/Admin ∪ platform_admin；状态迁移不经本 mutation）"
   updateRecruitmentCohort(workspaceId: ID!, id: ID!, input: UpdateRecruitmentCohortInput!): RecruitmentCohortPayload
 
-  "开放批次：draft | closed → open（Owner\/Admin ∪ platform_admin；同台已有一个 open → recruitment_cohort_open_conflict，DB 部分唯一索引兜底）"
+  "开放批次：draft | closed → open（Owner/Admin ∪ platform_admin；同台已有一个 open → recruitment_cohort_open_conflict，DB 部分唯一索引兜底）"
   openRecruitmentCohort(workspaceId: ID!, id: ID!): RecruitmentCohortPayload
 
-  "关闭批次：open → closed（Owner\/Admin ∪ platform_admin；关闭后不放行新申请，在途申请照常走完）"
+  "关闭批次：open → closed（Owner/Admin ∪ platform_admin；关闭后不放行新申请，在途申请照常走完）"
   closeRecruitmentCohort(workspaceId: ID!, id: ID!): RecruitmentCohortPayload
 
   "创建 LLM 算力收银台订单并返回渠道凭据；同 idempotencyKey 返回原单"
@@ -6278,7 +6278,7 @@ type RootMutationType {
     orderKind: String!, provider: String!, amountCents: Int!, workspaceId: ID, idempotencyKey: String!
   ): LlmPaymentCheckout
 
-  "工作台 Owner\/Admin 从算力池向目标成员（默认全部，可按成员 ID\/角色筛选）派发额度；同 idempotencyKey 幂等"
+  "工作台 Owner/Admin 从算力池向目标成员（默认全部，可按成员 ID/角色筛选）派发额度；同 idempotencyKey 幂等"
   distributeWorkspaceLlmCredits(
     workspaceId: ID!, perMemberMc: BigInt!, idempotencyKey: String!, expiresAt: DateTime, targetUserIds: [ID!], targetRoles: [String!]
   ): LlmWorkspaceGrantResult
@@ -6334,10 +6334,10 @@ type RootMutationType {
   "审批拒绝：pending → rejected，rejection_reason 落审计字段"
   rejectSponsorship(id: ID!, input: RejectSponsorshipInput): RejectSponsorshipResult!
 
-  "后台核销交付行（fulfilled_at + proof_note；Owner\/Admin）"
+  "后台核销交付行（fulfilled_at + proof_note；Owner/Admin）"
   fulfillDelivery(id: ID!, input: FulfillDeliveryInput!): FulfillDeliveryResult!
 
-  "报名者下单：payment_pending 报名 → pending 订单 + 渠道凭据（R5\/R6\/R13）"
+  "报名者下单：payment_pending 报名 → pending 订单 + 渠道凭据（R5/R6/R13）"
   createOrder(input: CreateOrderInput!): CreateOrderResult!
 
   "换渠道：旧 pending 单 cancelled + 新单（新 out_trade_no），R11"
@@ -6351,7 +6351,7 @@ type RootMutationType {
   "创建工作台（仅平台管理员）"
   createWorkspace(input: CreateWorkspaceInput!): CreateWorkspaceResult!
 
-  "更新工作台（Owner\/Admin 或平台管理员）"
+  "更新工作台（Owner/Admin 或平台管理员）"
   updateWorkspace(id: ID!, input: UpdateWorkspaceInput): UpdateWorkspaceResult!
 
   "重指派 Owner（仅平台管理员，pending-owner 期间）：撤销 active Owner 邀请 + 改指现有用户或发新邀请"
@@ -6360,22 +6360,22 @@ type RootMutationType {
   "直接加入公开工作台（join_policy==:open）→ 建无标签 Membership"
   joinWorkspace(input: JoinWorkspaceInput!): Workspace!
 
-  "分配成员角色（多角色并集，仅 Owner\/Admin）"
+  "分配成员角色（多角色并集，仅 Owner/Admin）"
   assignRoles(id: ID!, input: AssignRolesInput!): AssignRolesResult!
 
   "提交加入申请"
   createJoinRequest(input: CreateJoinRequestInput!): CreateJoinRequestResult!
 
-  "审批通过加入申请（Owner\/Admin，自动建 Membership（默认无标签角色））"
+  "审批通过加入申请（Owner/Admin，自动建 Membership（默认无标签角色））"
   approveJoinRequest(id: ID!, input: ApproveJoinRequestInput): ApproveJoinRequestResult!
 
-  "拒绝加入申请（Owner\/Admin）"
+  "拒绝加入申请（Owner/Admin）"
   rejectJoinRequest(id: ID!, input: RejectJoinRequestInput): RejectJoinRequestResult!
 
-  "创建邀请（Owner\/Admin\/Volunteer）"
+  "创建邀请（Owner/Admin/Volunteer）"
   createInvitation(input: CreateInvitationInput!): CreateInvitationResult!
 
-  "撤销邀请（邀请人本人或 Owner\/Admin 或平台管理员）"
+  "撤销邀请（邀请人本人或 Owner/Admin 或平台管理员）"
   revokeInvitation(id: ID!): RevokeInvitationResult!
 
   "提交创建工作台申请"
@@ -6390,7 +6390,7 @@ type RootMutationType {
   "创建活动（默认 status=draft）"
   createEvent(input: CreateEventInput!): CreateEventResult!
 
-  "编辑活动元数据（Owner\/Admin）"
+  "编辑活动元数据（Owner/Admin）"
   updateEvent(id: ID!, input: UpdateEventInput): UpdateEventResult!
 
   "发布活动：draft → open，发 event.launched 信号"
@@ -6408,7 +6408,7 @@ type RootMutationType {
   "创建课程（默认 status=draft）"
   createCourse(input: CreateCourseInput!): CreateCourseResult!
 
-  "编辑课程元数据（Owner\/Admin）"
+  "编辑课程元数据（Owner/Admin）"
   updateCourse(id: ID!, input: UpdateCourseInput): UpdateCourseResult!
 
   "发布课程：draft → open，发 course.launched 信号"
@@ -6426,16 +6426,16 @@ type RootMutationType {
   "删除草稿课程：仅 draft；教研草稿一并删除、不可恢复；slug 释放（#676）"
   deleteCourse(id: ID!): DeleteCourseResult!
 
-  "创建报名；open\/invite_only 立即占位，request 等待审批"
+  "创建报名；open/invite_only 立即占位，request 等待审批"
   createEnrollment(input: CreateEnrollmentInput!): CreateEnrollmentResult!
 
-  "Owner\/Admin 确认 pending 报名并原子占用名额"
+  "Owner/Admin 确认 pending 报名并原子占用名额"
   confirmEnrollment(id: ID!): ConfirmEnrollmentResult!
 
-  "Owner\/Admin 拒绝 pending 报名"
+  "Owner/Admin 拒绝 pending 报名"
   rejectEnrollment(id: ID!, input: RejectEnrollmentInput): RejectEnrollmentResult!
 
-  "报名人取消报名；confirmed\/payment_pending 报名释放名额"
+  "报名人取消报名；confirmed/payment_pending 报名释放名额"
   cancelEnrollment(id: ID!): CancelEnrollmentResult!
 
   createInviteBatch(input: CreateInviteBatchInput!): CreateInviteBatchResult!
@@ -6589,7 +6589,7 @@ input AdminLlmProviderModelInput {
 "Signed 64-bit integer (microcredits). Accepts integer or numeric string; serializes as JSON integer."
 scalar BigInt
 
-"LLM 钱包内一笔活跃授信（订阅\/算力包\/工作台派发\/管理员赠送）"
+"LLM 钱包内一笔活跃授信（订阅/算力包/工作台派发/管理员赠送）"
 type LlmCreditGrantItem {
   id: ID!
 
@@ -6720,7 +6720,7 @@ type LlmWorkspaceGrantResult {
 type LlmPaymentOrder {
   id: ID!
 
-  "购买人\/钱包入账用户"
+  "购买人/钱包入账用户"
   userId: ID!
 
   "工作台池充值目标；个人订单为空"
@@ -6750,7 +6750,7 @@ type LlmPaymentOrder {
   insertedAt: DateTime!
 }
 
-"创单结果：订单快照 + 渠道凭据（二维码\/跳转参数）"
+"创单结果：订单快照 + 渠道凭据（二维码/跳转参数）"
 type LlmPaymentCheckout {
   order: LlmPaymentOrder!
 
@@ -6852,7 +6852,7 @@ type FlashbackOutreachPreview {
 
   queued: Int!
 
-  "三档分布：仅邮件可达 \/ 仅短信可达 \/ 双通道"
+  "三档分布：仅邮件可达 / 仅短信可达 / 双通道"
   emailOnly: Int!
 
   smsOnly: Int!
@@ -6901,7 +6901,7 @@ type FlashbackOutreachRosterEntry {
 
   fullName: String!
 
-  "完整联系方式（KD6\/R13：platform_admin 门控，排查核对用）"
+  "完整联系方式（KD6/R13：platform_admin 门控，排查核对用）"
   email: String
 
   phone: String
@@ -6976,7 +6976,7 @@ type FlashbackPublicQuote {
   "credited 档才有：链实名档案页"
   publicSlug: String
 
-  "单句定位键（R37）：flashbackLikeQuote 的 quoteId 入参 \/ 分享链接 ?item="
+  "单句定位键（R37）：flashbackLikeQuote 的 quoteId 入参 / 分享链接 ?item="
   quoteId: ID!
 
   "城市快照（选城浏览用）"
@@ -7087,7 +7087,7 @@ type FlashbackToday {
 
   say: String
 
-  "句级雾面区间（字段名 → spans；U9\/R16，空 map = 无雾）"
+  "句级雾面区间（字段名 → spans；U9/R16，空 map = 无雾）"
   fogSpans: Json
 
   wantGiveTags: [String]
@@ -7111,7 +7111,7 @@ type FlashbackProgress {
 }
 
 type FlashbackEnterResult {
-  "进入结果：line = memory（记忆线）| dream（圆梦线）；失效走顶层错误 code（flashback_token_not_found\/claimed\/revoked）"
+  "进入结果：line = memory（记忆线）| dream（圆梦线）；失效走顶层错误 code（flashback_token_not_found/claimed/revoked）"
   line: String!
 
   profile: FlashbackProfile
@@ -7176,7 +7176,7 @@ type FlashbackClaimResult {
   "是否已绑定（false = 库里没有匹配的未认领档案）"
   bound: Boolean!
 
-  "本次绑定\/已绑定的档案数"
+  "本次绑定/已绑定的档案数"
   boundCount: Int!
 
   "掩码回显（完整号码不出接口）"
@@ -7210,7 +7210,7 @@ type FlashbackPublicWish {
 
   endorsementCount: Int!
 
-  "出力分布（venue\/organize\/speak\/sponsor\/other → count）——从 endorsements 聚合"
+  "出力分布（venue/organize/speak/sponsor/other → count）——从 endorsements 聚合"
   contributionDistribution: Json!
 
   expectedByViewer: Boolean!
@@ -7279,7 +7279,7 @@ type FlashbackWishListingApproveResult {
   "放行后的挂树时间（幂等时为原值）"
   listedAt: DateTime
 
-  "放行后对客户端的三态反馈（listed\/pending_review\/private，同创建口径）"
+  "放行后对客户端的三态反馈（listed/pending_review/private，同创建口径）"
   status: String
 }
 
@@ -7350,7 +7350,7 @@ type FlashbackOutreachDispatchResult {
   "入队件数（错峰 scheduled_at 限速后由 worker 续发）"
   queued: Int!
 
-  "跳过件数（已退订 \/ 无可用通道 \/ 本批次已入队——幂等重跑计入此处）"
+  "跳过件数（已退订 / 无可用通道 / 本批次已入队——幂等重跑计入此处）"
   skipped: Int!
 
   "campaign 去重件数（同批次内联系方式命中他人已有成功触达——同人跨 archive 只收一封）"
@@ -7358,7 +7358,7 @@ type FlashbackOutreachDispatchResult {
 }
 
 input FlashbackTodayInput {
-  "「今天的你」问卷（R8）：四个自由文本 + Want\/Give 标签 + 动员勾选（R20）+ Newsletter（R18）+ Reconnect（R19）"
+  "「今天的你」问卷（R8）：四个自由文本 + Want/Give 标签 + 动员勾选（R20）+ Newsletter（R18）+ Reconnect（R19）"
   nowStatus: String
 
   want: String
@@ -7404,7 +7404,7 @@ type FlashbackCapsuleToday {
 
   say: String
 
-  "句级雾面：field(now\/want\/need\/say) → spans；本人管理面专用"
+  "句级雾面：field(now/want/need/say) → spans；本人管理面专用"
   fogSpans: Json
 
   sentToWallAt: String
@@ -7427,10 +7427,10 @@ type FlashbackCapsuleMe {
 
   today: FlashbackCapsuleToday
 
-  "金句授权档（R31：off\/anonymous\/credited；无授权行为 off）——回访端恢复选中态"
+  "金句授权档（R31：off/anonymous/credited；无授权行为 off）——回访端恢复选中态"
   quoteLevel: String!
 
-  "选定金句（R14 摘要卡；off\/未选为 null）"
+  "选定金句（R14 摘要卡；off/未选为 null）"
   quote: String
 
   "句子白名单区间列表（首句 = 消费面展示句;圈选器回显全量）"
@@ -7439,7 +7439,7 @@ type FlashbackCapsuleMe {
   "匿名署名预览「王** · 年 · 城」（#1022）：与金句墙署名同源，寄出前预览逐字一致"
   anonymousAttribution: String!
 
-  "本人金句的点赞数（R36；仅匿名\/实名授权档返回，未授权为 null）"
+  "本人金句的点赞数（R36；仅匿名/实名授权档返回，未授权为 null）"
   quoteStats: FlashbackQuoteStats
 
   "本人当年答案（U9 起含原文与既有雾面区间——编辑雾化消费面；text 仍为雾化版）"
@@ -7472,10 +7472,10 @@ type FlashbackSharedCard {
   "活动举办日（ISO8601 日期，如 2014-01-11）；头部场景定位用——记忆真正发生的那天"
   occurredOn: String
 
-  "当年答案（实时保存数据，无「已寄出」前置）：键 self_intro \/ funny_thing \/ os；空节剔除"
+  "当年答案（实时保存数据，无「已寄出」前置）：键 self_intro / funny_thing / os；空节剔除"
   answers: [FlashbackSharedCardSection!]!
 
-  "今天四格（实时保存数据）：键 today.now \/ today.want \/ today.need \/ today.say；空节剔除"
+  "今天四格（实时保存数据）：键 today.now / today.want / today.need / today.say；空节剔除"
   today: [FlashbackSharedCardSection!]!
 }
 
@@ -7599,7 +7599,7 @@ type FlashbackCapsule {
 
   archives: [FlashbackCapsuleArchive!]!
 
-  "未来场次帧：按 initiative 分组、组内按场次时间升序（KTD1）；报名直链 \/events\/{slug}"
+  "未来场次帧：按 initiative 分组、组内按场次时间升序（KTD1）；报名直链 /events/{slug}"
   futureEvents: [FlashbackFutureFrame!]!
 
   "公开愿望（附议数降序）；城市钉筛选时无城市许愿恒显示"
@@ -7616,12 +7616,12 @@ type FlashbackCapsule {
 }
 
 type FlashbackFutureFrame {
-  "帧头跳转目标：\/initiatives\/{initiative_slug}（R1）"
+  "帧头跳转目标：/initiatives/{initiative_slug}（R1）"
   initiativeSlug: String!
 
   initiativeName: String!
 
-  "未显影帧时间：initiative 窗口开始时间（未来=还没冲洗的底片,报名\/附议即显影）"
+  "未显影帧时间：initiative 窗口开始时间（未来=还没冲洗的底片,报名/附议即显影）"
   initiativeStartsAt: DateTime
 
   events: [FlashbackFutureEvent!]!
@@ -7630,7 +7630,7 @@ type FlashbackFutureFrame {
 type FlashbackFutureEvent {
   id: ID!
 
-  "报名直链：\/events\/{slug}（R2\/R3，不在走廊内闭环）"
+  "报名直链：/events/{slug}（R2/R3，不在走廊内闭环）"
   slug: String!
 
   title: String!
@@ -7711,14 +7711,14 @@ type FlashbackAdminListedWishEntry {
 
   listedAt: DateTime!
 
-  "已发布\/已更正回响数（公开可见）"
+  "已发布/已更正回响数（公开可见）"
   publishedEchoCount: Int!
 
   "草稿回响数（仅 admin）"
   draftEchoCount: Int!
 }
 
-"#817 admin 巡检行：已授权挂树的公开愿望（三态 listed\/pending_review\/hidden）"
+"#817 admin 巡检行：已授权挂树的公开愿望（三态 listed/pending_review/hidden）"
 type FlashbackAdminPublicWishEntry {
   wishId: ID!
 
@@ -7734,7 +7734,7 @@ type FlashbackAdminPublicWishEntry {
 
   hiddenAt: DateTime
 
-  "listed=挂树可见 \/ pending_review=待审 \/ hidden=挂树后被下架"
+  "listed=挂树可见 / pending_review=待审 / hidden=挂树后被下架"
   status: String!
 
   "期待数"
@@ -7757,7 +7757,7 @@ type FlashbackAdminContributionCount {
 type FlashbackAdminWishEndorsementDetail {
   id: ID!
 
-  "出力类型（venue\/organize\/speak\/sponsor\/other）"
+  "出力类型（venue/organize/speak/sponsor/other）"
   contributionTypes: [String!]!
 
   "给平台的留言（≤500 字）"
@@ -7811,7 +7811,7 @@ type FlashbackOwnedWish {
 }
 
 type FlashbackWishResult {
-  "新建愿望 id（本人查看\/撤回入口用）"
+  "新建愿望 id（本人查看/撤回入口用）"
   id: ID
 
   "附议后实时计数与本人态"
@@ -7819,7 +7819,7 @@ type FlashbackWishResult {
 
   endorsedByMe: Boolean!
 
-  "wish2 U8 三态反馈：listed（挂上许愿树）\/ pending_review（信用待审——审核通过后挂树）\/ private（说给主办方听）"
+  "wish2 U8 三态反馈：listed（挂上许愿树）/ pending_review（信用待审——审核通过后挂树）/ private（说给主办方听）"
   status: String!
 }
 
@@ -7883,10 +7883,10 @@ type AdminActionLog {
 
   insertedAt: DateTime!
 
-  "治理 metadata 白名单投影（#607）；未收录的 action 或形状不完整的历史行（#587 之前）为 null（不整列透传，且行级降级不打挂列表）。raw metadata 仅 \/ops\/admin（AshAdmin）可见"
+  "治理 metadata 白名单投影（#607）；未收录的 action 或形状不完整的历史行（#587 之前）为 null（不整列透传，且行级降级不打挂列表）。raw metadata 仅 /ops/admin（AshAdmin）可见"
   metadata: AdminActionMetadata
 
-  "offering 治理写的变更投影（U1）：admin_event_update \/ admin_course_update 落表的行才有值，其余 action（含 launch\/close\/cancel）为 null。闭集标量的前后值分列，不收自由文本"
+  "offering 治理写的变更投影（U1）：admin_event_update / admin_course_update 落表的行才有值，其余 action（含 launch/close/cancel）为 null。闭集标量的前后值分列，不收自由文本"
   offeringChange: AdminOfferingChangeMetadata
 }
 
@@ -7913,7 +7913,7 @@ type AdminActionMetadata {
   valueAfterOmitted: Boolean!
 }
 
-"offering 治理写（admin_event_update \/ admin_course_update）的变更前后值投影"
+"offering 治理写（admin_event_update / admin_course_update）的变更前后值投影"
 type AdminOfferingChangeMetadata {
   "变更前标题；该属性未变更 → null"
   titleBefore: String
@@ -7999,7 +7999,7 @@ type AdminInitiative {
 }
 
 type AdminInitiativeMountedEvent {
-  "Event \/ Workspace id 与 Initiative 真值一致；status ∈ draft | open | closed | cancelled"
+  "Event / Workspace id 与 Initiative 真值一致；status ∈ draft | open | closed | cancelled"
   id: ID!
 
   initiativeId: ID!
@@ -8014,7 +8014,7 @@ type AdminInitiativeMountedEvent {
 
   registrationDeadline: DateTime
 
-  "结构化场地 JSON 串（country\/province\/city\/district；nil = 线上或未定）"
+  "结构化场地 JSON 串（country/province/city/district；nil = 线上或未定）"
   venue: JsonString
 
   workspaceId: ID!
@@ -8114,7 +8114,7 @@ type ResetPasswordResult {
   ok: Boolean!
 }
 
-"登录态设置\/重设密码结果（成功后当前会话已换发新 token）"
+"登录态设置/重设密码结果（成功后当前会话已换发新 token）"
 type SetPasswordResult {
   ok: Boolean!
 }
@@ -8455,7 +8455,7 @@ type AdminEventDetail {
 
   endsAt: DateTime
 
-  "结构化场地 JSON 串（country\/province\/city\/district；nil = 线上或未定）"
+  "结构化场地 JSON 串（country/province/city/district；nil = 线上或未定）"
   venue: JsonString
 
   pricingEnabled: Boolean!
@@ -8656,7 +8656,7 @@ type CheckInEnrollmentPayload {
   "核销时间（失败为 null）"
   checkedInAt: DateTime
 
-  "核销方式：scan \/ manual（失败为 null）"
+  "核销方式：scan / manual（失败为 null）"
   method: String
 
   """
@@ -8684,7 +8684,7 @@ type OfferingReadinessItem {
 }
 
 type PendingOperationConfirmation {
-  "refundOrder\/retryRefund\/waivePayment 第一段返回：pendingId + 后端生成的确认摘要；errors 为业务错误（未建 pending）"
+  "refundOrder/retryRefund/waivePayment 第一段返回：pendingId + 后端生成的确认摘要；errors 为业务错误（未建 pending）"
   pendingId: ID
 
   summary: String
@@ -8693,7 +8693,7 @@ type PendingOperationConfirmation {
 }
 
 type OperationResolution {
-  "confirmOperation\/cancelOperation 返回：status = confirmed | cancelled；errors 为业务错误"
+  "confirmOperation/cancelOperation 返回：status = confirmed | cancelled；errors 为业务错误"
   pendingId: ID
 
   status: String
@@ -8702,7 +8702,7 @@ type OperationResolution {
 }
 
 type SpeakerInvitationCard {
-  "token 公开卡片：邀请主题\/时间 + Event 公开信息（D2 白名单，不泄露其它邀请）"
+  "token 公开卡片：邀请主题/时间 + Event 公开信息（D2 白名单，不泄露其它邀请）"
   status: String!
 
   topic: String
@@ -8761,7 +8761,7 @@ type ResendSpeakerInvitationPayload {
 }
 
 type SpeakerInvitationActionPayload {
-  "accept\/decline\/saveSpeakerMaterials\/completeSpeakerInvitation 返回：result + errors 两段式"
+  "accept/decline/saveSpeakerMaterials/completeSpeakerInvitation 返回：result + errors 两段式"
   result: SpeakerInvitation
 
   errors: [MutationError!]!
@@ -8830,7 +8830,7 @@ input UpsertResumeProfileInput {
 }
 
 input UploadResumeFileInput {
-  "uploadResumeFile 输入（KTD3：base64-over-JSON；扩展名\/声明 MIME\/魔数三者一致才收）"
+  "uploadResumeFile 输入（KTD3：base64-over-JSON；扩展名/声明 MIME/魔数三者一致才收）"
   fileName: String!
 
   "声明的 MIME（须与扩展名同族）"
@@ -8919,7 +8919,7 @@ type PublicInitiativeEvent {
   priceRangeMinCents: Int
 }
 
-"公开页押金明细（#627）：金额缺失\/非正时 amountCents 为 null，enabled 仍 true——绝不显示 ¥0"
+"公开页押金明细（#627）：金额缺失/非正时 amountCents 为 null，enabled 仍 true——绝不显示 ¥0"
 type PublicInitiativeDeposit {
   enabled: Boolean!
   amountCents: Int
@@ -8986,14 +8986,14 @@ type AcceptInvitationResult {
 }
 
 type AbilityGrant {
-  "能力名：view_workspace \/ access_invite_only \/ list_members \/ manage_members \/ assign_roles \/ create_workspace"
+  "能力名：view_workspace / access_invite_only / list_members / manage_members / assign_roles / create_workspace"
   name: String!
 
   allowed: Boolean!
 }
 
 type PermissionMatrixRow {
-  "角色名：owner \/ admin \/ tutor \/ volunteer \/ learner"
+  "角色名：owner / admin / tutor / volunteer / learner"
   name: String!
 
   abilities: [AbilityGrant!]!
@@ -9040,7 +9040,7 @@ type PortfolioItem {
 }
 
 input UpdateWorkspaceProfileInput {
-  "updateWorkspaceProfile 输入（ADR-0004）：avatarUrl\/location\/about\/skills\/visibility 可选"
+  "updateWorkspaceProfile 输入（ADR-0004）：avatarUrl/location/about/skills/visibility 可选"
   avatarUrl: String
 
   location: String
@@ -9058,7 +9058,7 @@ input SetWorkspaceThemeInput {
 }
 
 input CreatePortfolioItemInput {
-  "createPortfolioItem 输入：title 必填，description\/url\/icon 可选"
+  "createPortfolioItem 输入：title 必填，description/url/icon 可选"
   title: String!
 
   description: String
@@ -9069,7 +9069,7 @@ input CreatePortfolioItemInput {
 }
 
 input UpdatePortfolioItemInput {
-  "updatePortfolioItem 输入：title\/description\/url\/icon 可选"
+  "updatePortfolioItem 输入：title/description/url/icon 可选"
   title: String
 
   description: String
