@@ -1,5 +1,5 @@
 defmodule Cgc2046.Integrations.Wechat.WebLoginLaunchTest do
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
   alias Cgc2046.Integrations.Wechat.WebLoginLaunch
   @code "abcdefghijklmnopqrstuv"
 

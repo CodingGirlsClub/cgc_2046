@@ -371,7 +371,7 @@
 	},
 	"landing": {
 		"nav": {
-			"campaign": "Hacker Start 1024",
+			"campaign": "Common Good",
 			"ariaLabel": "Primary",
 			"events": "Events",
 			"courses": "Courses",
@@ -4420,5 +4420,255 @@
 		"loadMore": "Load more",
 		"loadingMore": "Loading…",
 		"frozenReasonLabel": "Reason: {reason}"
+	},
+	"commonGood": {
+		"meta": {
+			"title": "CGC Common Good · Design & FDE",
+			"description": "Recruiting and training university students nationwide to deliver real-world design consulting and Forward Deployed Engineering (FDE) projects for nonprofits."
+		},
+		"hashtag": "#hackerstartcommongood",
+		"hero": {
+			"eyebrow": "CODING GIRLS CLUB · PUBLIC-GOOD INITIATIVE",
+			"slogan": "Bringing design and engineering to the nonprofit front line",
+			"title": "CGC Common Good · Design & FDE",
+			"sub": "Recruiting and training university students nationwide to deliver real-world design consulting and Forward Deployed Engineering (FDE) projects for nonprofits",
+			"pillars": [
+				"Design Consulting",
+				"Forward Deployed Engineering",
+				"Nationwide Student Fellowship",
+				"Real Nonprofit Delivery"
+			],
+			"ctaStudents": "Join as a student",
+			"ctaNgos": "Submit a nonprofit need",
+			"ctaPartners": "Mentor & partner with us"
+		},
+		"why": {
+			"badge": "Why Common Good",
+			"label": "The Mission",
+			"title": "Nonprofits do not lack ideas — <em>they lack frontline Design & FDE capacity</em>",
+			"lead": "Frontline nonprofits tackle urgent social challenges every day yet rarely have access to professional design consulting or embedded engineering delivery. Meanwhile, university students across China are eager to build real products for real problems. CGC Common Good bridges both sides: we train students in service design, product design, and Forward Deployed Engineering (FDE), then pair them with senior mentors to ship sustainable tools alongside nonprofit teams."
+		},
+		"ngos": {
+			"badge": "For Nonprofits",
+			"label": "Service Scope",
+			"title": "From discovery to production — <em>shipping projects that actually run</em>",
+			"lead": "No generic templates or one-off slide decks. Trained student squads and senior mentors work directly with your frontline staff to deliver maintainable solutions.",
+			"services": [
+				{
+					"t": "Design Consulting",
+					"en": "Service & Product Design",
+					"d": "Field research with beneficiaries and staff to redesign service journeys, information architecture, and interfaces so your programs are easier to reach and understand."
+				},
+				{
+					"t": "Forward Deployed Engineering",
+					"en": "Embedded Delivery",
+					"d": "Rapid prototyping and deployment of digital tools, AI workflows, and data systems tailored to operational bottlenecks — iterated side by side until stable."
+				},
+				{
+					"t": "Sustainable Handover",
+					"en": "Docs & Training",
+					"d": "Clear playbooks, maintenance docs, and team onboarding so your organization can operate and evolve the delivered system long after handoff."
+				}
+			],
+			"cta": "Submit a nonprofit brief · reply within 48h",
+			"ctaNote": "Email partners@codingirlsclub.com with your organization overview, frontline challenge, and target outcome"
+		},
+		"students": {
+			"badge": "Campus Fellowship",
+			"label": "For Students",
+			"title": "Structured training + real delivery — <em>build work that matters</em>",
+			"lead": "Open to undergraduate and graduate students nationwide on a rolling basis: learn practical methods first, then deploy in cross-functional squads on real nonprofit briefs.",
+			"stages": [
+				{
+					"step": "01",
+					"t": "Recruit",
+					"d": "Open across all universities and regions — we value empathy, craft, and follow-through"
+				},
+				{
+					"step": "02",
+					"t": "Train",
+					"d": "Mentor-led training in design consulting, FDE delivery, and AI-assisted collaboration"
+				},
+				{
+					"step": "03",
+					"t": "Deliver",
+					"d": "Cross-disciplinary squads ship real projects for partner nonprofits from scoping to launch"
+				}
+			],
+			"tracksTitle": "Two core tracks, delivered together in squads",
+			"tracks": [
+				{
+					"t": "Design Consulting Track",
+					"en": "Design",
+					"badge": "Open",
+					"one": "Lead user research, service design, product prototyping, and experience upgrades to turn messy field problems into clear solutions",
+					"fit": "For: UX, visual, service design, product students, or empathetic cross-disciplinary problem solvers"
+				},
+				{
+					"t": "FDE Engineering Track",
+					"en": "Forward Deployed Engineering",
+					"one": "Work close to the problem to build, deploy, and iterate real full-stack tools and AI agents that nonprofits use every day",
+					"fit": "For: CS, software engineering, or hands-on builders who want to ship for real users"
+				},
+				{
+					"t": "Delivery & Research Support",
+					"en": "Coordination",
+					"one": "Bridge nonprofit partners and student squads across scoping, milestones, impact evaluation, and public case documentation",
+					"fit": "For: social work, public policy, communications, or students strong in coordination and writing"
+				}
+			],
+			"cohortStatus": "Rolling",
+			"cohortName": "CGC Common Good · Campus Cohorts",
+			"cohortNote": "Visit the initiative page for open cohorts, training sessions, and project schedules",
+			"cta": "Explore initiative & apply →",
+			"support": [
+				"1:1 reviews with industry mentors",
+				"Real nonprofit project experience",
+				"Public portfolio case & completion record",
+				"Nationwide Design × FDE peer network"
+			],
+			"ctaNote": "Free for both students and partner nonprofits — every project is scoped for real deployment and sustainable handover"
+		},
+		"timeline": {
+			"badge": "How It Runs",
+			"label": "Cadence",
+			"title": "From recruiting and training to <em>nonprofit launch</em>",
+			"recruit": {
+				"t": "Phase 01 · Nonprofit briefs & student intake",
+				"d": "Collect real frontline nonprofit briefs and nationwide student applications, then form balanced cross-disciplinary squads"
+			},
+			"train": {
+				"t": "Phase 02 · Training & field discovery",
+				"d": "Complete design consulting and FDE delivery training, then align scope and acceptance criteria with the partner nonprofit"
+			},
+			"deliver": {
+				"t": "Phase 03 · Build, deploy & handoff",
+				"d": "Ship working iterations weekly, complete handover and staff training, and share open case studies"
+			}
+		},
+		"faq": {
+			"badge": "FAQ",
+			"label": "Before you apply",
+			"title": "What students and nonprofits <em>usually ask</em>",
+			"items": [
+				{
+					"q": "What is Forward Deployed Engineering (FDE)?",
+					"a": "FDE is an engineering role embedded directly with end users to define real bottlenecks and ship production tools fast. For nonprofits, it means staying alongside the team until the tool genuinely works in daily operations."
+				},
+				{
+					"q": "What background do students need? Must I be a CS major?",
+					"a": "Open to all universities, cities, and majors. Design applicants are evaluated on problem insight and communication; FDE applicants on hands-on building and learning speed. Selected fellows complete structured training before project deployment."
+				},
+				{
+					"q": "Which nonprofits can apply, and is there any fee?",
+					"a": "Registered nonprofits, social enterprises, and community projects with a clear frontline need and a dedicated point of contact are welcome. Participation is free of charge."
+				},
+				{
+					"q": "How long is a project cycle, and is remote participation supported?",
+					"a": "Each cycle runs on a semester or 6–12 week cadence, primarily remote with targeted field research or handover visits when needed, so students nationwide can collaborate across campuses."
+				}
+			]
+		},
+		"who": {
+			"badge": "Who we are",
+			"label": "Track record",
+			"title": "Ten years of community, <em>ten years you can check</em>",
+			"lead": "Coding Girls Club, founded on 1 June 2016 — China's first and largest women-in-programming community, run as a social enterprise.",
+			"stats": [
+				{
+					"v": "10",
+					"l": "Cities reached"
+				},
+				{
+					"v": "45+",
+					"l": "In-person workshops"
+				},
+				{
+					"v": "17",
+					"l": "University partners"
+				},
+				{
+					"v": "4,000+",
+					"l": "Participants"
+				},
+				{
+					"v": "1,000+",
+					"l": "Coaches"
+				},
+				{
+					"v": "20M+",
+					"l": "Total reads"
+				}
+			],
+			"statsCap": "Historical: cumulative to 2025 (2016–2025)",
+			"endorse": [
+				{
+					"text": "Published at ICSE CHASE 2021 (IEEE)",
+					"url": "https://cmustrudel.github.io/papers/chase21code_camps.pdf"
+				},
+				{
+					"text": "UNDP \"Tech for Philanthropy\" case study (2018)",
+					"url": "https://www.undp.org/zh/china/publications/kejiyucishankechixufazhanxingdongbaogao"
+				},
+				{
+					"text": "Partnership Award, Communist Youth League Central Committee"
+				},
+				{
+					"text": "UNDP China on LinkedIn · #HerStory #WomenInTech",
+					"url": "https://www.linkedin.com/posts/undp-china_herstory-womenintech-%E7%A7%91%E6%8A%80%E9%81%87%E8%A7%81%E5%A5%B9-activity-6787232105513525248-w6vp"
+				},
+				{
+					"text": "China Daily (2017)",
+					"url": "https://www.chinadaily.com.cn/china/2017-01/13/content_27943492.htm"
+				},
+				{
+					"text": "Global Times",
+					"url": "https://www.globaltimes.cn/content/954372.shtml"
+				},
+				{
+					"text": "CCTV (CGTN)",
+					"url": "https://news.cgtn.com/news/3d49544e31516a4d/share_p.html"
+				},
+				{
+					"text": "Guokr"
+				},
+				{
+					"text": "A participant's story",
+					"url": "https://mp.weixin.qq.com/s/IfRSC8sA7THv-YPBa4_XAg"
+				}
+			],
+			"lever": "Channeling ten years of curriculum craft and campus community into real tech-for-good delivery"
+		},
+		"partners": {
+			"badge": "Mentors & Partners",
+			"label": "Co-create",
+			"title": "Inviting industry mentors, universities, and partners <em>to build with us</em>",
+			"lead": "Real delivery needs experienced reviewers and long-term backing from campuses and ecosystem partners.",
+			"ways": [
+				{
+					"t": "Industry mentorship",
+					"d": "Experienced product designers, service designers, and full-stack or AI engineers guiding student squads on design rigor and engineering quality."
+				},
+				{
+					"t": "University collaboration",
+					"d": "Co-creating practice credits, project workshops, and campus recruiting channels with faculties and student clubs."
+				},
+				{
+					"t": "Cloud, AI & ESG support",
+					"d": "Contributing cloud credits, AI API capacity, field research grants, or ESG sponsorship — with joint annual impact reports."
+				}
+			],
+			"cta": "Partner with us · reply within 48h",
+			"ctaNote": "partners@codingirlsclub.com · Open to mentors, university clubs, foundations, and corporate ESG teams"
+		},
+		"follow": {
+			"qr": "Coding Girls Club WeChat official account QR code — scan to follow",
+			"title": "Follow along for new cohorts and project demos",
+			"desc": "Student intakes, nonprofit brief calls, and demo days are announced first on our official account."
+		},
+		"footer": {
+			"org": "Coding Girls Club · founded 2016 · codingirlsclub.com",
+			"students": "University student? See how to join & train →"
+		}
 	}
 }

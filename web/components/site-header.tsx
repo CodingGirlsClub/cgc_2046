@@ -51,8 +51,8 @@ export default function SiteHeader({ active }: { active?: SiteNavLink }) {
 
 	type NavItem = { href: string; label: string; link?: SiteNavLink };
 	const items: NavItem[] = [
-		// 十周年主 campaign（2026.10-2027 全年）：站内唯一入口，活动结束随本项一并移除
-		{ href: "/hackerstart-1024", label: t("campaign"), link: "campaign" },
+		// 主倡导项目入口：CGC 公益赋能计划 · Design & FDE（替代已下线的 /hackerstart-1024 对外入口）
+		{ href: "/hackerstart-common-good", label: t("campaign"), link: "campaign" },
 		{ href: "/events", label: t("events"), link: "events" },
 		{ href: "/courses", label: t("courses"), link: "courses" },
 		...(signedIn

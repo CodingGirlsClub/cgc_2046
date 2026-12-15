@@ -49,7 +49,7 @@ defmodule Cgc2046.Reconciliation.ScanDetectionsOps do
 
     Enum.map(rows, fn [kind, offering_id, workspace_id, title] ->
       %{
-        entity_type: String.to_atom(kind),
+        entity_type: offering_kind_to_atom(kind),
         entity_id: Ecto.UUID.load!(offering_id),
         workspace_id: Ecto.UUID.load!(workspace_id),
         detail: %{title: title}
@@ -82,7 +82,7 @@ defmodule Cgc2046.Reconciliation.ScanDetectionsOps do
 
     Enum.map(rows, fn [kind, offering_id, workspace_id, occupancy, enrollment_count] ->
       %{
-        entity_type: String.to_atom(kind),
+        entity_type: offering_kind_to_atom(kind),
         entity_id: Ecto.UUID.load!(offering_id),
         workspace_id: Ecto.UUID.load!(workspace_id),
         detail: %{occupancy: occupancy, enrollment_count: enrollment_count}
@@ -129,7 +129,7 @@ defmodule Cgc2046.Reconciliation.ScanDetectionsOps do
                         applied_version
                       ] ->
       %{
-        entity_type: String.to_atom(kind),
+        entity_type: offering_kind_to_atom(kind),
         entity_id: Ecto.UUID.load!(offering_id),
         workspace_id: Ecto.UUID.load!(workspace_id),
         detail: %{
@@ -154,7 +154,7 @@ defmodule Cgc2046.Reconciliation.ScanDetectionsOps do
 
     Enum.map(rows, fn [kind, offering_id, workspace_id, occupancy, capacity] ->
       %{
-        entity_type: String.to_atom(kind),
+        entity_type: offering_kind_to_atom(kind),
         entity_id: Ecto.UUID.load!(offering_id),
         workspace_id: Ecto.UUID.load!(workspace_id),
         detail: %{occupancy: occupancy, capacity: capacity}
@@ -212,7 +212,7 @@ defmodule Cgc2046.Reconciliation.ScanDetectionsOps do
                         truth_deadline
                       ] ->
       %{
-        entity_type: String.to_atom(kind),
+        entity_type: offering_kind_to_atom(kind),
         entity_id: Ecto.UUID.load!(offering_id),
         workspace_id: Ecto.UUID.load!(workspace_id),
         detail: %{
@@ -465,6 +465,9 @@ defmodule Cgc2046.Reconciliation.ScanDetectionsOps do
       }
     end)
   end
+
+  defp offering_kind_to_atom("event"), do: :event
+  defp offering_kind_to_atom("course"), do: :course
 
   defp fund_burst_config do
     conf = Application.get_env(:cgc_2046, __MODULE__, [])

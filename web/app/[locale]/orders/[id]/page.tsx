@@ -18,7 +18,6 @@ import { Link } from "@/i18n/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import QRCode from "qrcode";
 import { client } from "@/lib/apollo-client";
 import {
   ORDER_STATUS,
@@ -140,7 +139,8 @@ export default function OrderDetailPage() {
   useEffect(() => {
     if (dispatch.mode !== "qr") return;
     let cancelled = false;
-    QRCode.toDataURL(dispatch.url, { width: 220, margin: 1 })
+    import("qrcode")
+      .then(({ default: QRCode }) => QRCode.toDataURL(dispatch.url, { width: 220, margin: 1 }))
       .then((url) => {
         if (!cancelled) setGeneratedQr(url);
       })

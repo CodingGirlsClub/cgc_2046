@@ -574,6 +574,13 @@ jobs:
         run: |
           python3 scripts/check_licenses.py --self-test
           python3 scripts/check_licenses.py
+      - name: 依赖边界与架构不变量门禁
+        if: runner.os == 'macOS'
+        run: |
+          python3 scripts/check_dependencies.py --self-test
+          python3 scripts/check_dependencies.py
+          python3 scripts/check_invariants.py --self-test
+          python3 scripts/check_invariants.py
       - name: 测试
         env:
           ZIG: ${{ runner.temp }}/zig/zig/zig
@@ -815,4 +822,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
+      - run: node --test scripts/test/check_agent_docs_test.mjs
       - run: node scripts/check-agent-docs.mjs

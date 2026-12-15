@@ -10,7 +10,7 @@ defmodule Cgc2046.Mcp.ConfirmationSummarySanitizationTest do
   可读性契约（issue 交付要求 3）：模板文本、id、slug、字段名原样保留；
   只剥控制字符，不做 HTML 转义（消费面是 agent 文本，非渲染层）。
   """
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
 
   alias Cgc2046.Mcp.{Confirmation, PendingOperation}
   alias Cgc2046.AccountsFixtures, as: Fixtures

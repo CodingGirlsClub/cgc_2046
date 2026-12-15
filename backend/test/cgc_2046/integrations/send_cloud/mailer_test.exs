@@ -1,5 +1,5 @@
 defmodule Cgc2046.Integrations.SendCloud.MailerTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   import Swoosh.Email
 

@@ -66,7 +66,7 @@ describe("SiteHeader 报名引导回跳（UAT 断链修复）", () => {
 		);
 		// 十周年主 campaign 排首位（活动期站内唯一入口）；金句墙/许愿树殿后（许愿树为公开顶导第 7 项）
 		expect(labels).toEqual([
-			"Hacker Start 1024",
+			"公益赋能计划",
 			"活动",
 			"课程",
 			"我的报名",
@@ -78,8 +78,11 @@ describe("SiteHeader 报名引导回跳（UAT 断链修复）", () => {
 			"许愿树",
 		]);
 		expect(
-			screen.getByRole("link", { name: "Hacker Start 1024" }),
-		).toHaveAttribute("href", "/hackerstart-1024");
+			screen.getByRole("link", { name: "公益赋能计划" }),
+		).toHaveAttribute("href", "/hackerstart-common-good");
+		expect(
+			screen.queryByRole("link", { name: "Hacker Start 1024" }),
+		).not.toBeInTheDocument();
 		expect(
 			screen.getByRole("link", { name: "我的报名" }),
 		).toHaveAttribute("href", "/participations");
@@ -105,7 +108,7 @@ describe("SiteHeader 报名引导回跳（UAT 断链修复）", () => {
 
 	it("campaign 项：active 传 campaign 时高亮（aria-current）", () => {
 		render(<SiteHeader active="campaign" />);
-		const link = screen.getByRole("link", { name: "Hacker Start 1024" });
+		const link = screen.getByRole("link", { name: "公益赋能计划" });
 		expect(link).toHaveAttribute("aria-current", "page");
 		expect(link.className).toContain("site-nav__link--active");
 		// 其余项不高亮
@@ -141,7 +144,7 @@ describe("SiteHeader 窄屏菜单抽屉", () => {
 				a.textContent.trim(),
 			),
 		).toEqual([
-			"Hacker Start 1024",
+			"公益赋能计划",
 			"活动",
 			"课程",
 			"倡导活动",

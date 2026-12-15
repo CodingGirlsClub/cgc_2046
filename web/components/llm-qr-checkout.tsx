@@ -11,7 +11,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import QRCode from "qrcode";
 import { client } from "@/lib/apollo-client";
 import {
 	LLM_PAYMENT_ORDER,
@@ -91,7 +90,8 @@ export default function LlmQrCheckout({
 		const targetUrl = dispatch.url;
 		let cancelled = false;
 
-		QRCode.toDataURL(targetUrl, { width: 220, margin: 1 })
+		import("qrcode")
+			.then(({ default: QRCode }) => QRCode.toDataURL(targetUrl, { width: 220, margin: 1 }))
 			.then((dataUrl) => {
 				if (!cancelled && mountedRef.current) {
 					setQrState({ url: targetUrl, dataUrl, failed: false });

@@ -9,7 +9,7 @@ defmodule Cgc2046.Payments.ReplaySettlementTest do
   等价渠道重复投递，R21 语义）。
   """
 
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
   use Oban.Testing, repo: Cgc2046.Repo
   alias Cgc2046.AccountsFixtures, as: Fixtures
   alias Cgc2046.Admission.Enrollment

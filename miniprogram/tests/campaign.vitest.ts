@@ -76,12 +76,16 @@ function expectNoBannedTerms(html: string) {
 
 describe('campaign 三入口（R19）', () => {
   it('「我要参加」→ 小程序既有的活动详情页（上线检查单 R16 创建的 Initiative slug）', () => {
-    expect(CAMPAIGN_INITIATIVE_SLUG).toBe('hackerstart1024')
-    expect(campaignEntryUrl('join')).toBe('/pages/initiative-detail/index?slug=hackerstart1024')
+    expect(CAMPAIGN_INITIATIVE_SLUG).toBe('hackerstart-common-good')
+    expect(campaignEntryUrl('join')).toBe('/pages/initiative-detail/index?slug=hackerstart-common-good')
   })
 
-  it('「成为志愿者」→ 招募流页面（U10 承载，本单元只引用路径）', () => {
-    expect(campaignEntryUrl('volunteer')).toBe('/pages/volunteer-apply/index')
+  it('「成为行业导师」→ 复制共建邮箱，不再误入 Hacker Start 1024 志愿者招募流', () => {
+    expect(campaignEntryUrl('mentor')).toBeNull()
+    const taro = fakeTaro()
+    openCampaignEntry(taro, 'mentor')
+    expect(taro.setClipboardData).toHaveBeenCalledWith({ data: CAMPAIGN_BRAND_EMAIL })
+    expect(taro.navigateTo).not.toHaveBeenCalled()
   })
 
   it('「品牌合作」无页面可跳：复制邮箱而不是 navigateTo', () => {
@@ -92,13 +96,11 @@ describe('campaign 三入口（R19）', () => {
     expect(taro.navigateTo).not.toHaveBeenCalled()
   })
 
-  it('两个可跳入口各自 navigateTo 到自己的目标（不串台）', () => {
-    for (const key of ['join', 'volunteer'] as const) {
-      const taro = fakeTaro()
-      openCampaignEntry(taro, key)
-      expect(taro.navigateTo).toHaveBeenCalledWith({ url: campaignEntryUrl(key) })
-      expect(taro.setClipboardData).not.toHaveBeenCalled()
-    }
+  it('唯一可跳入口 join 走 navigateTo，不碰剪贴板', () => {
+    const taro = fakeTaro()
+    openCampaignEntry(taro, 'join')
+    expect(taro.navigateTo).toHaveBeenCalledWith({ url: campaignEntryUrl('join') })
+    expect(taro.setClipboardData).not.toHaveBeenCalled()
   })
 
   it('复制失败 → 提示手动记录（不静默、不抛）', async () => {
@@ -128,18 +130,24 @@ describe('campaign 页渲染（advisor-plans/010：小红书端不渲染品牌�
     }
   }
 
-  it('xhs 端：不渲染 PARTNERSHIP 卡（品牌邮箱出口属规范 2.5 禁止的站外联系方式），标题降级 TWO WAYS IN', async () => {
+  it('xhs 端：不渲染导师/伙伴邮箱出口，仅保留报名入口（ONE WAY IN）', async () => {
     const html = await renderCampaignPage('xhs')
+    expect(html).not.toContain('data-testid="campaign-entry-mentor"')
+    expect(html).not.toContain('data-testid="campaign-hero-mentor"')
     expect(html).not.toContain('data-testid="campaign-entry-brand"')
     expect(html).not.toContain('data-testid="campaign-copy-email"')
+    expect(html).not.toContain('data-testid="campaign-copy-mentor-email"')
     expect(html).not.toContain('复制邮箱')
     expect(html).not.toContain(CAMPAIGN_BRAND_EMAIL)
-    expect(html).toContain('TWO WAYS IN')
+    expect(html).toContain('ONE WAY IN')
     expect(html).not.toContain('THREE WAYS IN')
   })
 
-  it('wechat 端：仍渲染 PARTNERSHIP 卡（原样迁移，Owner 决策 1 只改三处硬违规点）', async () => {
+  it('wechat 端：报名 + 导师 + 伙伴三入口齐全（THREE WAYS IN）', async () => {
     const html = await renderCampaignPage('wechat')
+    expect(html).toContain('data-testid="campaign-entry-mentor"')
+    expect(html).toContain('data-testid="campaign-hero-mentor"')
+    expect(html).toContain('data-testid="campaign-copy-mentor-email"')
     expect(html).toContain('data-testid="campaign-entry-brand"')
     expect(html).toContain('data-testid="campaign-copy-email"')
     expect(html).toContain('THREE WAYS IN')
@@ -162,30 +170,24 @@ describe('campaign 入口可见性判据（advisor-plans/010：迁入小红书�
 describe('campaign 页内容（weapp 渲染）', () => {
   const html = renderToStaticMarkup(createElement(CampaignPage))
 
-  it('hero：十周年 + 关键数字 + 幂标记', () => {
-    for (const text of ['十周年 CAMPAIGN', 'Hacker Start 1024', '让普通人第一次亲手用 Agent 做出能跑的作品', '1,024', '10.24', '场 / 批']) {
+  it('hero：公益赋能倡导 + Design & FDE 关键定位', () => {
+    for (const text of ['公益赋能倡导', 'CGC 公益赋能计划', 'Design &amp; FDE', '全国招募并培养大学生', '设计咨询', '前线工程落地']) {
       expect(html).toContain(text)
     }
-    // 幂标记（2⁰ / 2³ / 2⁵ / 2¹⁰）逐个在位（Partnership 改版后 2⁴ 席位、2⁶ 专场公式退场）
-    for (const exponent of [0, 3, 5, 10]) expect(html).toContain(`data-testid="pow-${exponent}"`)
-    expect(html).not.toContain('data-testid="pow-4"')
   })
 
-  it('三入口卡齐全（JOIN / VOLUNTEER / PARTNERSHIP）且各带自己的标题', () => {
-    for (const text of ['>JOIN<', '>VOLUNTEER<', '>PARTNERSHIP<', '我要参加一场', '成为志愿者', '赞助合作', '多品牌同批', '零抽成']) {
+  it('三入口卡齐全（JOIN / MENTOR / PARTNERSHIP）且各带自己的标题', () => {
+    for (const text of ['>JOIN<', '>MENTOR<', '>PARTNERSHIP<', '全国大学生报名与培养', '成为行业导师与共建伙伴', '公益组织需求对接与伙伴共建']) {
       expect(html).toContain(text)
     }
-    // 旧模型残留不得回归：无席位、无「为你定制的课程」卖法、无品牌专场、无满屏否定句
-    expect(html).not.toContain('席位')
-    expect(html).not.toContain('为你定制')
-    expect(html).not.toContain('品牌专场')
-    expect(html).not.toContain('不专场')
   })
 
-  it('hero 两个 CTA 各就各位（参加 / 志愿者）', () => {
+  it('hero 两个 CTA 各就各位（报名 / 导师）', () => {
     expect(html).toContain('data-testid="campaign-hero-join"')
-    expect(html).toContain('data-testid="campaign-hero-volunteer"')
-    expect(html).toContain('我要参加')
+    expect(html).toContain('data-testid="campaign-hero-mentor"')
+    expect(html).not.toContain('data-testid="campaign-hero-volunteer"')
+    expect(html).toContain('大学生报名')
+    expect(html).toContain('成为行业导师')
   })
 
   it('品牌合作：页内展示邮箱 + 复制按钮（不用 mailto）', () => {
@@ -195,12 +197,12 @@ describe('campaign 页内容（weapp 渲染）', () => {
     expect(html).not.toContain('mailto')
   })
 
-  it('时间线三节点（2026.10.24 启动 → 首期 64 场 → 批次滚动）', () => {
-    for (const text of ['2026.10.24 启动', '首期 64 场', '批次滚动', '直至 1,024 场']) expect(html).toContain(text)
+  it('时间线三节点（全国招募与需求征集 → 集中培养与团队匹配 → 驻点共创与公开交付）', () => {
+    for (const text of ['全国招募与需求征集', '集中培养与团队匹配', '驻点共创与公开交付']) expect(html).toContain(text)
   })
 
   it('十年浓缩段：历史累计标注在列 + 可查证背书 + 杠杆句', () => {
-    for (const text of ['2016 年成立', '2016-2025 历史累计', '4,000+', '2,000 万+', 'ICSE CHASE 2021', '中国日报', '本轮一个 campaign 的参与人数目标']) {
+    for (const text of ['2016 年成立', '2016-2025 历史累计', '4,000+', '2,000 万+', 'ICSE CHASE 2021', '中国日报', '把设计与工程能力带向更广阔的公益一线']) {
       expect(html).toContain(text)
     }
   })
@@ -218,20 +220,20 @@ describe('发现页入口卡与分流点（R19）', () => {
   it('微信端：入口卡渲染在发现页顶部', () => {
     const html = renderDiscover('weapp')
     expect(html).toContain('data-testid="campaign-entry"')
-    expect(html).toContain('Hacker Start 1024')
-    expect(html).toContain('十周年 CAMPAIGN')
+    expect(html).toContain('CGC 公益赋能计划')
+    expect(html).toContain('公益赋能 · DESIGN &amp; FDE')
   })
 
   it('tt 端：不渲染入口卡（tt 没有 campaign 页，避免死链）', () => {
     const html = renderDiscover('tt')
     expect(html).not.toContain('data-testid="campaign-entry"')
-    expect(html).not.toContain('Hacker Start 1024')
+    expect(html).not.toContain('CGC 公益赋能计划')
   })
 
   it('xhs 端：渲染入口卡（advisor-plans/010 迁入小红书，campaign 页已注册）', () => {
     const html = renderDiscover('xhs')
     expect(html).toContain('data-testid="campaign-entry"')
-    expect(html).toContain('Hacker Start 1024')
+    expect(html).toContain('CGC 公益赋能计划')
   })
 
   it.each(['weapp', 'tt', 'xhs'])('%s 端：发现页文案不含跨端引导字样（共用页，导流扫描红线）', (platform) => {

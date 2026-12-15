@@ -52,3 +52,17 @@ cgc-agent-checkpoint = { path = "crates/agent_checkpoint" }
 cgc-terminal = { path = "crates/terminal" }
 cgc-terminal-view = { path = "crates/terminal_view" }
 cgc-platform = { path = "crates/platform" }
+
+[profile.dev]
+# Line tables keep full panic backtraces while cutting debuginfo generation and link time.
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+# Optimize third-party crates (gpui-kit, wgpu, syntect, serde) so dev/test UI and highlighting
+# run near release speed while workspace crates keep fast incremental rebuilds.
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

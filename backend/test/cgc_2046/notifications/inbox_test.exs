@@ -1,5 +1,5 @@
 defmodule Cgc2046.Notifications.InboxTest do
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
   use Oban.Testing, repo: Cgc2046.Repo
   require Ash.Query
   alias Cgc2046.AccountsFixtures, as: Fixtures

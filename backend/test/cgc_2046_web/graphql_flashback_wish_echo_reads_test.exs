@@ -1,5 +1,5 @@
 defmodule Cgc2046Web.GraphqlFlashbackWishEchoReadsTest do
-  use Cgc2046Web.ConnCase, async: false
+  use Cgc2046Web.ConnCase, async: true
 
   alias Cgc2046.Accounts.TokenCredential
   alias Cgc2046.Flashback

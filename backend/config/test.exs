@@ -106,7 +106,11 @@ config :cgc_2046, :wechat_client_autostart, false
 
 # 微信 SDK 请求层走 Tesla.Mock（Wechat.Requester 的 adapter 编译期注入；
 # SDK 自带 test 分支在宿主构建不生效——见 wechat_client.ex 模块注释）。
+# 测试态将退避间隔压至 Tesla.Middleware.Retry 允许的下限 1ms（仍完整跑完 3 次重试），
+# 避免失败路径单测每次睡 3.5s 拖慢串行测试尾部。
 config :cgc_2046, :wechat_tesla_adapter, Tesla.Mock
+config :cgc_2046, :wechat_tesla_retry_delay_ms, 1
+config :cgc_2046, :wechat_tesla_retry_max_delay_ms, 1
 
 # 支付宝账单下载腿走 Req.Test stub（账单 CDN 为渠道预签名 URL，无需我方签名；
 # 未 stub 的请求直接失败——绝不发真实外网请求）。见 providers/alipay.ex

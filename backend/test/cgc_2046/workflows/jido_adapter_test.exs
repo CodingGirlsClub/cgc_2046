@@ -1,5 +1,5 @@
 defmodule Cgc2046.Workflows.JidoAdapterTest do
-  use Cgc2046Web.ConnCase, async: false
+  use Cgc2046Web.ConnCase, async: true
 
   alias Cgc2046.Workflows.JidoAdapter
 

@@ -11,7 +11,7 @@ defmodule Cgc2046.Admission.CapacitySyncTest do
     offering `confirmed_count` 收敛到同一值；释放路径同口径回落。
   """
 
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
   use Oban.Testing, repo: Cgc2046.Repo
 
   alias Cgc2046.AccountsFixtures, as: Fixtures

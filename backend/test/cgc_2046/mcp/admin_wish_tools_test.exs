@@ -4,7 +4,7 @@ defmodule Cgc2046.Mcp.AdminWishToolsTest do
   详情带、两段式删除（reason 校验/幂等/摘要回显）、软删单源（KTD4）。
   """
 
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
 
   alias Anubis.Server.Frame
   alias Cgc2046.AccountsFixtures, as: Fixtures

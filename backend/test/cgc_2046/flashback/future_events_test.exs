@@ -3,7 +3,7 @@ defmodule Cgc2046.Flashback.FutureEventsTest do
   未来场次帧投影（U5/KTD1）：分组、时间过滤、公开口径、城市筛选。
   """
 
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
 
   alias Cgc2046.Flashback.AlumniProjection
 

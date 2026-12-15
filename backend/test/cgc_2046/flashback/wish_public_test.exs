@@ -3,7 +3,7 @@ defmodule Cgc2046.Flashback.WishPublicTest do
   U6 KTD10/KTD11 公开契约：四条件过滤、加权随机排序确定性、白名单、
   单条直达、城市名单、viewer 回显、贡献分布。
   """
-  use Cgc2046.DataCase, async: false
+  use Cgc2046.DataCase, async: true
 
   alias Cgc2046.Flashback.{WishEchoes, WishExpectations, WishPublic, Wishes}
 
